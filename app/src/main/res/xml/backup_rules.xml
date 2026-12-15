@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  旧版本（Android 11 及以下）备份规则：与 data_extraction_rules 同一口径
+-->
+<full-backup-content>
+    <exclude domain="root" path="logs" />
+    <exclude domain="file" path="logs" />
+    <exclude domain="file" path="temp" />
+    <exclude domain="file" path="cache" />
+</full-backup-content>

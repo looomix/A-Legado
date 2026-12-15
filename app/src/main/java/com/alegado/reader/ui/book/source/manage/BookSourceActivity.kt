@@ -556,7 +556,8 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
     }
 
     /**
-     * 校验结束后按设置询问是否删除校验失败的书源,校验成功的书源只做更新保留
+     * 校验结束后按设置给出体检报告,并询问失败书源的处理方式:
+     * 删除 / 停用(默认更安全) / 保留
      */
     private fun promptDeleteFailedSources() {
         val failed = CheckSource.takeFailedSources()
@@ -571,15 +572,48 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
         } else {
             ""
         }
+        //体检报告:按失败原因分类计数
+        val report = CheckSource.buildReport(failed).joinToString(getString(R.string.check_report_separator)) {
+            "${it.first} ${it.second}"
+        }
         alert(
             title = getString(R.string.check_failed_prompt_title),
             message = getString(R.string.check_failed_prompt_message, failed.size) +
+                    "\n" + getString(R.string.check_report_summary, report) +
                     "\n\n" + preview + more
         ) {
             positiveButton(R.string.delete) {
                 deleteFailedSources(failed)
             }
+            neutralButton(R.string.check_failed_disable) {
+                disableFailedSources(failed)
+            }
             negativeButton(R.string.check_failed_keep)
+        }
+    }
+
+    /**
+     * 停用失败书源:保留数据,仅关闭启用开关,可撤销
+     */
+    private fun disableFailedSources(failed: List<CheckSource.CheckFailedSource>) {
+        lifecycleScope.launch {
+            val count = CheckSource.disableFailedSources(failed.map { it.bookSourceUrl })
+            if (count <= 0) {
+                toastOnUi(getString(R.string.check_failed_nothing_deleted))
+                return@launch
+            }
+            val message = getString(R.string.check_failed_disabled, count)
+            toastOnUi(message)
+            Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
+                .setAction(R.string.check_failed_undo) {
+                    lifecycleScope.launch {
+                        val undoCount = CheckSource.undoDisable()
+                        toastOnUi(getString(R.string.check_failed_undo_done, undoCount))
+                    }
+                }.show()
+            if (searchView.query.toString() == "失效") {
+                searchView.setQuery("", true)
+            }
         }
     }
 

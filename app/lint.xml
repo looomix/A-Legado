@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- 部分语言只做关键条目翻译，属预期，不阻塞流水线 -->
+    <issue id="MissingTranslation" severity="ignore" />
+    <!-- 版本升级提示交给 dependabot，避免 lint 噪音 -->
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <issue id="OldTargetApi" severity="ignore" />
+    <!-- 资源由运行时按需引用，静态分析误报较多 -->
+    <issue id="UnusedResources" severity="ignore" />
+    <issue id="IconMissingDensityFolder" severity="ignore" />
+    <!-- 保留为警告，逐步治理，不作为错误 -->
+    <issue id="HardcodedText" severity="warning" />
+    <issue id="SetTextI18n" severity="warning" />
+    <issue id="RtlHardcoded" severity="warning" />
+    <issue id="ContentDescription" severity="warning" />
+</lint>

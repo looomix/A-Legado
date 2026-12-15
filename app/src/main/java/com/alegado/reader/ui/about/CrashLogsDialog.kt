@@ -19,6 +19,7 @@ import com.alegado.reader.base.adapter.RecyclerAdapter
 import com.alegado.reader.databinding.DialogRecyclerViewBinding
 import com.alegado.reader.databinding.Item1lineTextBinding
 import com.alegado.reader.help.config.AppConfig
+import com.alegado.reader.help.DiagnosticsExport
 import com.alegado.reader.lib.theme.primaryColor
 import com.alegado.reader.ui.widget.dialog.TextDialog
 import com.alegado.reader.utils.FileDoc
@@ -28,10 +29,12 @@ import com.alegado.reader.utils.find
 import com.alegado.reader.utils.getFile
 import com.alegado.reader.utils.list
 import com.alegado.reader.utils.setLayout
+import com.alegado.reader.utils.share
 import com.alegado.reader.utils.showDialogFragment
 import com.alegado.reader.utils.toastOnUi
 import com.alegado.reader.utils.viewbindingdelegate.viewBinding
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import java.io.FileFilter
 
 class CrashLogsDialog : BaseDialogFragment(R.layout.dialog_recycler_view),
@@ -62,8 +65,23 @@ class CrashLogsDialog : BaseDialogFragment(R.layout.dialog_recycler_view),
     override fun onMenuItemClick(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.menu_clear -> viewModel.clearCrashLog()
+            R.id.menu_export_diagnostics -> exportDiagnostics()
         }
         return true
+    }
+
+    /**
+     * 导出诊断包:崩溃日志 + 环境信息,打包后交给系统分享
+     */
+    private fun exportDiagnostics() {
+        lifecycleScope.launch {
+            val file = DiagnosticsExport.export(requireContext())
+            if (file == null) {
+                toastOnUi(R.string.export_diagnostics_failed)
+                return@launch
+            }
+            requireContext().share(file, "application/zip")
+        }
     }
 
     private fun showLogFile(fileDoc: FileDoc) {

@@ -39,6 +39,10 @@ object CheckSource {
     @Volatile
     private var lastDeletedSources: List<BookSource> = emptyList()
 
+    //最近一次停用的失效书源,用于撤销
+    @Volatile
+    private var lastDisabledSources: List<BookSource> = emptyList()
+
     data class CheckFailedSource(
         val bookSourceUrl: String,
         val bookSourceName: String,
@@ -122,6 +126,53 @@ object CheckSource {
         }
         lastDeletedSources = emptyList()
         sources.size
+    }
+
+    /**
+     * 停用指定的失效书源,数据与规则完整保留,仅关闭启用开关
+     */
+    suspend fun disableFailedSources(urls: List<String>): Int = withContext(IO) {
+        val disabled = ArrayList<BookSource>(urls.size)
+        urls.forEach { url ->
+            appDb.bookSourceDao.getBookSource(url)?.let { source ->
+                if (source.enabled) {
+                    source.enabled = false
+                    appDb.bookSourceDao.update(source)
+                    disabled.add(source)
+                }
+            }
+        }
+        lastDisabledSources = disabled
+        disabled.size
+    }
+
+    /**
+     * 撤销上一次停用
+     */
+    suspend fun undoDisable(): Int = withContext(IO) {
+        val sources = lastDisabledSources
+        if (sources.isEmpty()) {
+            return@withContext 0
+        }
+        sources.forEach { source ->
+            source.enabled = true
+            appDb.bookSourceDao.update(source)
+        }
+        lastDisabledSources = emptyList()
+        sources.size
+    }
+
+    /**
+     * 体检报告:按失败原因归类计数,数量多的排在前面
+     */
+    fun buildReport(failed: List<CheckFailedSource>): List<Pair<String, Int>> {
+        if (failed.isEmpty()) {
+            return emptyList()
+        }
+        return failed.groupingBy { it.reason }.eachCount()
+            .entries
+            .sortedByDescending { it.value }
+            .map { it.key to it.value }
     }
 
     private fun upSummary(): String {

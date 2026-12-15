@@ -961,7 +961,7 @@
     <string name="less_than">Less than</string>
     <string name="check_source_config_summary">Check timeout: %1$ss\nCheck item:%2$s</string>
     <string name="check_prompt_delete_invalid">Ask to delete failed sources</string>
-    <string name="check_prompt_delete_invalid_hint">Sources that pass the check are kept; when a check finishes, you are asked once whether to delete the ones that failed.</string>
+    <string name="check_prompt_delete_invalid_hint">Sources that pass the check are kept; when a check finishes, you are asked once what to do with the failed ones (disable / delete / keep). Both actions can be undone.</string>
     <string name="check_failed_prompt_title">Delete failed sources</string>
     <string name="check_failed_prompt_message">%1$d source(s) failed the check. Delete them?\nDeleted sources can be restored right after.</string>
     <string name="check_failed_more">…and %1$d more</string>
@@ -970,6 +970,12 @@
     <string name="check_failed_nothing_deleted">Nothing to delete</string>
     <string name="check_failed_undo">Undo</string>
     <string name="check_failed_undo_done">%1$d source(s) restored</string>
+    <string name="check_report_summary">Breakdown: %1$s</string>
+    <string name="check_report_separator">" · "</string>
+    <string name="check_failed_disable">Disable</string>
+    <string name="check_failed_disabled">%1$d source(s) disabled</string>
+    <string name="export_diagnostics">Export diagnostics</string>
+    <string name="export_diagnostics_failed">Failed to build the diagnostics package</string>
     <string name="record_debug_log">Record debug log</string>
     <string name="sub_dir">Sub dir</string>
     <string name="general">General</string>

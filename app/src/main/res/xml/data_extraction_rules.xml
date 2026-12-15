@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  备份/迁移规则（Android 12+）
+  只保留书源、书架进度、阅读设置等用户数据；日志与临时文件不随备份走，
+  缓存与 no_backup 目录本身不参与备份，无需显式排除。
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="logs" />
+        <exclude domain="file" path="logs" />
+        <exclude domain="file" path="temp" />
+        <exclude domain="file" path="cache" />
+    </cloud-backup>
+
+    <device-transfer>
+        <exclude domain="root" path="logs" />
+        <exclude domain="file" path="logs" />
+        <exclude domain="file" path="temp" />
+        <exclude domain="file" path="cache" />
+    </device-transfer>
+</data-extraction-rules>

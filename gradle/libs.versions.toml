@@ -13,6 +13,7 @@ documentfile = "1.1.0"
 
 libarchive = "1.1.6"
 lyricViewx = "1.3.2"
+leakcanary = "2.14"
 soraEditor = "0.24.4"
 glide = "5.0.5"
 gson = "2.13.2"
@@ -115,6 +116,7 @@ lifecycle-common-java8 = { module = "androidx.lifecycle:lifecycle-common-java8",
 lifecycle-service = { module = "androidx.lifecycle:lifecycle-service", version.ref = "lifecycle" }
 
 lyricViewx = { module = "com.github.Moriafly:LyricViewX", version.ref = "lyricViewx" }
+leakcanary-android = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakcanary" }
 
 
 media-media = { module = "androidx.media:media", version.ref = "media" }
