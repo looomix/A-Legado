@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="pk_bookshelf_px" translatable="false">bookshelf_px</string>
     <string name="alegado_gzh" translatable="false">A-Legado</string>
-    <string name="email" translatable="false">gekunfei@live.com</string>
+    <string name="email" translatable="false">looomix@users.noreply.github.com</string>
 
     <string name="contributors_url" translatable="false">https://github.com/looomix/A-Legado/graphs/contributors</string>
 

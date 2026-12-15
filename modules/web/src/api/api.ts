@@ -1,5 +1,5 @@
-/** https://github.com/gedoor/legado/tree/master/app/src/main/java/io/legado/app/api */
-/** https://github.com/gedoor/legado/tree/master/app/src/main/java/io/legado/app/web */
+/** https://github.com/looomix/A-Legado/tree/main/app/src/main/java/com/alegado/reader/api */
+/** https://github.com/looomix/A-Legado/tree/main/app/src/main/java/com/alegado/reader/web */
 
 import type { webReadConfig } from '@/web'
 import ajax from './axios'

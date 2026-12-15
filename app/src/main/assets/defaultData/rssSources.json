@@ -46,7 +46,6 @@
     "enabled": true,
     "singleUrl": true,
     "sourceGroup": "alegado",
-    "sourceIcon": "https://cdn.jsdelivr.net/gh/mgz0227/meowcloud/icon.png",
     "sourceName": "Meow云",
     "sourceUrl": "https://pan.miaogongzi.net"
   }
