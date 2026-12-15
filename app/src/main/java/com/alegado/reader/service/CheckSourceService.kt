@@ -62,6 +62,12 @@ class CheckSourceService : BaseService() {
     private var originSize = 0
     private var finishCount = 0
 
+    //本轮校验失败的书源
+    private val failedSources = ArrayList<CheckSource.CheckFailedSource>()
+
+    @Volatile
+    private var failedResult: List<CheckSource.CheckFailedSource> = emptyList()
+
     private val notificationBuilder by lazy {
         NotificationCompat.Builder(this, AppConst.channelIdReadAloud)
             .setSmallIcon(R.drawable.ic_network_check)
@@ -95,6 +101,8 @@ class CheckSourceService : BaseService() {
         super.onDestroy()
         Debug.finishChecking()
         searchCoroutine.close()
+        //交给界面决定是否删除校验失败的书源
+        CheckSource.putFailedSources(failedResult)
         postEvent(EventBus.CHECK_SOURCE_DONE, 0)
         notificationManager.cancel(NotificationId.CheckSourceService)
     }
@@ -114,6 +122,8 @@ class CheckSourceService : BaseService() {
             }.onStart {
                 originSize = ids.size
                 finishCount = 0
+                failedSources.clear()
+                failedResult = emptyList()
                 notificationMsg = getString(R.string.progress_show, "", 0, originSize)
                 upNotification()
             }.onEachParallel(threadCount) {
@@ -128,7 +138,19 @@ class CheckSourceService : BaseService() {
                 )
                 upNotification()
                 appDb.bookSourceDao.update(it)
+                //校验成功只更新,失败则记录下来等待确认
+                val invalidGroups = it.getInvalidGroupNames()
+                if (invalidGroups.isNotBlank()) {
+                    failedSources.add(
+                        CheckSource.CheckFailedSource(
+                            it.bookSourceUrl,
+                            it.bookSourceName,
+                            invalidGroups.replace(",", " / ")
+                        )
+                    )
+                }
             }.onCompletion {
+                failedResult = failedSources.toList()
                 stopSelf()
             }.collect()
         }

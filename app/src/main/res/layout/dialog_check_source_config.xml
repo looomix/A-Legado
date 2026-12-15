@@ -38,6 +38,24 @@
         android:layout_height="wrap_content"
         android:text="@string/write_source_comment" />
 
+    <com.alegado.reader.lib.theme.view.ThemeCheckBox
+        android:id="@+id/prompt_delete_invalid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/check_prompt_delete_invalid" />
+
+    <TextView
+        android:id="@+id/prompt_delete_invalid_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="6dp"
+        android:text="@string/check_prompt_delete_invalid_hint"
+        android:textSize="12sp"
+        android:textColor="@color/secondaryText"
+        tools:ignore="RtlSymmetry" />
+
     <com.alegado.reader.ui.widget.text.AccentTextView
         android:paddingStart="12dp"
         android:layout_width="match_parent"

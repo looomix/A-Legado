@@ -3,11 +3,15 @@ package com.alegado.reader.model
 import android.content.Context
 import com.alegado.reader.R
 import com.alegado.reader.constant.IntentAction
+import com.alegado.reader.data.appDb
+import com.alegado.reader.data.entities.BookSource
 import com.alegado.reader.data.entities.BookSourcePart
 import com.alegado.reader.help.CacheManager
 import com.alegado.reader.help.IntentData
 import com.alegado.reader.service.CheckSourceService
 import com.alegado.reader.utils.startService
+import kotlinx.coroutines.Dispatchers.IO
+import kotlinx.coroutines.withContext
 import splitties.init.appCtx
 
 object CheckSource {
@@ -22,7 +26,24 @@ object CheckSource {
     var checkInfo = CacheManager.get("checkInfo")?.toBoolean() ?: true
     var checkCategory = CacheManager.get("checkCategory")?.toBoolean() ?: true
     var checkContent = CacheManager.get("checkContent")?.toBoolean() ?: true
+    //校验失败后提示是否删除失效书源
+    var promptDeleteInvalid = CacheManager.get("promptDeleteInvalid")?.toBoolean() ?: false
     val summary get() = upSummary()
+
+    //本轮校验失败的书源,校验结束后由界面取出并询问是否删除
+    @Volatile
+    var failedSources: List<CheckFailedSource> = emptyList()
+        private set
+
+    //最近一次删除的失效书源,用于撤销
+    @Volatile
+    private var lastDeletedSources: List<BookSource> = emptyList()
+
+    data class CheckFailedSource(
+        val bookSourceUrl: String,
+        val bookSourceName: String,
+        val reason: String
+    )
 
     fun start(context: Context, sources: List<BookSourcePart>) {
         val selectedIds = sources.map {
@@ -55,6 +76,52 @@ object CheckSource {
         CacheManager.put("checkInfo", checkInfo)
         CacheManager.put("checkCategory", checkCategory)
         CacheManager.put("checkContent", checkContent)
+        CacheManager.put("promptDeleteInvalid", promptDeleteInvalid)
+    }
+
+    fun putFailedSources(sources: List<CheckFailedSource>) {
+        failedSources = sources
+    }
+
+    /**
+     * 取出校验失败的书源并清空,避免重复提示
+     */
+    fun takeFailedSources(): List<CheckFailedSource> {
+        val sources = failedSources
+        failedSources = emptyList()
+        return sources
+    }
+
+    /**
+     * 删除指定书源,返回被删除的书源以便撤销
+     */
+    suspend fun deleteFailedSources(urls: List<String>): List<BookSource> = withContext(IO) {
+        val deleted = ArrayList<BookSource>(urls.size)
+        urls.forEach { url ->
+            appDb.bookSourceDao.getBookSource(url)?.let { source ->
+                deleted.add(source)
+                appDb.bookSourceDao.delete(source)
+            }
+        }
+        lastDeletedSources = deleted
+        deleted
+    }
+
+    /**
+     * 撤销上一次删除,恢复书源并清除失效标记
+     */
+    suspend fun undoDelete(): Int = withContext(IO) {
+        val sources = lastDeletedSources
+        if (sources.isEmpty()) {
+            return@withContext 0
+        }
+        sources.forEach { source ->
+            source.removeInvalidGroups()
+            source.removeErrorComment()
+            appDb.bookSourceDao.insert(source)
+        }
+        lastDeletedSources = emptyList()
+        sources.size
     }
 
     private fun upSummary(): String {
@@ -65,10 +132,15 @@ object CheckSource {
         if (checkInfo) checkItem = "$checkItem ${appCtx.getString(R.string.source_tab_info)}"
         if (checkCategory) checkItem = "$checkItem ${appCtx.getString(R.string.chapter_list)}"
         if (checkContent) checkItem = "$checkItem ${appCtx.getString(R.string.main_body)}"
+        val deleteHint = if (promptDeleteInvalid) {
+            "\n" + appCtx.getString(R.string.check_prompt_delete_invalid)
+        } else {
+            ""
+        }
         return appCtx.getString(
             R.string.check_source_config_summary,
             (timeout / 1000).toString(),
             checkItem
-        )
+        ) + deleteHint
     }
 }

@@ -166,6 +166,8 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
         initLiveDataGroup()
         initSelectActionBar()
         resumeCheckSource()
+        //离开界面时错过的校验结果,回到界面再询问一次
+        promptDeleteFailedSources()
         if (!LocalConfig.bookSourcesHelpVersionIsLast) {
             showHelp("SourceMBookHelp")
         }
@@ -553,6 +555,56 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
         }
     }
 
+    /**
+     * 校验结束后按设置询问是否删除校验失败的书源,校验成功的书源只做更新保留
+     */
+    private fun promptDeleteFailedSources() {
+        val failed = CheckSource.takeFailedSources()
+        if (!CheckSource.promptDeleteInvalid || failed.isEmpty()) {
+            return
+        }
+        val preview = failed.take(8).joinToString("\n") {
+            "· ${it.bookSourceName}（${it.reason}）"
+        }
+        val more = if (failed.size > 8) {
+            "\n" + getString(R.string.check_failed_more, failed.size - 8)
+        } else {
+            ""
+        }
+        alert(
+            title = getString(R.string.check_failed_prompt_title),
+            message = getString(R.string.check_failed_prompt_message, failed.size) +
+                    "\n\n" + preview + more
+        ) {
+            positiveButton(R.string.delete) {
+                deleteFailedSources(failed)
+            }
+            negativeButton(R.string.check_failed_keep)
+        }
+    }
+
+    private fun deleteFailedSources(failed: List<CheckSource.CheckFailedSource>) {
+        lifecycleScope.launch {
+            val deleted = CheckSource.deleteFailedSources(failed.map { it.bookSourceUrl })
+            if (deleted.isEmpty()) {
+                toastOnUi(getString(R.string.check_failed_nothing_deleted))
+                return@launch
+            }
+            val message = getString(R.string.check_failed_deleted, deleted.size)
+            toastOnUi(message)
+            Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
+                .setAction(R.string.check_failed_undo) {
+                    lifecycleScope.launch {
+                        val count = CheckSource.undoDelete()
+                        toastOnUi(getString(R.string.check_failed_undo_done, count))
+                    }
+                }.show()
+            if (searchView.query.toString() == "失效") {
+                searchView.setQuery("", true)
+            }
+        }
+    }
+
     private fun resumeCheckSource() {
         if (!Debug.isChecking) {
             return
@@ -666,6 +718,7 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
                     toastOnUi("发现有失效书源，已为您自动筛选！")
                 }
             }
+            promptDeleteFailedSources()
         }
     }
 

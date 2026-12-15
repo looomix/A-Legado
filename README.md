@@ -7,6 +7,7 @@ A-Legado 是一款 Android 本地阅读器：书源规则、订阅、听书、�
 ## 特性
 
 - **书源与订阅**：自定义书源、订阅源、目录规则、替换净化规则，导入导出互通
+- **书源校验**：批量校验书源，可开启「校验失败后提示删除」——成功的书源保留，失败的询问一次是否删除，删除后可撤销
 - **阅读体验**：翻页动画、字体字号、行距段距、背景与夜间模式、朗读（TTS）与听书
 - **本地与缓存**：epub / txt / umd 本地书、离线缓存、章节下载
 - **同步备份**：WebDAV 备份与恢复、本地备份、书源与配置导入导出
@@ -14,9 +15,9 @@ A-Legado 是一款 Android 本地阅读器：书源规则、订阅、听书、�
 
 ## 下载
 
-- 安装包（v1.0.0，Android 7.0+）：[Releases › v1.0.0 › Assets](../../releases/download/v1.0.0/A-Legado_v1.0.0.apk)
-- 发行说明：[Releases › v1.0.0](../../releases/tag/v1.0.0)
-- 校验（SHA-256）：`8AD928E47FBAE06D65F9E97A73CD5717CEB9ADFEB0246C4EB2CEDF43191515F3`
+- 安装包（v1.0.1，Android 7.0+）：[Releases › v1.0.1 › Assets](../../releases/download/v1.0.1/A-Legado_v1.0.1.apk)
+- 发行说明：[Releases › v1.0.1](../../releases/tag/v1.0.1)
+- 校验（SHA-256）：`274C2A9C84B3493E211119557AC5A396451E573A3EAEBC7115D0359B0EF358B1`
 
 包名 `com.alegado.reader`，应用名 A-Legado，签名证书 `CN=A-Legado`（SHA-256 `2c9c5278acf95eb8e82d1663465e37c3467dfacbcf6e4d31975222363caabb6a`）。
 

@@ -19,7 +19,7 @@ static def releaseTime() {
 }
 
 def name = "A-Legado"
-def version = "1.0.0"
+def version = "1.0.1"
 
 static def gitCommitCount() {
     try {
@@ -73,7 +73,7 @@ android {
         applicationId "com.alegado.reader"
         minSdk 21
         targetSdk 36
-        versionCode 10000 + gitCommits
+        versionCode 10010
         versionName version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         project.ext.set("archivesBaseName", name + "_" + version)
