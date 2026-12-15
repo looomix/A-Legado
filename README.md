@@ -2,7 +2,7 @@
 
 > 一款安静下来的阅读器 · A quieter reading app
 
-A-Legado 是一款 Android 本地阅读器：书源规则、订阅、听书、缓存、同步等能力完整保留，界面重新配色与排版，采用「墨蓝 + 暖金」视觉体系与全新品牌图标。
+A-Legado 是一款 Android 本地阅读器：书源规则、订阅、听书、缓存、同步等能力完整保留，界面重新配色与排版，采用「暖沙 + 墨金」视觉体系与全新品牌图标。
 
 ## 特性
 
@@ -11,6 +11,13 @@ A-Legado 是一款 Android 本地阅读器：书源规则、订阅、听书、�
 - **本地与缓存**：epub / txt / umd 本地书、离线缓存、章节下载
 - **同步备份**：WebDAV 备份与恢复、本地备份、书源与配置导入导出
 - **无遥测**：不设服务端，不集成统计、广告、崩溃上报 SDK
+
+## 下载
+
+- 安装包（v1.0.0，Android 7.0+）：[`dist/A-Legado_v1.0.0.apk`](dist/A-Legado_v1.0.0.apk)
+- 发行说明：[Releases · v1.0.0](../../releases/tag/v1.0.0)
+
+包名 `com.alegado.reader`，应用名 A-Legado，签名证书 `CN=A-Legado`（SHA-256 `2c9c5278acf95eb8e82d1663465e37c3467dfacbcf6e4d31975222363caabb6a`）。
 
 ## 构建
 
