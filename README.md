@@ -43,6 +43,8 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 ./gradlew :app:assembleAppRelease
 ```
 
+默认从官方仓库解析依赖。国内网络如遇下载缓慢，先设置环境变量 `GRADLE_CN_MIRROR=1` 再执行构建，即可切换为国内镜像优先（不影响 CI，CI 始终走官方源）。
+
 本地一键出包（含 SHA256SUMS）：`powershell -File scripts\build-release.ps1`
 
 版本号只需改 `version.properties`（`versionName` / `versionCode`），CI 与 Gradle 都读取它。
