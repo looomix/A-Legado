@@ -1,9 +1,13 @@
+// 依赖仓库配置
+// 默认只走官方源，保证任何网络环境（含 CI 海外 Runner）都能稳定解析。
+// 国内网络如需加速，设置环境变量 GRADLE_CN_MIRROR=1 后再构建即可切换为国内镜像优先。
 pluginManagement {
+    def cnMirror = (System.getenv('GRADLE_CN_MIRROR') in ['1', 'true'])
     repositories {
-        //国内镜像优先，海外源作为回退
-        maven { url = 'https://maven.aliyun.com/repository/gradle-plugin' }
-        maven { url = 'https://maven.aliyun.com/repository/google' }
-        maven { url = 'https://maven.aliyun.com/repository/public' }
+        if (cnMirror) {
+            maven { url = 'https://maven.aliyun.com/repository/gradle-plugin' }
+            maven { url = 'https://maven.aliyun.com/repository/public' }
+        }
         google {
             content {
                 includeGroupByRegex("com\\.android.*")
@@ -17,11 +21,13 @@ pluginManagement {
 }
 
 dependencyResolutionManagement {
+    def cnMirror = (System.getenv('GRADLE_CN_MIRROR') in ['1', 'true'])
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        //国内镜像优先，海外源作为回退
-        maven { url = 'https://maven.aliyun.com/repository/google' }
-        maven { url = 'https://maven.aliyun.com/repository/public' }
+        if (cnMirror) {
+            maven { url = 'https://maven.aliyun.com/repository/google' }
+            maven { url = 'https://maven.aliyun.com/repository/public' }
+        }
         google {
             content {
                 includeGroupByRegex("com\\.android.*")
