@@ -47,7 +47,6 @@
     <style name="Style.TextView" parent="android:Widget.TextView">
         <item name="fontFamily">@font/ui_regular</item>
         <item name="android:fontFamily">@font/ui_regular</item>
-        <item name="android:lineSpacingMultiplier">1.08</item>
     </style>
 
     <!-- 底部导航文字 -->

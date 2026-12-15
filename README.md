@@ -17,8 +17,8 @@ A-Legado 是一款 Android 本地阅读器：书源规则、订阅、听书、�
 
 ## 下载
 
-- 安装包（v1.1.1，Android 5.0+）：[Releases › 最新版本 › Assets](../../releases/latest)
-- 通用包：`A-Legado_app_1.1.1_universal.apk`
+- 安装包（v1.1.2，Android 5.0+）：[Releases › 最新版本 › Assets](../../releases/latest)
+- 通用包：`A-Legado_app_1.1.2_universal.apk`
 - 按架构分包：`arm64-v8a` / `armeabi-v7a` / `x86_64` / `x86`（体积更小，按手机架构选一个即可）
 - 每个版本附带 `SHA256SUMS.txt` 与混淆映射，下载后建议先核对校验和
 

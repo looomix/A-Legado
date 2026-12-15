@@ -30,10 +30,9 @@ object CheckSource {
     var promptDeleteInvalid = CacheManager.get("promptDeleteInvalid")?.toBoolean() ?: false
     val summary get() = upSummary()
 
-    //本轮校验失败的书源,校验结束后由界面取出并询问是否删除
+    //本轮校验失败的书源,校验结束后由界面取出并询问如何处置
     @Volatile
-    var failedSources: List<CheckFailedSource> = emptyList()
-        private set
+    private var failedSources: List<CheckFailedSource> = emptyList()
 
     //最近一次删除的失效书源,用于撤销
     @Volatile

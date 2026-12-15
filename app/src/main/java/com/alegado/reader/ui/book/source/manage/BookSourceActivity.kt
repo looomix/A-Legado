@@ -36,7 +36,6 @@ import com.alegado.reader.model.CheckSource
 import com.alegado.reader.model.Debug
 import com.alegado.reader.ui.association.ImportBookSourceDialog
 import com.alegado.reader.ui.book.search.SearchActivity
-import com.alegado.reader.ui.book.search.SearchScope
 import com.alegado.reader.ui.book.source.debug.BookSourceDebugActivity
 import com.alegado.reader.ui.book.source.edit.BookSourceEditActivity
 import com.alegado.reader.ui.config.CheckSourceConfig
@@ -560,6 +559,14 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
      * 删除 / 停用(默认更安全) / 保留
      */
     private fun promptDeleteFailedSources() {
+        // 校验可能耗时较久,结束事件到达时界面未必还在前台;
+        // 此时弹窗会因窗口令牌失效而崩溃,因此直接跳过,失效源留待下次进入本页再提示。
+        if (isFinishing || isDestroyed) {
+            return
+        }
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+            return
+        }
         val failed = CheckSource.takeFailedSources()
         if (!CheckSource.promptDeleteInvalid || failed.isEmpty()) {
             return
@@ -598,44 +605,47 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
     private fun disableFailedSources(failed: List<CheckSource.CheckFailedSource>) {
         lifecycleScope.launch {
             val count = CheckSource.disableFailedSources(failed.map { it.bookSourceUrl })
-            if (count <= 0) {
-                toastOnUi(getString(R.string.check_failed_nothing_deleted))
-                return@launch
-            }
-            val message = getString(R.string.check_failed_disabled, count)
-            toastOnUi(message)
-            Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
-                .setAction(R.string.check_failed_undo) {
-                    lifecycleScope.launch {
-                        val undoCount = CheckSource.undoDisable()
-                        toastOnUi(getString(R.string.check_failed_undo_done, undoCount))
-                    }
-                }.show()
-            if (searchView.query.toString() == "失效") {
-                searchView.setQuery("", true)
-            }
+            showFailedSourcesActionResult(
+                count = count,
+                message = getString(R.string.check_failed_disabled, count),
+                undo = { CheckSource.undoDisable() }
+            )
+        }
+    }
+
+    /**
+     * 失败书源处置结果的统一反馈:提示、可撤销、必要时清掉“失效”筛选
+     */
+    private fun showFailedSourcesActionResult(
+        count: Int,
+        message: String,
+        undo: suspend () -> Int
+    ) {
+        if (count <= 0) {
+            toastOnUi(getString(R.string.check_failed_nothing_deleted))
+            return
+        }
+        toastOnUi(message)
+        Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
+            .setAction(R.string.check_failed_undo) {
+                lifecycleScope.launch {
+                    val undoCount = undo()
+                    toastOnUi(getString(R.string.check_failed_undo_done, undoCount))
+                }
+            }.show()
+        if (searchView.query.toString() == "失效") {
+            searchView.setQuery("", true)
         }
     }
 
     private fun deleteFailedSources(failed: List<CheckSource.CheckFailedSource>) {
         lifecycleScope.launch {
             val deleted = CheckSource.deleteFailedSources(failed.map { it.bookSourceUrl })
-            if (deleted.isEmpty()) {
-                toastOnUi(getString(R.string.check_failed_nothing_deleted))
-                return@launch
-            }
-            val message = getString(R.string.check_failed_deleted, deleted.size)
-            toastOnUi(message)
-            Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
-                .setAction(R.string.check_failed_undo) {
-                    lifecycleScope.launch {
-                        val count = CheckSource.undoDelete()
-                        toastOnUi(getString(R.string.check_failed_undo_done, count))
-                    }
-                }.show()
-            if (searchView.query.toString() == "失效") {
-                searchView.setQuery("", true)
-            }
+            showFailedSourcesActionResult(
+                count = deleted.size,
+                message = getString(R.string.check_failed_deleted, deleted.size),
+                undo = { CheckSource.undoDelete() }
+            )
         }
     }
 

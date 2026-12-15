@@ -20,13 +20,18 @@ import java.util.zip.ZipOutputStream
 object DiagnosticsExport {
 
     private const val TIMESTAMP_PATTERN = "yyyyMMdd-HHmmss"
+    // 单个诊断包上限:日志最多 30 份、总大小 8MB,避免异常堆积时生成超大附件
+    private const val MAX_LOG_COUNT = 30
+    private const val MAX_LOG_BYTES = 8L * 1024 * 1024
 
     suspend fun export(context: Context): File? = withContext(IO) {
         val cacheDir = context.externalCacheDir ?: context.cacheDir
         val crashDir = File(cacheDir, "crash")
-        val logs = crashDir.listFiles { file -> file.isFile }?.sortedByDescending { it.name }.orEmpty()
+        val logs = collectLogs(crashDir)
 
         val outDir = File(cacheDir, "diagnostics").apply { mkdirs() }
+        // 清掉上一次导出的旧包,避免缓存目录堆积
+        outDir.listFiles { file -> file.isFile && file.name.endsWith(".zip") }?.forEach { it.delete() }
         val stamp = SimpleDateFormat(TIMESTAMP_PATTERN, Locale.US).format(Date())
         val zipFile = File(outDir, "A-Legado-diagnostics-$stamp.zip")
 
@@ -47,6 +52,20 @@ object DiagnosticsExport {
             return@withContext null
         }
         zipFile
+    }
+
+    /**
+     * 取最近的日志文件:按时间倒序,受份数与总大小双重限制
+     */
+    private fun collectLogs(crashDir: File): List<File> {
+        val all = crashDir.listFiles { file -> file.isFile }
+            ?.sortedByDescending { it.name }
+            ?: return emptyList()
+        var total = 0L
+        return all.take(MAX_LOG_COUNT).takeWhile { log ->
+            total += log.length()
+            total <= MAX_LOG_BYTES
+        }
     }
 
     private fun buildEnvironment(context: Context): String {
