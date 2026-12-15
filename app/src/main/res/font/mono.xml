@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JetBrains Mono · SIL Open Font License 1.1 · 用于页码/时间/数字 -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:font="@font/jetbrains_mono"
+        android:fontStyle="normal"
+        android:fontWeight="400" />
+</font-family>

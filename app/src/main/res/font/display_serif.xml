@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Newsreader · SIL Open Font License 1.1 · 用于大标题/书名等展示型文字 -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:font="@font/newsreader_var"
+        android:fontStyle="normal"
+        android:fontVariationSettings="'wght' 500, 'opsz' 36"
+        android:fontWeight="500" />
+</font-family>

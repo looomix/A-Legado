@@ -18,8 +18,15 @@ static def releaseTime() {
     return new Date().format("yy.MMddHH", TimeZone.getTimeZone("GMT+8"))
 }
 
-def name = "A-Legado"
-def version = "1.0.1"
+// 版本号唯一来源：根目录 version.properties
+def versionProps = new Properties()
+def versionPropsFile = rootProject.file('version.properties')
+if (versionPropsFile.exists()) {
+    versionPropsFile.withInputStream { versionProps.load(it) }
+}
+def name = versionProps.getProperty('appName', 'A-Legado')
+def version = versionProps.getProperty('versionName', '1.0.0')
+def appVersionCode = versionProps.getProperty('versionCode', '1').toInteger()
 
 static def gitCommitCount() {
     try {
@@ -73,7 +80,7 @@ android {
         applicationId "com.alegado.reader"
         minSdk 21
         targetSdk 36
-        versionCode 10010
+        versionCode appVersionCode
         versionName version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         project.ext.set("archivesBaseName", name + "_" + version)
@@ -127,17 +134,29 @@ android {
         }
     }
 
+    // 按 ABI 拆分：每个架构单独出包（体积显著变小），同时保留 universal 包
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+            universalApk true
+        }
+    }
+
     android.applicationVariants.configureEach { variant ->
-        variant.outputs.configureEach {
-            def flavor = variant.productFlavors[0].name
-            outputFileName = "${name}_${flavor}_${defaultConfig.versionName}.apk"
+        def flavor = variant.productFlavors[0].name
+        variant.outputs.configureEach { output ->
+            def abi = output.getFilter(com.android.build.OutputFile.ABI)
+            if (abi) {
+                outputFileName = "${name}_${flavor}_${defaultConfig.versionName}_${abi}.apk"
+            } else {
+                outputFileName = "${name}_${flavor}_${defaultConfig.versionName}_universal.apk"
+            }
         }
     }
 
 
-    room {
-        schemaDirectory "$projectDir/schemas"
-    }
     // 设定Room的KSP参数
     ksp {
         arg("room.incremental", "true")
@@ -174,6 +193,19 @@ android {
     lint { //忽略string翻译缺失，后面需要翻译时去掉，todo
         disable 'MissingTranslation'
     }
+}
+
+// Room 数据库架构导出（供迁移测试使用）
+room {
+    schemaDirectory(file("$projectDir/schemas").absolutePath)
+}
+
+// 依赖瘦身：本项目不使用投屏/统计/埋点，剔除其传递依赖（不影响现有功能）
+configurations.configureEach {
+    exclude group: 'com.google.firebase'
+    exclude group: 'com.google.android.gms', module: 'play-services-cast'
+    exclude group: 'com.google.android.gms', module: 'play-services-cast-framework'
+    exclude group: 'com.google.android.datatransport'
 }
 
 dependencies {

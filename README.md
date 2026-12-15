@@ -2,28 +2,31 @@
 
 > 一款安静下来的阅读器 · A quieter reading app
 
-A-Legado 是一款 Android 本地阅读器：书源规则、订阅、听书、缓存、同步等功能齐备，界面采用「暖沙 + 墨金」视觉体系与全新品牌图标。
+A-Legado 是一款 Android 本地阅读器：书源规则、订阅、听书、缓存、同步等功能齐备，界面采用「暖纸 + 墨夜 + 鎏金」视觉体系、内置多款开源字体与全新品牌图标。
 
 ## 特性
 
 - **书源与订阅**：自定义书源、订阅源、目录规则、替换净化规则，导入导出互通
 - **书源校验**：批量校验书源，可开启「校验失败后提示删除」——成功的书源保留，失败的询问一次是否删除，删除后可撤销
 - **阅读体验**：翻页动画、字体字号、行距段距、背景与夜间模式、朗读（TTS）与听书
+- **排版与字体**：内置 Inter / Newsreader / JetBrains Mono / 霞鹜文楷，中文字体自动装配到字体列表
+- **主题**：8 套预设主题（纸白、暖砂、黛青、松墨、墨夜、深海、碳灰、A屏黑），支持自定义配色与背景图
 - **本地与缓存**：epub / txt / umd 本地书、离线缓存、章节下载
 - **同步备份**：WebDAV 备份与恢复、本地备份、书源与配置导入导出
 - **无遥测**：不设服务端，不集成统计、广告、崩溃上报 SDK
 
 ## 下载
 
-- 安装包（v1.0.1，Android 7.0+）：[Releases › v1.0.1 › Assets](../../releases/download/v1.0.1/A-Legado_v1.0.1.apk)
-- 发行说明：[Releases › v1.0.1](../../releases/tag/v1.0.1)
-- 校验（SHA-256）：`274C2A9C84B3493E211119557AC5A396451E573A3EAEBC7115D0359B0EF358B1`
+- 安装包（v1.1.0，Android 5.0+）：[Releases › 最新版本 › Assets](../../releases/latest)
+- 通用包：`A-Legado_app_1.1.0_universal.apk`
+- 按架构分包：`arm64-v8a` / `armeabi-v7a` / `x86_64` / `x86`（体积更小，按手机架构选一个即可）
+- 每个版本附带 `SHA256SUMS.txt` 与混淆映射，下载后建议先核对校验和
 
 包名 `com.alegado.reader`，应用名 A-Legado，签名证书 `CN=A-Legado`（SHA-256 `2c9c5278acf95eb8e82d1663465e37c3467dfacbcf6e4d31975222363caabb6a`）。
 
 ## 构建
 
-环境：JDK 17、Android SDK Platform 36、Gradle 8.14.4。
+环境：JDK 17、Android SDK Platform 36、Gradle 8.14.4（已带 Wrapper）。
 
 ```bash
 # 1. 配置 SDK 路径
@@ -36,11 +39,22 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 #   keyAlias=alegado
 #   keyPassword=******
 
-# 3. 构建
-./gradlew :app:assembleRelease
+# 3. 构建（同时产出 per-ABI 与 universal 共 5 个包）
+./gradlew :app:assembleAppRelease
 ```
 
-产物路径：`app/build/outputs/apk/app/release/`。
+本地一键出包（含 SHA256SUMS）：`powershell -File scripts\build-release.ps1`
+
+版本号只需改 `version.properties`（`versionName` / `versionCode`），CI 与 Gradle 都读取它。
+
+## 持续集成
+
+- `CI`：推送与 PR 触发，依次执行 编译 → 单元测试 → 品牌痕迹扫描，静态检查作为提示
+- `Release`：推送 `v*` 标签自动构建并发布，需要仓库 Secrets：`KEYSTORE_BASE64`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`
+
+## 字体
+
+内置字体的授权与来源见 `app/src/main/assets/字体说明.md`，均为 SIL Open Font License 1.1。
 
 ## 目录结构
 

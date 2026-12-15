@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#FF1C232C</color>
-    <color name="primaryDark">#FF141A21</color>
+    <!-- A-Legado 夜间色板 · 墨夜 -->
+    <color name="primary">#FF141C25</color>
+    <color name="primaryDark">#FF0C1118</color>
     <color name="accent">#FFD8B87E</color>
 
     <color name="disabled">@color/md_dark_disabled</color>
 
-    <color name="background">#FF11151B</color>
-    <color name="background_card">#FF1A2028</color>
-    <color name="background_menu">#FF232A33</color>
+    <color name="background">#FF0E141B</color>
+    <color name="background_card">#FF161E27</color>
+    <color name="background_menu">#FF1D2731</color>
     <color name="background_prefs">#10303030</color>
 
     <color name="night_mask">#69000000</color>
@@ -18,6 +19,7 @@
     <color name="transparent30">#30ffffff</color>
     <color name="transparent50">#50ffffff</color>
 
+    <color name="divider">#26EFE4CE</color>
     <color name="bg_divider_line">#363636</color>
 
     <color name="btn_bg_press">#634D4D4D</color>
@@ -32,14 +34,13 @@
     <color name="tv_btn_normal_black">#737373</color>
     <color name="tv_btn_press_black">#565656</color>
 
-    <color name="primaryText">#ffffffff</color>
-    <color name="secondaryText">#b3ffffff</color>
-    <color name="tv_text_summary">#B3B3B3</color>
-    <color name="menu_color_default">#b7b7b7</color>
-
+    <color name="primaryText">#FFF3EFE7</color>
+    <color name="secondaryText">#B3C9C0B2</color>
+    <color name="tv_text_summary">#B3C9C0B2</color>
+    <color name="menu_color_default">#B8C8BFB2</color>
 
     <color name="tv_text_button_nor">#303030</color>
 
     <!--statusBarBackground-->
-    <color name="navigation_bar_bag">#222222</color>
+    <color name="navigation_bar_bag">#FF0E141B</color>
 </resources>

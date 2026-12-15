@@ -1,12 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- A-Legado 品牌色 -->
+    <!-- ===== A-Legado 品牌色板 · 墨夜 + 暖纸 + 鎏金 ===== -->
     <color name="launcher_background">#FF16212F</color>
     <color name="brand_ink">#FF16212F</color>
-    <color name="brand_ink_deep">#FF0E1620</color>
+    <color name="brand_ink_deep">#FF0C131C</color>
+    <color name="brand_ink_soft">#FF243244</color>
     <color name="brand_gold">#FFC8A46A</color>
-    <color name="brand_gold_soft">#FFE8D9BE</color>
-    <color name="brand_paper">#FFF7F5F1</color>
+    <color name="brand_gold_deep">#FF9A7434</color>
+    <color name="brand_gold_soft">#FFEFE4CE</color>
+    <color name="brand_paper">#FFFAF7F1</color>
+    <color name="brand_paper_deep">#FFF3EEE3</color>
+    <color name="brand_line">#FFE4DCCC</color>
+    <color name="brand_card">#FFFFFFFF</color>
+
+    <!-- 运行时主题默认值（不随 DayNight 切换，由 ThemeConfig 决定 day/night 取哪一组） -->
+    <color name="theme_day_primary">#FFFFFFFF</color>
+    <color name="theme_day_accent">#FFB98A45</color>
+    <color name="theme_day_background">#FFF6F1E8</color>
+    <color name="theme_day_bottom">#FFFFFFFF</color>
+    <color name="theme_night_primary">#FF141C25</color>
+    <color name="theme_night_accent">#FFD8B87E</color>
+    <color name="theme_night_background">#FF0E141B</color>
+    <color name="theme_night_bottom">#FF141C25</color>
 
     <!-- 启动图标可选底色（设置-主题-更换图标） -->
     <color name="icon_bg_1">#FF16212F</color>
@@ -18,25 +33,25 @@
     <color name="icon_bg_7">#FF2B2233</color>
     <color name="icon_bg_8">#FF3A2A20</color>
 
-    <color name="primary">#FFF2EBDD</color>
-    <color name="primaryDark">#FFE5DBC7</color>
-    <color name="accent">@color/brand_gold</color>
+    <color name="primary">#FFFFFFFF</color>
+    <color name="primaryDark">#FFF3EEE3</color>
+    <color name="accent">#FFB98A45</color>
 
     <color name="disabled">@color/md_light_disabled</color>
 
-    <color name="divider">#1F16212F</color>
+    <color name="divider">#1A8A7B63</color>
 
     <color name="lightBlue_color">#FFC8A46A</color>
 
-    <color name="error">#eb4333</color>
-    <color name="success">#439b53</color>
+    <color name="error">#FFD24B3E</color>
+    <color name="success">#FF3F8F5B</color>
 
     <color name="night_mask">#00000000</color>
 
-    <color name="background">@color/brand_paper</color>
+    <color name="background">#FFF6F1E8</color>
     <color name="background_card">#FFFFFFFF</color>
-    <color name="background_menu">#FFF1ECE3</color>
-    <color name="background_prefs">#B3FFFFFF</color>
+    <color name="background_menu">#FFFCF8F0</color>
+    <color name="background_prefs">#E6FFFDF8</color>
 
     <color name="transparent">#00000000</color>
 
@@ -45,7 +60,7 @@
     <color name="transparent30">#30000000</color>
     <color name="transparent50">#50000000</color>
 
-    <color name="highlight">#d3321b</color>
+    <color name="highlight">#FF9A7434</color>
 
     <color name="btn_bg_press">#63ACACAC</color>
     <color name="btn_bg_press_2">#63858585</color>
@@ -57,12 +72,12 @@
     <color name="tv_btn_normal_black">#737373</color>
     <color name="tv_btn_press_black">#adadad</color>
 
-    <color name="primaryText">#de000000</color>
-    <color name="secondaryText">#8a000000</color>
-    <color name="tv_text_summary">#8A2C2C2C</color>
+    <!-- 文字层级：主 #1E2733 / 次 #6B6258 / 弱 #9A9186 -->
+    <color name="primaryText">#E61E2733</color>
+    <color name="secondaryText">#996B6258</color>
+    <color name="tv_text_summary">#8F6B6258</color>
     <color name="tv_text_book_detail">#dfdfdf</color>
-    <color name="menu_color_default">#383838</color>
-
+    <color name="menu_color_default">#FF2E3A45</color>
 
     <color name="tv_text_button_nor">#efefef</color>
 
@@ -71,10 +86,10 @@
     <color name="darker_gray">#aaaaaaaa</color>
 
     <!-- 分格线背景色 -->
-    <color name="bg_divider_line">#8fe0e0e0</color>
+    <color name="bg_divider_line">#8FE6DECE</color>
     <!--statusBarBackground-->
     <color name="status_bar_bag">#19000000</color>
-    <color name="navigation_bar_bag">#f4f4f4</color>
+    <color name="navigation_bar_bag">#FFF3EEE3</color>
 
     <!--base-color-->
     <color name="translucent">#99343434</color>
@@ -98,11 +113,11 @@
     <!-- 38% -->
     <color name="ate_text_disabled_light">#61000000</color>
     <!-- 54% -->
-    <color name="ate_secondary_text_light">#8A000000</color>
-    <color name="ate_icon_light">#8A000000</color>
-    <color name="ate_control_normal_light">#8A000000</color>
+    <color name="ate_secondary_text_light">#996B6258</color>
+    <color name="ate_icon_light">#996B6258</color>
+    <color name="ate_control_normal_light">#996B6258</color>
     <!-- 87% -->
-    <color name="ate_primary_text_light">#DE000000</color>
+    <color name="ate_primary_text_light">#E61E2733</color>
     <!--Grey 50, #FAFAFA, Opacity  100%-->
     <color name="ate_switch_thumb_normal_light">#FFFAFAFA</color>
     <!--Grey 400, #BDBDBD, Opacity  100%-->
@@ -121,9 +136,9 @@
     <color name="ate_button_text_disabled_dark">#4DFFFFFF</color>
     <color name="ate_text_disabled_dark">#4DFFFFFF</color>
     <!-- 70% -->
-    <color name="ate_secondary_text_dark">#B3FFFFFF</color>
-    <color name="ate_icon_dark">#B3FFFFFF</color>
-    <color name="ate_control_normal_dark">#B3FFFFFF</color>
+    <color name="ate_secondary_text_dark">#B3E8E1D6</color>
+    <color name="ate_icon_dark">#B3E8E1D6</color>
+    <color name="ate_control_normal_dark">#B3E8E1D6</color>
     <!-- 100% -->
     <color name="ate_primary_text_dark">#FFFFFFFF</color>
     <!--Grey 400, #BDBDBD, Opacity  100%-->

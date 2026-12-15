@@ -9,6 +9,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
 import android.os.Build
+import android.os.StrictMode
 import com.github.liuyueyi.quick.transfer.constants.TransType
 import com.jeremyliao.liveeventbus.LiveEventBus
 import com.jeremyliao.liveeventbus.logger.DefaultLogger
@@ -43,6 +44,7 @@ import com.alegado.reader.help.config.ReadBookConfig
 import com.alegado.reader.help.config.ThemeConfig.applyDayNight
 import com.alegado.reader.help.config.ThemeConfig.applyDayNightInit
 import com.alegado.reader.help.coroutine.Coroutine
+import com.alegado.reader.help.font.BundledFonts
 import com.alegado.reader.help.http.Cronet
 import com.alegado.reader.help.http.ObsoleteUrlFactory
 import com.alegado.reader.help.http.okHttpClient
@@ -72,6 +74,9 @@ class App : Application() {
         CrashHandler(this)
         if (isDebuggable) {
             ThreadUtils.setThreadAssertsDisabledForTesting(true)
+        }
+        if (BuildConfig.DEBUG) {
+            enableStrictMode()
         }
         oldConfig = Configuration(resources.configuration)
         applyDayNightInit(this)
@@ -107,6 +112,8 @@ class App : Application() {
             BookHelp.clearInvalidCache()
             Backup.clearCache()
             ReadBookConfig.clearBgAndCache()
+            //解包内置开源字体到字体目录（仅首次或字体包升级时执行）
+            BundledFonts.ensureInstalled(this@App)
 //            ThemeConfig.clearBg() //每次手动切换主题时清理多余图片
             //初始化简繁转换引擎
             when (AppConfig.chineseConverterType) {
@@ -124,6 +131,26 @@ class App : Application() {
                 AppWebDav.downloadAllBookProgress()
             }
         }
+    }
+
+    /**
+     * 仅 Debug 生效：磁盘/网络与资源泄漏检测，只记录日志，不改变 Release 行为。
+     */
+    private fun enableStrictMode() {
+        StrictMode.setThreadPolicy(
+            StrictMode.ThreadPolicy.Builder()
+                .detectDiskReads()
+                .detectDiskWrites()
+                .detectNetwork()
+                .penaltyLog()
+                .build()
+        )
+        StrictMode.setVmPolicy(
+            StrictMode.VmPolicy.Builder()
+                .detectLeakedClosableObjects()
+                .penaltyLog()
+                .build()
+        )
     }
 
     override fun attachBaseContext(base: Context) {
