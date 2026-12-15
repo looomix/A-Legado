@@ -1,4 +1,4 @@
-# 阅读[API](/app/src/main/java/com/alegado/reader/api/controller)
+# A-Legado [API](/app/src/main/java/com/alegado/reader/api/controller)
 
 ## 对于[Web](/app/src/main/java/com/alegado/reader/web/)的配置
 

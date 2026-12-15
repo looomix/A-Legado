@@ -5,9 +5,9 @@
     "enabled": true,
     "singleUrl": true,
     "sourceGroup": "alegado",
-    "sourceIcon": "https://raw.githubusercontent.com/looomix/A-Legado/main/yuque.png",
+    "sourceIcon": "",
     "sourceName": "使用说明",
-    "sourceUrl": "https://github.com/looomix/A-Legado"
+    "sourceUrl": ""
   },
   {
     "cacheFirst": false,
@@ -25,7 +25,7 @@
     "preload": false,
     "showWebLog": false,
     "singleUrl": true,
-    "sourceIcon": "https://raw.githubusercontent.com/looomix/A-Legado/main/ycktb.gif",
+    "sourceIcon": "",
     "sourceName": "源仓库",
     "sourceUrl": "http@js:eval(String(cache.getFromMemory('yckdm')))",
     "type": 0
@@ -35,8 +35,8 @@
     "enableJs": true,
     "enabled": true,
     "singleUrl": true,
-    "sourceComment": "版本：在线版\n——洛娅橙",
-    "sourceIcon": "https://raw.githubusercontent.com/looomix/A-Legado/main/drtb.gif",
+    "sourceComment": "版本：在线版",
+    "sourceIcon": "",
     "sourceName": "导入",
     "sourceUrl": "https://lyc.ydz6.com/b/daoru"
   },

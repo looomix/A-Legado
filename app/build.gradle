@@ -19,7 +19,7 @@ static def releaseTime() {
 }
 
 def name = "A-Legado"
-def version = "1." + releaseTime()
+def version = "1.0.0"
 
 static def gitCommitCount() {
     try {

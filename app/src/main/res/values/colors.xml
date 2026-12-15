@@ -18,8 +18,8 @@
     <color name="icon_bg_7">#FF2B2233</color>
     <color name="icon_bg_8">#FF3A2A20</color>
 
-    <color name="primary">@color/brand_ink</color>
-    <color name="primaryDark">@color/brand_ink_deep</color>
+    <color name="primary">#FFF2EBDD</color>
+    <color name="primaryDark">#FFE5DBC7</color>
     <color name="accent">@color/brand_gold</color>
 
     <color name="disabled">@color/md_light_disabled</color>
