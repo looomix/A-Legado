@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp">
+
+    <Space
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <ImageView
+        android:id="@+id/iv_book"
+        android:layout_width="118dp"
+        android:layout_height="118dp"
+        android:src="@drawable/brand_logo"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/app_name" />
+
+    <LinearLayout
+        android:id="@+id/tv_brand"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <com.alegado.reader.ui.widget.text.AccentTextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textSize="38sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.06"
+            android:includeFontPadding="false"
+            tools:ignore="HardcodedText" />
+
+        <View
+            android:id="@+id/vw_title_line"
+            android:layout_width="30dp"
+            android:layout_height="2dp"
+            android:layout_marginTop="16dp"
+            android:background="@color/accent" />
+
+        <com.alegado.reader.ui.widget.text.AccentTextView
+            android:id="@+id/tv_sub_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="静 读 · 悦 享"
+            android:textSize="13sp"
+            android:letterSpacing="0.24"
+            tools:ignore="HardcodedText" />
+    </LinearLayout>
+
+    <Space
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:layout_weight="1.15" />
+
+    <com.alegado.reader.ui.widget.text.AccentTextView
+        android:id="@+id/tv_gzh"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="42dp"
+        android:text="把每一页，读成自己的时光"
+        android:textSize="12.5sp"
+        android:letterSpacing="0.12"
+        android:gravity="center_horizontal"
+        tools:ignore="HardcodedText" />
+
+</LinearLayout>
