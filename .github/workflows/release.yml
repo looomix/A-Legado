@@ -43,7 +43,7 @@ jobs:
 
       - name: 安装 Android SDK
         if: steps.check.outputs.skip == 'false'
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: 安装 SDK 平台与构建工具
         if: steps.check.outputs.skip == 'false'
