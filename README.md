@@ -14,8 +14,9 @@ A-Legado 是一款 Android 本地阅读器：书源规则、订阅、听书、�
 
 ## 下载
 
-- 安装包（v1.0.0，Android 7.0+）：[`dist/A-Legado_v1.0.0.apk`](dist/A-Legado_v1.0.0.apk)
-- 发行说明：[Releases · v1.0.0](../../releases/tag/v1.0.0)
+- 安装包（v1.0.0，Android 7.0+）：[Releases › v1.0.0 › Assets](../../releases/download/v1.0.0/A-Legado_v1.0.0.apk)
+- 发行说明：[Releases › v1.0.0](../../releases/tag/v1.0.0)
+- 校验（SHA-256）：`8AD928E47FBAE06D65F9E97A73CD5717CEB9ADFEB0246C4EB2CEDF43191515F3`
 
 包名 `com.alegado.reader`，应用名 A-Legado，签名证书 `CN=A-Legado`（SHA-256 `2c9c5278acf95eb8e82d1663465e37c3467dfacbcf6e4d31975222363caabb6a`）。
 

@@ -31,3 +31,5 @@ keystore.properties
 /app/so/
 /app/release/
 !dist/*.apk
+
+dist/
