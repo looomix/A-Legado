@@ -1,0 +1,90 @@
+[
+  {
+    "themeName": "纸白",
+    "isNightTheme": false,
+    "primaryColor": "#FFFFFF",
+    "accentColor": "#B98A45",
+    "backgroundColor": "#F6F1E8",
+    "bottomBackground": "#FFFFFF",
+    "transparentNavBar": false,
+    "backgroundImgPath": null,
+    "backgroundImgBlur": 0
+  },
+  {
+    "themeName": "暖砂",
+    "isNightTheme": false,
+    "primaryColor": "#FDFBF6",
+    "accentColor": "#A8622F",
+    "backgroundColor": "#F4EDE1",
+    "bottomBackground": "#FBF7EF",
+    "transparentNavBar": false,
+    "backgroundImgPath": null,
+    "backgroundImgBlur": 0
+  },
+  {
+    "themeName": "黛青",
+    "isNightTheme": false,
+    "primaryColor": "#F2F6F7",
+    "accentColor": "#2F6F7E",
+    "backgroundColor": "#EAF0F1",
+    "bottomBackground": "#F6FAFB",
+    "transparentNavBar": false,
+    "backgroundImgPath": null,
+    "backgroundImgBlur": 0
+  },
+  {
+    "themeName": "松墨",
+    "isNightTheme": false,
+    "primaryColor": "#F4F6F2",
+    "accentColor": "#4A6B4F",
+    "backgroundColor": "#EDF1EA",
+    "bottomBackground": "#F7FAF5",
+    "transparentNavBar": false,
+    "backgroundImgPath": null,
+    "backgroundImgBlur": 0
+  },
+  {
+    "themeName": "墨夜",
+    "isNightTheme": true,
+    "primaryColor": "#141C25",
+    "accentColor": "#D8B87E",
+    "backgroundColor": "#0E141B",
+    "bottomBackground": "#141C25",
+    "transparentNavBar": false,
+    "backgroundImgPath": null,
+    "backgroundImgBlur": 0
+  },
+  {
+    "themeName": "深海",
+    "isNightTheme": true,
+    "primaryColor": "#0F1B26",
+    "accentColor": "#6FA8C7",
+    "backgroundColor": "#0A141C",
+    "bottomBackground": "#0F1B26",
+    "transparentNavBar": false,
+    "backgroundImgPath": null,
+    "backgroundImgBlur": 0
+  },
+  {
+    "themeName": "碳灰",
+    "isNightTheme": true,
+    "primaryColor": "#1B1B1B",
+    "accentColor": "#C9C2B4",
+    "backgroundColor": "#121212",
+    "bottomBackground": "#1B1B1B",
+    "transparentNavBar": false,
+    "backgroundImgPath": null,
+    "backgroundImgBlur": 0
+  },
+  {
+    "themeName": "A屏黑",
+    "isNightTheme": true,
+    "primaryColor": "#000000",
+    "accentColor": "#FFFFFF",
+    "backgroundColor": "#000000",
+    "bottomBackground": "#000000",
+    "transparentNavBar": false,
+    "backgroundImgPath": null,
+    "backgroundImgBlur": 0
+  }
+]

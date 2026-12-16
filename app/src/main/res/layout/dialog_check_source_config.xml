@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="?attr/actionBarStyle"
+        app:title="@string/check_source_config"
+        app:popupTheme="@style/AppTheme.PopupOverlay"
+        app:titleTextAppearance="@style/ToolbarTitle" />
+
+    <com.alegado.reader.ui.widget.text.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingTop="3dp">
+
+        <com.alegado.reader.lib.theme.view.ThemeEditText
+            android:id="@+id/check_source_timeout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/check_source_timeout"
+            android:digits="1234567890"
+            tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+    </com.alegado.reader.ui.widget.text.TextInputLayout>
+
+    <com.alegado.reader.lib.theme.view.ThemeCheckBox
+        android:id="@+id/w_source_comment"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/write_source_comment" />
+
+    <com.alegado.reader.lib.theme.view.ThemeCheckBox
+        android:id="@+id/prompt_delete_invalid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/check_prompt_delete_invalid" />
+
+    <TextView
+        android:id="@+id/prompt_delete_invalid_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="6dp"
+        android:text="@string/check_prompt_delete_invalid_hint"
+        android:textSize="12sp"
+        android:textColor="@color/secondaryText"
+        tools:ignore="RtlSymmetry" />
+
+    <com.alegado.reader.ui.widget.text.AccentTextView
+        android:paddingStart="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/check_source_item"
+        tools:ignore="RtlSymmetry" />
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:layout_width="match_parent"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:layout_height="wrap_content"
+        app:flexWrap="wrap"
+        app:justifyContent="flex_start">
+
+        <com.alegado.reader.lib.theme.view.ThemeCheckBox
+            android:id="@+id/check_domain"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/domain" />
+        <com.alegado.reader.lib.theme.view.ThemeCheckBox
+            android:id="@+id/check_search"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/search" />
+        <com.alegado.reader.lib.theme.view.ThemeCheckBox
+            android:id="@+id/check_discovery"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/discovery" />
+        <com.alegado.reader.lib.theme.view.ThemeCheckBox
+            android:id="@+id/check_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/source_tab_info" />
+        <com.alegado.reader.lib.theme.view.ThemeCheckBox
+            android:id="@+id/check_category"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/chapter_list" />
+        <com.alegado.reader.lib.theme.view.ThemeCheckBox
+            android:id="@+id/check_content"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/main_body" />
+
+    </com.google.android.flexbox.FlexboxLayout>
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        app:justifyContent="flex_end">
+
+        <com.alegado.reader.ui.widget.text.AccentTextView
+            android:id="@+id/tv_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:text="@string/cancel"
+            tools:ignore="RtlHardcoded" />
+
+        <com.alegado.reader.ui.widget.text.AccentTextView
+            android:id="@+id/tv_ok"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:text="@string/ok"
+            tools:ignore="RtlHardcoded" />
+
+    </com.google.android.flexbox.FlexboxLayout>
+</LinearLayout>
