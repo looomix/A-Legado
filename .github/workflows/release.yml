@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: 拉取代码
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
 
       - name: 检查签名配置
         id: check
