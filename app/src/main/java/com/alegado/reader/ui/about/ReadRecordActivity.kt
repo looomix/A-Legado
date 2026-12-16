@@ -150,7 +150,7 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
     private val dayFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 
     private fun initStats() {
-        binding.tvGoalEdit.setOnClickListener {
+        binding.readStats.tvGoalEdit.setOnClickListener {
             val goal = getPrefInt(PreferKey.readingGoalMinutes, 30).coerceAtLeast(5)
             NumberPickerDialog(this)
                 .setTitle(getString(R.string.reading_goal))
@@ -217,11 +217,11 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
     private fun renderStats(stats: StatsData) {
         val todayMinutes = (stats.todayTime / 60000L).toInt()
         val goal = getPrefInt(PreferKey.readingGoalMinutes, 30).coerceAtLeast(1)
-        binding.tvTodayTime.text = getString(R.string.read_stats_today, formatDuring(stats.todayTime))
-        binding.tvGoalProgress.text = getString(R.string.read_stats_goal_progress, todayMinutes, goal)
-        binding.pbGoal.progress = ((todayMinutes * 100f / goal).toInt()).coerceIn(0, 100)
-        binding.chartView.setData(stats.labels, stats.values)
-        binding.tvStatsSummary.text = getString(R.string.read_stats_summary, stats.activeDays, stats.streak)
+        binding.readStats.tvTodayTime.text = getString(R.string.read_stats_today, formatDuring(stats.todayTime))
+        binding.readStats.tvGoalProgress.text = getString(R.string.read_stats_goal_progress, todayMinutes, goal)
+        binding.readStats.pbGoal.progress = ((todayMinutes * 100f / goal).toInt()).coerceIn(0, 100)
+        binding.readStats.chartView.setData(stats.labels, stats.values)
+        binding.readStats.tvStatsSummary.text = getString(R.string.read_stats_summary, stats.activeDays, stats.streak)
         val topText = buildString {
             append(getString(R.string.read_stats_top_books))
             stats.topBooks.forEachIndexed { index, pair ->
@@ -229,7 +229,7 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
                 append(getString(R.string.read_stats_top_book_item, index + 1, pair.first, formatDuring(pair.second)))
             }
         }
-        binding.tvTopBooks.text = topText
+        binding.readStats.tvTopBooks.text = topText
     }
 
     private fun initData(searchKey: String? = null) {

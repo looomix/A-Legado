@@ -58,7 +58,9 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <include layout="@layout/view_read_stats" />
+    <include
+        android:id="@+id/read_stats"
+        layout="@layout/view_read_stats" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"

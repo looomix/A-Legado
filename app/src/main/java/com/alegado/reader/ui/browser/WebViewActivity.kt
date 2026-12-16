@@ -55,6 +55,7 @@ import com.alegado.reader.help.http.CookieManager as AppCookieManager
 import androidx.core.net.toUri
 import com.alegado.reader.exception.NoStackTraceException
 import com.alegado.reader.help.webView.PooledWebView
+import com.alegado.reader.help.config.AppConfig
 import com.alegado.reader.help.webView.VisibleWebMediaPolicy
 import com.alegado.reader.help.webView.WebViewPool
 import com.alegado.reader.help.webView.WebViewPool.BLANK_HTML

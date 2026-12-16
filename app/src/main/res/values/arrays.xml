@@ -218,4 +218,12 @@
 		<item>system</item>
 		<item>inter</item>
 	</string-array>
+    <string-array name="ui_font_weight_entries">
+        <item>@string/ui_font_weight_normal</item>
+        <item>@string/ui_font_weight_bold</item>
+    </string-array>
+    <string-array name="ui_font_weight_values">
+        <item>normal</item>
+        <item>bold</item>
+    </string-array>
 </resources>

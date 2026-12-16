@@ -122,6 +122,7 @@ class CheckSourceService : BaseService() {
                 }
             }.onStart {
                 CheckSource.isChecking = true
+                CheckSource.rememberFailedSources(emptyList())
                 originSize = ids.size
                 finishCount = 0
                 failedSources.clear()

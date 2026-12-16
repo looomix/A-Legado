@@ -135,7 +135,7 @@ object Restore {
         fun count(name: String): Int {
             val file = File(previewPath, name)
             if (!file.exists()) return 0
-            return runCatching { GSON.fromJsonArray<Any>(file).getOrThrow().size }.getOrDefault(0)
+            return runCatching { GSON.fromJsonArray<Any>(file.readText()).getOrThrow().size }.getOrDefault(0)
         }
         val preview = RestorePreview(
             bookCount = count("bookshelf.json"),

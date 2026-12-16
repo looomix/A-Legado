@@ -886,7 +886,7 @@ class ReadBookActivity : BaseReadBookActivity(),
                             bookName = it.name,
                             bookAuthor = it.author,
                             chapterIndex = it.durChapterIndex,
-                            chapterTitle = it.durChapterTitle,
+                            chapterTitle = it.durChapterTitle.orEmpty(),
                             excerpt = selectedText.trim()
                         )
                     )

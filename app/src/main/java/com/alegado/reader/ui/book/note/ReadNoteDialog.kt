@@ -47,6 +47,7 @@ class ReadNoteDialog() : BaseDialogFragment(R.layout.dialog_bookmark, true) {
             putString("chapterTitle", note.chapterTitle)
             putString("excerpt", note.excerpt)
             putString("content", note.content)
+            putLong("createTime", note.createTime)
         }
     }
 
@@ -82,7 +83,8 @@ class ReadNoteDialog() : BaseDialogFragment(R.layout.dialog_bookmark, true) {
                 chapterIndex = args.getInt("chapterIndex"),
                 chapterTitle = args.getString("chapterTitle").orEmpty(),
                 excerpt = excerpt,
-                content = content
+                content = content,
+                createTime = args.getLong("createTime", System.currentTimeMillis())
             )
             lifecycleScope.launch {
                 withContext(IO) {

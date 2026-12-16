@@ -23,6 +23,7 @@ import com.alegado.reader.utils.dpToPx
 import com.alegado.reader.utils.externalCache
 import com.alegado.reader.utils.setLayout
 import com.alegado.reader.utils.share
+import com.alegado.reader.utils.showDialogFragment
 import com.alegado.reader.utils.toastOnUi
 import com.alegado.reader.utils.viewbindingdelegate.viewBinding
 import kotlinx.coroutines.Dispatchers.IO
@@ -178,7 +179,7 @@ class ReadNotesDialog : BaseDialogFragment(R.layout.dialog_read_notes, true) {
                         }
                     }
                     val dir = File(requireContext().externalCache, "notes").apply { mkdirs() }
-                    val file = File(dir, "${bookName.ifBlank { "notes" }.replace(Regex("[\\\\/:*?\"<>|]"), "_")}.md")
+                    val file = File(dir, "${bookName.ifBlank { "notes" }.replace(Regex("[\\\\/:*?\"<>|]"), "_").replace("..", "_")}.md")
                     file.writeText(md)
                     file
                 }
