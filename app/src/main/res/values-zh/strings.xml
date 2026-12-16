@@ -1305,4 +1305,12 @@
     <string name="check_report_copied">报告已复制</string>
     <string name="check_report_saved">报告已保存：%1$s</string>
     <string name="check_report_empty">暂无校验报告</string>
+    <string name="check_report_idle">最近一次校验没有失败书源</string>
+    <string name="check_report_summary_total">共 %1$d 个失败书源 · %2$d 类原因</string>
+    <string name="check_report_filter_all">全部（%1$d）</string>
+    <string name="check_report_select_all">全选</string>
+    <string name="check_report_unselect_all">取消全选</string>
+    <string name="check_report_select_first">请先选择书源</string>
+    <string name="check_report_nothing_processed">没有可处理的书源</string>
+    <string name="check_report_export">导出报告</string>
 </resources>

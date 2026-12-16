@@ -50,6 +50,15 @@ object CheckSource {
 
     fun lastReportSources(): List<CheckFailedSource> = lastFailedSources
 
+    /**
+     * 从最近一次报告中移除已处理的书源
+     */
+    fun removeFromLastReport(urls: Collection<String>) {
+        if (urls.isEmpty()) return
+        val urlSet = urls.toSet()
+        lastFailedSources = lastFailedSources.filterNot { it.bookSourceUrl in urlSet }
+    }
+
     fun shouldSkipWebVerification(): Boolean = isChecking && skipWebVerification
 
     //本轮校验失败的书源,校验结束后由界面取出并询问如何处置

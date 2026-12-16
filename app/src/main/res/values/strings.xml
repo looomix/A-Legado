@@ -1412,4 +1412,12 @@
     <string name="check_report_copied">Report copied</string>
     <string name="check_report_saved">Report saved: %1$s</string>
     <string name="check_report_empty">No check report yet</string>
+    <string name="check_report_idle">No failed sources in the last check</string>
+    <string name="check_report_summary_total">%1$d failed source(s) · %2$d reason(s)</string>
+    <string name="check_report_filter_all">All (%1$d)</string>
+    <string name="check_report_select_all">Select all</string>
+    <string name="check_report_unselect_all">Unselect all</string>
+    <string name="check_report_select_first">Select sources first</string>
+    <string name="check_report_nothing_processed">Nothing to process</string>
+    <string name="check_report_export">Export report</string>
 </resources>

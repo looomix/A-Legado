@@ -191,7 +191,7 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
         when (item.itemId) {
             R.id.menu_add_book_source -> startActivity<BookSourceEditActivity>()
             R.id.menu_import_qr -> qrResult.launch()
-            R.id.menu_check_report -> showCheckReportDialog()
+            R.id.menu_check_report -> startActivity<CheckReportActivity>()
             R.id.menu_group_manage -> showDialogFragment<GroupManageDialog>()
             R.id.menu_import_local -> importDoc.launch {
                 mode = HandleFileContract.FILE
@@ -603,55 +603,6 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
                 disableFailedSources(failed)
             }
             negativeButton(R.string.check_failed_keep)
-        }
-    }
-
-    /**
-     * 查看最近一次校验报告,支持复制与保存分享
-     */
-    private fun showCheckReportDialog() {
-        val failed = CheckSource.lastReportSources()
-        if (failed.isEmpty()) {
-            toastOnUi(getString(R.string.check_report_empty))
-            return
-        }
-        val text = CheckSource.buildReportText(failed)
-        alert(
-            title = getString(R.string.check_report_title),
-            message = text
-        ) {
-            positiveButton(R.string.check_report_copy) {
-                val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                cm?.setPrimaryClip(android.content.ClipData.newPlainText("check_report", text))
-                toastOnUi(getString(R.string.check_report_copied))
-            }
-            neutralButton(R.string.check_report_save) {
-                shareCheckReport(failed)
-            }
-            negativeButton(R.string.close)
-        }
-    }
-
-    /**
-     * 保存校验报告(json + txt)并调起分享
-     */
-    private fun shareCheckReport(failed: List<CheckSource.CheckFailedSource>) {
-        lifecycleScope.launch {
-            runCatching {
-                val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.getDefault())
-                    .format(java.util.Date())
-                val dir = java.io.File(externalCacheDir ?: cacheDir, "check-report").apply { mkdirs() }
-                val jsonFile = java.io.File(dir, "check-report-$stamp.json")
-                jsonFile.writeText(CheckSource.buildReportJson(failed))
-                val txtFile = java.io.File(dir, "check-report-$stamp.txt")
-                txtFile.writeText(CheckSource.buildReportText(failed))
-                jsonFile
-            }.onSuccess { file ->
-                toastOnUi(getString(R.string.check_report_saved, file.name))
-                share(file)
-            }.onFailure {
-                toastOnUi(it.localizedMessage ?: "save report error")
-            }
         }
     }
 
