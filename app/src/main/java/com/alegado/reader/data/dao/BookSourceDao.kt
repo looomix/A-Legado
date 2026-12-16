@@ -47,6 +47,21 @@ interface BookSourceDao {
     @Query(
         """select bp.*
         from book_sources b join book_sources_part bp on b.bookSourceUrl = bp.bookSourceUrl 
+        where b.bookSourceGroup like '%失效%' or b.bookSourceGroup like '%校验超时%'
+        order by b.customOrder asc"""
+    )
+    fun flowSearchInvalid(): Flow<List<BookSourcePart>>
+
+    @Query(
+        """select * from book_sources 
+        where bookSourceGroup like '%失效%' or bookSourceGroup like '%校验超时%'
+        order by customOrder asc"""
+    )
+    fun searchInvalid(): List<BookSource>
+
+    @Query(
+        """select bp.*
+        from book_sources b join book_sources_part bp on b.bookSourceUrl = bp.bookSourceUrl 
         where b.enabled = 1 
         and (b.bookSourceName like '%' || :searchKey || '%' 
         or b.bookSourceGroup like '%' || :searchKey || '%' 

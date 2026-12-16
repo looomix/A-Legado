@@ -197,11 +197,12 @@ data class BookSource(
     }
 
     fun removeErrorComment() {
-        bookSourceComment = bookSourceComment
-            ?.split("\n\n")
-            ?.filterNot {
-                it.startsWith("// Error: ")
-            }?.joinToString("\n")
+        val cleaned = bookSourceComment
+            ?.split("\n")
+            ?.filterNot { it.trim().startsWith("// Error: ") }
+            ?.joinToString("\n")
+            ?.trim()
+        bookSourceComment = cleaned?.ifBlank { null }
     }
 
     fun addErrorComment(e: Throwable) {

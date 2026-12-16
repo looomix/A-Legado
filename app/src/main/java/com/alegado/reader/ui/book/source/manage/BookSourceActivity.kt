@@ -345,6 +345,10 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
                     appDb.bookSourceDao.flowGroupSearch(key)
                 }
 
+                isInvalidSearchKey(searchKey) -> {
+                    appDb.bookSourceDao.flowSearchInvalid()
+                }
+
                 else -> {
                     appDb.bookSourceDao.flowSearch(searchKey)
                 }

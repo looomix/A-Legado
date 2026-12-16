@@ -200,9 +200,8 @@ class CheckSourceService : BaseService() {
     private suspend fun doCheckSource(source: BookSource) {
         Debug.startChecking(source)
         source.removeInvalidGroups()
-        if (CheckSource.wSourceComment) {
-            source.removeErrorComment()
-        }
+        // 无条件清理历史错误注释，避免校验成功后注释里残留“失效”等字样
+        source.removeErrorComment()
         //检测源地址可访问性
         if (CheckSource.checkDomain) {
             val domain = source.bookSourceUrl

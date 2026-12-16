@@ -39,14 +39,5 @@
     "sourceIcon": "",
     "sourceName": "导入",
     "sourceUrl": "https://lyc.ydz6.com/b/daoru"
-  },
-  {
-    "customOrder": 5,
-    "enableJs": true,
-    "enabled": true,
-    "singleUrl": true,
-    "sourceGroup": "alegado",
-    "sourceName": "Meow云",
-    "sourceUrl": "https://pan.miaogongzi.net"
   }
 ]

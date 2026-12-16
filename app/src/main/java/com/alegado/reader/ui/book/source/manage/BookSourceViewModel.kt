@@ -213,6 +213,10 @@ class BookSourceViewModel(application: Application) : BaseViewModel(application)
                 appDb.bookSourceDao.groupSearch(key)
             }
 
+            isInvalidSearchKey(searchKey) -> {
+                appDb.bookSourceDao.searchInvalid()
+            }
+
             else -> {
                 appDb.bookSourceDao.search(searchKey)
             }

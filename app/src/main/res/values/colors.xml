@@ -24,7 +24,6 @@
     <color name="theme_night_bottom">#FF141C25</color>
 
     <!-- 启动图标可选底色（设置-主题-更换图标） -->
-    <color name="icon_bg_1">#FFFFFFFF</color>
     <color name="icon_bg_2">#FFF4EFE6</color>
     <color name="icon_bg_3">#FF0E1620</color>
     <color name="icon_bg_4">#FF23313F</color>
