@@ -37,7 +37,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:fontFamily="@font/ui_medium"
+        android:fontFamily="?attr/uiFontFamilyMedium"
         android:letterSpacing="0.01"
         android:scrollbars="none"
         android:singleLine="true"

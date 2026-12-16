@@ -43,6 +43,23 @@
         android:title="@string/font_scale"
         app:iconSpaceReserved="false" />
 
+    <com.alegado.reader.lib.prefs.NameListPreference
+        android:defaultValue="system"
+        android:key="uiFont"
+        android:title="@string/ui_font"
+        app:entries="@array/ui_font_entries"
+        app:entryValues="@array/ui_font_values"
+        app:iconSpaceReserved="false" />
+
+        <com.alegado.reader.lib.prefs.NameListPreference
+            android:defaultValue="normal"
+            android:key="uiFontWeight"
+            android:title="@string/ui_font_weight"
+            android:summary="@string/ui_font_weight_summary"
+            app:entries="@array/ui_font_weight_entries"
+            app:entryValues="@array/ui_font_weight_values"
+            app:iconSpaceReserved="false" />
+
     <com.alegado.reader.lib.prefs.Preference
         android:key="coverConfig"
         android:title="@string/cover_config"

@@ -86,6 +86,7 @@ class CheckSourceConfig : BaseDialogFragment(R.layout.dialog_check_source_config
             binding.checkSourceTimeout.setText((timeout / 1000).toString())
             binding.wSourceComment.isChecked  = wSourceComment
             binding.promptDeleteInvalid.isChecked = promptDeleteInvalid
+            binding.skipWebVerification.isChecked = skipWebVerification
             binding.checkDomain.isChecked = checkDomain
             binding.checkSearch.isChecked = checkSearch
             binding.checkDiscovery.isChecked = checkDiscovery
@@ -118,6 +119,7 @@ class CheckSourceConfig : BaseDialogFragment(R.layout.dialog_check_source_config
                 }
                 wSourceComment = binding.wSourceComment.isChecked
                 promptDeleteInvalid = binding.promptDeleteInvalid.isChecked
+                skipWebVerification = binding.skipWebVerification.isChecked
                 checkDomain = binding.checkDomain.isChecked
                 checkSearch = binding.checkSearch.isChecked
                 checkDiscovery = binding.checkDiscovery.isChecked

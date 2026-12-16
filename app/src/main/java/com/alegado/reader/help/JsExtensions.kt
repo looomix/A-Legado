@@ -8,6 +8,7 @@ import cn.hutool.core.util.HexUtil
 import com.script.rhino.rhinoContext
 import com.script.rhino.rhinoContextOrNull
 import com.alegado.reader.constant.AppConst
+import com.alegado.reader.model.CheckSource
 import com.alegado.reader.constant.AppConst.dateFormat
 import com.alegado.reader.constant.AppLog
 import com.alegado.reader.constant.AppPattern
@@ -314,6 +315,12 @@ interface JsExtensions : JsEncodeUtils {
         SourceHelp.openVideoPlayer(getSource(), url, title, isFloat)
     }
 
+    private fun checkSkipWebVerification() {
+        if (CheckSource.shouldSkipWebVerification()) {
+            throw NoStackTraceException("需人工验证，已跳过")
+        }
+    }
+
     /**
      * 使用内置浏览器打开链接，手动验证网站防爬
      * @param url 要打开的链接
@@ -325,6 +332,7 @@ interface JsExtensions : JsEncodeUtils {
 
     fun startBrowser(url: String, title: String, html: String?) {
         rhinoContext.ensureActive()
+        checkSkipWebVerification()
         SourceVerificationHelp.startBrowser(getSource(), url, title, html=html)
     }
 
@@ -341,6 +349,7 @@ interface JsExtensions : JsEncodeUtils {
 
     fun startBrowserAwait(url: String, title: String, refetchAfterSuccess: Boolean, html: String?): StrResponse {
         rhinoContext.ensureActive()
+        checkSkipWebVerification()
         val pair = SourceVerificationHelp.getVerificationResult(
             getSource(), url, title, true, refetchAfterSuccess, html
         )
@@ -353,6 +362,7 @@ interface JsExtensions : JsEncodeUtils {
      */
     fun getVerificationCode(imageUrl: String): String {
         rhinoContext.ensureActive()
+        checkSkipWebVerification()
         return SourceVerificationHelp.getVerificationResult(getSource(), imageUrl, "", false).second
     }
 

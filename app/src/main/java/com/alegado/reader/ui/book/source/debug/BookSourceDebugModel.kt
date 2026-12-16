@@ -42,7 +42,23 @@ class BookSourceDebugModel(application: Application) : BaseViewModel(application
         }
     }
 
+    val logLines = arrayListOf<String>()
+
+    fun rawResponses(): List<Pair<String, String>> {
+        val list = arrayListOf<Pair<String, String>>()
+        searchSrc?.takeIf { it.isNotBlank() }?.let { list.add("搜索页" to it) }
+        bookSrc?.takeIf { it.isNotBlank() }?.let { list.add("详情页" to it) }
+        tocSrc?.takeIf { it.isNotBlank() }?.let { list.add("目录页" to it) }
+        contentSrc?.takeIf { it.isNotBlank() }?.let { list.add("正文页" to it) }
+        return list
+    }
+
+    fun clearLogs() {
+        logLines.clear()
+    }
+
     override fun printLog(state: Int, msg: String) {
+        logLines.add(msg)
         when (state) {
             10 -> searchSrc = msg
             20 -> bookSrc = msg

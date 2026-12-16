@@ -56,6 +56,24 @@
         android:textColor="@color/secondaryText"
         tools:ignore="RtlSymmetry" />
 
+    <com.alegado.reader.lib.theme.view.ThemeCheckBox
+        android:id="@+id/skip_web_verification"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/skip_web_verification" />
+
+    <TextView
+        android:id="@+id/skip_web_verification_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="6dp"
+        android:text="@string/skip_web_verification_hint"
+        android:textSize="12sp"
+        android:textColor="@color/secondaryText"
+        tools:ignore="RtlSymmetry" />
+
     <com.alegado.reader.ui.widget.text.AccentTextView
         android:paddingStart="12dp"
         android:layout_width="match_parent"

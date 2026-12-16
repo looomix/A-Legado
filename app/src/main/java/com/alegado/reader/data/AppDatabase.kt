@@ -19,6 +19,8 @@ import com.alegado.reader.data.dao.CookieDao
 import com.alegado.reader.data.dao.DictRuleDao
 import com.alegado.reader.data.dao.HttpTTSDao
 import com.alegado.reader.data.dao.KeyboardAssistsDao
+import com.alegado.reader.data.dao.ReadDailyRecordDao
+import com.alegado.reader.data.dao.ReadNoteDao
 import com.alegado.reader.data.dao.ReadRecordDao
 import com.alegado.reader.data.dao.ReplaceRuleDao
 import com.alegado.reader.data.dao.RssArticleDao
@@ -41,6 +43,8 @@ import com.alegado.reader.data.entities.Cookie
 import com.alegado.reader.data.entities.DictRule
 import com.alegado.reader.data.entities.HttpTTS
 import com.alegado.reader.data.entities.KeyboardAssist
+import com.alegado.reader.data.entities.ReadDailyRecord
+import com.alegado.reader.data.entities.ReadNote
 import com.alegado.reader.data.entities.ReadRecord
 import com.alegado.reader.data.entities.ReplaceRule
 import com.alegado.reader.data.entities.RssArticle
@@ -67,13 +71,14 @@ val appDb by lazy {
 }
 
 @Database(
-    version = 89,
+    version = 90,
     exportSchema = true,
     entities = [Book::class, BookGroup::class, BookSource::class, BookChapter::class,
         ReplaceRule::class, SearchBook::class, SearchKeyword::class, Cookie::class,
         RssSource::class, Bookmark::class, RssArticle::class, RssReadRecord::class,
         RssStar::class, TxtTocRule::class, ReadRecord::class, HttpTTS::class, Cache::class,
-        RuleSub::class, DictRule::class, KeyboardAssist::class, Server::class],
+        RuleSub::class, DictRule::class, KeyboardAssist::class, Server::class,
+        ReadDailyRecord::class, ReadNote::class],
     views = [BookSourcePart::class],
     autoMigrations = [
         AutoMigration(from = 43, to = 44),
@@ -121,7 +126,8 @@ val appDb by lazy {
         AutoMigration(from = 85, to = 86),
         AutoMigration(from = 86, to = 87),
         AutoMigration(from = 87, to = 88),
-        AutoMigration(from = 88, to = 89)
+        AutoMigration(from = 88, to = 89),
+        AutoMigration(from = 89, to = 90)
     ]
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -141,6 +147,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract val cookieDao: CookieDao
     abstract val txtTocRuleDao: TxtTocRuleDao
     abstract val readRecordDao: ReadRecordDao
+    abstract val readDailyRecordDao: ReadDailyRecordDao
+    abstract val readNoteDao: ReadNoteDao
     abstract val httpTTSDao: HttpTTSDao
     abstract val cacheDao: CacheDao
     abstract val ruleSubDao: RuleSubDao

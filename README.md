@@ -8,26 +8,35 @@
 
 A-Legado 是一款 Android 本地阅读器：书源规则、订阅、朗读、缓存、同步等功能齐备，界面采用「暖纸 + 墨夜 + 鎏金」视觉体系，内置多款开源字体，沿用经典「阅读」图标。
 
+> **English summary**: A-Legado is an Android local reader derived from the open-source project [gedoor/legado](https://github.com/gedoor/legado) (GPL-3.0). It keeps the original architecture and features (book sources, RSS, local books, TTS, backup/restore, WebDAV) while refining the UI, typography, built-in open-source fonts, source validation reports, reading statistics/goals, reading notes, theme packs and release automation. UI font follows the system font by default. No telemetry, no ads. See the Chinese sections below for details and the in-app disclaimer for terms.
+
 ## 特性
 
 - **书源与订阅**：自定义书源、订阅源，支持书源分组、排序、搜索与多选管理；书源、订阅源可导入导出
 - **规则**：目录规则、替换净化规则、字典规则均可配置，并随配置导出备份
-- **书源校验**：在书源管理页进入多选（可全选）后点「校验所选」即可批量校验；校验项目（域名 / 搜索 / 发现 / 详情 / 目录 / 正文）与单个书源超时在「校验设置」里调整
-  - 校验成功的书源会保留
-  - 勾选「校验后询问处理失效书源」（默认关闭）后，校验结束会给出按失败原因分类计数的体检报告，并询问如何处理校验失败的书源：停用 / 删除 / 保留；停用只关闭启用开关，规则与分组保留；停用与删除都可一键撤销
+- **书源校验**：在书源管理页进入多选（可全选）后点「校验所选」即可批量校验；校验项目（域名 / 搜索 / 发现 / 详情 / 目录 / 正文）、单个书源超时、以及「遇到网页验证时跳过」（默认开启）在「校验设置」里调整
+  - 校验成功的书源会保留；校验过程内置拦截网页音视频播放，不会弹出网页视频
+  - 勾选「校验后询问处理失效书源」（默认关闭）后，校验结束会弹出按失败原因分类计数的体检报告，并询问如何处理校验失败的书源：停用 / 删除 / 保留；停用只关闭启用开关，规则与分组保留；停用与删除都可一键撤销
+  - 书源管理菜单里的「校验报告」可随时查看最近一次失败清单，支持复制、保存并分享
+  - 导入书源时自动合并同一批次的重复书源，更新已有书源时保留名称、分组与启用状态
+- **书源调试**：分步调试支持复制原始响应与调试日志，日志带每步耗时
 - **阅读体验**：翻页动画、字体字号、行距段距、背景与夜间模式、朗读（TTS）
-- **排版与字体**：界面字体内置 Inter / Newsreader / JetBrains Mono；中文阅读字体内置霞鹜文楷，首次启动自动解包到字体目录，可在「阅读界面 → 字体」中选用
-- **主题**：8 套预设主题（纸白、暖砂、黛青、松墨、墨夜、深海、碳灰、A屏黑），支持自定义配色与背景图
+- **阅读统计与目标**：阅读记录页展示今日阅读、每日目标进度、最近 7 天柱状图、活跃/连续阅读天数与单书时长 Top5
+- **读书笔记**：选中正文文字可添加想法/摘录，按书查看、分享、编辑删除并导出 Markdown
+- **听书**：系统 TTS 与在线 HTTP TTS；在线 TTS 支持多音色（脚本变量 `speakVoice`、角色:音色映射）与可配置的下一章预缓存段落数；耳机/蓝牙媒体键支持播放暂停、上一段/下一段与上下章
+- **排版与字体**：界面字体默认跟随系统，可切换内置 Inter（支持常规/偏粗字重），标题与数字另用 Newsreader / JetBrains Mono；中文阅读字体内置霞鹜文楷，首次启动自动解包到字体目录，可在「阅读界面 → 字体」中选用；阅读字号默认跟随系统
+- **主题**：10 套预设主题（纸白、暖砂、黛青、松墨、墨夜、深海、碳灰、A屏黑、夜间护眼、墨纸），支持自定义配色与背景图，并支持主题包导出/导入（`.alegado-theme.json`）
+- **书架**：列表/网格多种列数、紧凑网格、书架分组；平板（sw600dp）书架设置双栏排布
 - **本地与缓存**：epub / txt / umd 本地书，离线缓存与章节下载
-- **同步备份**：WebDAV 备份与恢复、本地备份
+- **同步备份**：WebDAV 备份与恢复、本地备份；恢复前预览数据条数并确认，数据库写入使用单事务回滚
 - **无遥测**：不设服务端，不集成统计、广告、崩溃上报 SDK
 
 ## 下载
 
-- 安装包（v3.3，Android 5.0+）：[Releases › 最新版本 › Assets](https://github.com/looomix/A-Legado/releases/latest)
-- 通用包：`A-Legado_app_3.3_universal.apk`
+- 安装包（v3.4，Android 5.0+）：[Releases › 最新版本 › Assets](https://github.com/looomix/A-Legado/releases/latest)
+- 通用包：`A-Legado_app_3.4_universal.apk`
 - 按架构分包：`arm64-v8a` / `armeabi-v7a` / `x86_64` / `x86`（体积更小，按手机架构选一个即可）
-- 每个版本附带 `SHA256SUMS.txt` 与混淆映射，下载后建议先核对校验和
+- 每个版本附带 `SHA256SUMS.txt` 与混淆映射，下载后建议先核对校验和；Release 页面同时提供签名证书 SHA-256 指纹供校验安装包来源
 
 包名 `com.alegado.reader`，应用名 A-Legado，签名证书 `CN=A-Legado`（SHA-256 `2c9c5278acf95eb8e82d1663465e37c3467dfacbcf6e4d31975222363caabb6a`）。
 

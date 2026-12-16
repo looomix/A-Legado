@@ -71,6 +71,8 @@ import com.alegado.reader.receiver.TimeBatteryReceiver
 import com.alegado.reader.service.BaseReadAloudService
 import com.alegado.reader.ui.about.AppLogDialog
 import com.alegado.reader.ui.book.bookmark.BookmarkDialog
+import com.alegado.reader.ui.book.note.ReadNoteDialog
+import com.alegado.reader.ui.book.note.ReadNotesDialog
 import com.alegado.reader.ui.book.changesource.ChangeBookSourceDialog
 import com.alegado.reader.ui.book.changesource.ChangeChapterSourceDialog
 import com.alegado.reader.ui.book.info.BookInfoActivity
@@ -522,6 +524,9 @@ class ReadBookActivity : BaseReadBookActivity(),
 
             R.id.menu_download -> showDownloadDialog()
             R.id.menu_add_bookmark -> addBookmark()
+            R.id.menu_read_notes -> ReadBook.book?.let {
+                showDialogFragment(ReadNotesDialog.newInstance(it.name, it.author))
+            }
             R.id.menu_simulated_reading -> showSimulatedReading()
             R.id.menu_edit_content -> showDialogFragment(ContentEditDialog())
             R.id.menu_update_toc -> ReadBook.book?.let {
@@ -870,6 +875,21 @@ class ReadBookActivity : BaseReadBookActivity(),
                     toastOnUi(R.string.create_bookmark_error)
                 } else {
                     showDialogFragment(BookmarkDialog(bookmark))
+                }
+                return true
+            }
+
+            R.id.menu_note -> {
+                ReadBook.book?.let {
+                    showDialogFragment(
+                        ReadNoteDialog(
+                            bookName = it.name,
+                            bookAuthor = it.author,
+                            chapterIndex = it.durChapterIndex,
+                            chapterTitle = it.durChapterTitle,
+                            excerpt = selectedText.trim()
+                        )
+                    )
                 }
                 return true
             }

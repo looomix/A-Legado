@@ -38,33 +38,38 @@
         <item name="titleTextAppearance">@style/ToolbarTitle</item>
         <item name="android:navigationBarColor">@color/navigation_bar_bag</item>
         <!-- 全局字体：内置 Inter（拉丁）+ 系统中文字体回退 -->
-        <item name="fontFamily">@font/ui_regular</item>
-        <item name="android:fontFamily">@font/ui_regular</item>
+        <item name="fontFamily">?attr/uiFontFamily</item>
+        <item name="android:fontFamily">?attr/uiFontFamily</item>
+        <item name="uiFontFamily">@font/ui_regular</item>
+        <item name="uiFontFamilyMedium">@font/ui_medium</item>
+        <item name="uiFontFamilySemibold">@font/ui_semibold</item>
+        <item name="uiFontFamilyDisplay">@font/display_serif</item>
+        <item name="uiFontFamilyMono">@font/mono</item>
         <item name="android:textViewStyle">@style/Style.TextView</item>
     </style>
 
     <!-- 全局文本基线：字体 + 行距，不含颜色（避免与动态主题冲突） -->
     <style name="Style.TextView" parent="android:Widget.TextView">
-        <item name="fontFamily">@font/ui_regular</item>
-        <item name="android:fontFamily">@font/ui_regular</item>
+        <item name="fontFamily">?attr/uiFontFamily</item>
+        <item name="android:fontFamily">?attr/uiFontFamily</item>
     </style>
 
     <!-- 底部导航文字 -->
     <style name="BottomNavText" parent="TextAppearance.MaterialComponents.Caption">
-        <item name="android:fontFamily">@font/ui_regular</item>
+        <item name="android:fontFamily">?attr/uiFontFamily</item>
         <item name="android:textSize">11sp</item>
         <item name="android:letterSpacing">0.04</item>
     </style>
 
     <style name="BottomNavText.Active" parent="BottomNavText">
-        <item name="android:fontFamily">@font/ui_medium</item>
+        <item name="android:fontFamily">?attr/uiFontFamilyMedium</item>
     </style>
 
     <!-- 展示型大标题：Newsreader（衬线） -->
     <style name="Style.Text.Display" parent="android:Widget">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/display_serif</item>
+        <item name="android:fontFamily">?attr/uiFontFamilyDisplay</item>
         <item name="android:letterSpacing">0.01</item>
         <item name="android:textSize">30sp</item>
     </style>
@@ -73,7 +78,7 @@
     <style name="Style.Text.Mono" parent="android:Widget">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/mono</item>
+        <item name="android:fontFamily">?attr/uiFontFamilyMono</item>
         <item name="android:letterSpacing">0.02</item>
     </style>
 
@@ -108,7 +113,7 @@
 
     <style name="Style.MenuItemText" parent="@android:style/TextAppearance.Widget.IconMenu.Item">
         <item name="android:textColor">@color/menu_color_default</item>
-        <item name="android:fontFamily">@font/ui_regular</item>
+        <item name="android:fontFamily">?attr/uiFontFamily</item>
         <item name="android:textSize">15sp</item>
         <item name="android:letterSpacing">0.02</item>
     </style>
@@ -127,14 +132,14 @@
     </style>
 
     <style name="ToolbarTitle" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Title">
-        <item name="android:fontFamily">@font/ui_semibold</item>
+        <item name="android:fontFamily">?attr/uiFontFamilySemibold</item>
         <item name="android:textSize">19sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:letterSpacing">0.012</item>
     </style>
 
     <style name="ToolbarSubtitle" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Subtitle">
-        <item name="android:fontFamily">@font/ui_regular</item>
+        <item name="android:fontFamily">?attr/uiFontFamily</item>
         <item name="android:textSize">12sp</item>
         <item name="android:letterSpacing">0.03</item>
     </style>
@@ -163,7 +168,7 @@
     <style name="Style.Text.Primary.Normal" parent="android:Widget">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/ui_regular</item>
+        <item name="android:fontFamily">?attr/uiFontFamily</item>
         <item name="android:textSize">@dimen/font_size_normal</item>
         <item name="android:textColor">?android:textColorPrimary</item>
         <item name="android:letterSpacing">0.012</item>
@@ -177,7 +182,7 @@
     <style name="Style.Text.Second.Normal" parent="android:Widget">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/ui_regular</item>
+        <item name="android:fontFamily">?attr/uiFontFamily</item>
         <item name="android:textSize">@dimen/font_size_normal</item>
         <item name="android:textColor">?android:textColorSecondary</item>
         <item name="android:letterSpacing">0.012</item>
@@ -194,4 +199,31 @@
         <item name="android:windowIsFloating">true</item>
     </style>
 
+
+    <!-- 界面字体：内置 Inter -->
+    <style name="UiFont.Inter" parent="">
+        <item name="uiFontFamily">@font/ui_regular</item>
+        <item name="uiFontFamilyMedium">@font/ui_medium</item>
+        <item name="uiFontFamilySemibold">@font/ui_semibold</item>
+        <item name="uiFontFamilyDisplay">@font/display_serif</item>
+        <item name="uiFontFamilyMono">@font/mono</item>
+    </style>
+
+    <!-- 界面字体：Inter 偏粗字重 -->
+    <style name="UiFont.Inter.Bold" parent="">
+        <item name="uiFontFamily">@font/ui_regular_bold</item>
+        <item name="uiFontFamilyMedium">@font/ui_medium_bold</item>
+        <item name="uiFontFamilySemibold">@font/ui_semibold_bold</item>
+        <item name="uiFontFamilyDisplay">@font/display_serif</item>
+        <item name="uiFontFamilyMono">@font/mono</item>
+    </style>
+
+    <!-- 界面字体：跟随系统（不指定字体，使用手机系统字体） -->
+    <style name="UiFont.System" parent="">
+        <item name="uiFontFamily">sans-serif</item>
+        <item name="uiFontFamilyMedium">sans-serif-medium</item>
+        <item name="uiFontFamilySemibold">sans-serif-medium</item>
+        <item name="uiFontFamilyDisplay">serif</item>
+        <item name="uiFontFamilyMono">monospace</item>
+    </style>
 </resources>

@@ -136,10 +136,17 @@ object AudioPlay : CoroutineScope by MainScope() {
             return
         }
         executor.execute {
-            readRecord.readTime = readRecord.readTime + System.currentTimeMillis() - readStartTime
-            readStartTime = System.currentTimeMillis()
-            readRecord.lastRead = System.currentTimeMillis()
+            val now = System.currentTimeMillis()
+            val delta = now - readStartTime
+            readStartTime = now
+            readRecord.readTime = readRecord.readTime + delta
+            readRecord.lastRead = now
             appDb.readRecordDao.insert(readRecord)
+            appDb.readDailyRecordDao.addTime(
+                java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(now)),
+                readRecord.bookName,
+                delta
+            )
         }
     }
 

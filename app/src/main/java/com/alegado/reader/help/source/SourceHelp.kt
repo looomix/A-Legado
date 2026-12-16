@@ -139,7 +139,15 @@ object SourceHelp {
     }
 
     fun insertBookSource(vararg bookSources: BookSource) {
-        val bookSourcesGroup = bookSources.groupBy {
+        // 同一批里的同 URL 书源合并为一条,避免重复入库
+        val distinctSources = LinkedHashMap<String, BookSource>()
+        bookSources.forEach {
+            val old = distinctSources[it.bookSourceUrl]
+            if (old == null || it.lastUpdateTime >= old.lastUpdateTime) {
+                distinctSources[it.bookSourceUrl] = it
+            }
+        }
+        val bookSourcesGroup = distinctSources.values.groupBy {
             is18Plus(it.bookSourceUrl)
         }
         bookSourcesGroup[true]?.forEach {

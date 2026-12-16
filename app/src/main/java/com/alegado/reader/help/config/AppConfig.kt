@@ -55,6 +55,7 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
     var editAutoComplete = appCtx.getPrefBoolean(PreferKey.editAutoComplete, true)
     var showBoardLine = appCtx.getPrefInt(PreferKey.showBoardLine, 1)
     var adaptSpecialStyle = appCtx.getPrefBoolean(PreferKey.adaptSpecialStyle, true)
+    var blockWebViewMedia = appCtx.getPrefBoolean(PreferKey.blockWebViewMedia, true)
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         when (key) {
@@ -64,6 +65,7 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
             PreferKey.editAutoComplete -> editAutoComplete = appCtx.getPrefBoolean(PreferKey.editAutoComplete, true)
             PreferKey.showBoardLine -> showBoardLine = appCtx.getPrefInt(PreferKey.showBoardLine, 1)
             PreferKey.adaptSpecialStyle -> adaptSpecialStyle = appCtx.getPrefBoolean(PreferKey.adaptSpecialStyle, true)
+            PreferKey.blockWebViewMedia -> blockWebViewMedia = appCtx.getPrefBoolean(PreferKey.blockWebViewMedia, true)
 
             PreferKey.themeMode -> {
                 themeMode = appCtx.getPrefString(PreferKey.themeMode, "0")
@@ -184,6 +186,12 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
         get() = appCtx.getPrefInt(PreferKey.bookshelfMargin, 12)
         set(value) {
             appCtx.putPrefInt(PreferKey.bookshelfMargin, value)
+        }
+
+    var bookshelfCompactGrid: Boolean
+        get() = appCtx.getPrefBoolean(PreferKey.bookshelfCompactGrid, false)
+        set(value) {
+            appCtx.putPrefBoolean(PreferKey.bookshelfCompactGrid, value)
         }
 
     var showUnread: Boolean

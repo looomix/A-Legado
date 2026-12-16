@@ -108,6 +108,7 @@ object WebViewPool {
                             useWideViewPort = false // 恢复默认关闭宽视模式
                             loadWithOverviewMode = false // 恢复默认
                             textZoom = 100
+                            mediaPlaybackRequiresUserGesture = true
                         }
                         if (inUsePool.isEmpty()) {
                             webview.pauseTimers()
@@ -144,7 +145,7 @@ object WebViewPool {
             javaScriptEnabled = true
             mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
             domStorageEnabled = true
-            mediaPlaybackRequiresUserGesture = false
+            mediaPlaybackRequiresUserGesture = true
             allowContentAccess = true
             builtInZoomControls = true
             displayZoomControls = false

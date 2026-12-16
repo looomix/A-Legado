@@ -60,7 +60,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginLeft="12dp"
-        android:fontFamily="@font/ui_medium"
+        android:fontFamily="?attr/uiFontFamilyMedium"
         android:includeFontPadding="false"
         android:letterSpacing="0.01"
         android:paddingLeft="2dp"

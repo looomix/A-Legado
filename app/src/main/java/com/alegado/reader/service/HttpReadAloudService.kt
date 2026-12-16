@@ -31,6 +31,7 @@ import com.alegado.reader.constant.AppPattern
 import com.alegado.reader.data.entities.HttpTTS
 import com.alegado.reader.exception.NoStackTraceException
 import com.alegado.reader.help.config.AppConfig
+import com.alegado.reader.help.config.TtsVoiceHelper
 import com.alegado.reader.help.coroutine.Coroutine
 import com.alegado.reader.help.exoplayer.InputStreamDataSource
 import com.alegado.reader.help.http.okHttpClient
@@ -195,7 +196,7 @@ class HttpReadAloudService : BaseReadAloudService(),
         val contentList = textChapter.getNeedReadAloud(0, readAloudByPage, 0, 1)
             .splitToSequence("\n")
             .filter { it.isNotEmpty() }
-            .take(10)
+            .take(TtsVoiceHelper.preCacheCount())
             .toList()
         contentList.forEach { content ->
             currentCoroutineContext().ensureActive()
@@ -327,10 +328,12 @@ class HttpReadAloudService : BaseReadAloudService(),
     ): InputStream? {
         while (true) {
             try {
+                val (realText, voice) = TtsVoiceHelper.resolve(speakText)
                 val analyzeUrl = AnalyzeUrl(
                     httpTts.url,
-                    speakText = speakText,
+                    speakText = realText,
                     speakSpeed = speechRate,
+                    speakVoice = voice,
                     source = httpTts,
                     readTimeout = 300 * 1000L,
                     coroutineContext = currentCoroutineContext()
@@ -420,7 +423,7 @@ class HttpReadAloudService : BaseReadAloudService(),
 
     private fun md5SpeakFileName(content: String, textChapter: TextChapter? = this.textChapter): String {
         return MD5Utils.md5Encode16(textChapter?.title ?: "") + "_" +
-                MD5Utils.md5Encode16("${ReadAloud.httpTTS?.url}-|-$speechRate-|-$content")
+                MD5Utils.md5Encode16("${ReadAloud.httpTTS?.url}-|-$speechRate-|-${TtsVoiceHelper.voiceFor(content)}-|-$content")
     }
 
     private fun createSilentSound(fileName: String) {

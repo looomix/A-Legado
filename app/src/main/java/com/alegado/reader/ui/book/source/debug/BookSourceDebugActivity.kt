@@ -20,6 +20,7 @@ import com.alegado.reader.ui.qrcode.QrCodeResult
 import com.alegado.reader.ui.widget.dialog.TextDialog
 import com.alegado.reader.utils.applyNavigationBarPadding
 import com.alegado.reader.utils.launch
+import com.alegado.reader.utils.sendToClip
 import com.alegado.reader.utils.setEdgeEffectColor
 import com.alegado.reader.utils.showDialogFragment
 import com.alegado.reader.utils.showHelp
@@ -175,6 +176,11 @@ class BookSourceDebugActivity : VMBaseActivity<ActivitySourceDebugBinding, BookS
 
     private fun startSearch(key: String) {
         adapter.clearItems()
+        viewModel.searchSrc = null
+        viewModel.bookSrc = null
+        viewModel.tocSrc = null
+        viewModel.contentSrc = null
+        viewModel.clearLogs()
         viewModel.startDebug(key, {
             binding.rotateLoading.visible()
         }, {
@@ -194,6 +200,30 @@ class BookSourceDebugActivity : VMBaseActivity<ActivitySourceDebugBinding, BookS
             R.id.menu_book_src -> showDialogFragment(TextDialog("html", viewModel.bookSrc))
             R.id.menu_toc_src -> showDialogFragment(TextDialog("html", viewModel.tocSrc))
             R.id.menu_content_src -> showDialogFragment(TextDialog("html", viewModel.contentSrc))
+            R.id.menu_copy_raw -> {
+                val rawList = viewModel.rawResponses()
+                if (rawList.isEmpty()) {
+                    toastOnUi(R.string.raw_empty)
+                } else if (rawList.size == 1) {
+                    sendToClip(rawList[0].second)
+                    toastOnUi(R.string.raw_copied)
+                } else {
+                    selector(getString(R.string.copy_raw_response), rawList.map { it.first }) { _, index ->
+                        sendToClip(rawList[index].second)
+                        toastOnUi(R.string.raw_copied)
+                    }
+                }
+            }
+
+            R.id.menu_copy_log -> {
+                if (viewModel.logLines.isEmpty()) {
+                    toastOnUi(R.string.raw_empty)
+                } else {
+                    sendToClip(viewModel.logLines.joinToString("\n"))
+                    toastOnUi(R.string.debug_log_copied)
+                }
+            }
+
             R.id.menu_refresh_explore -> lifecycleScope.launch {
                 viewModel.bookSource?.clearExploreKindsCache()
                 adapter.clearItems()

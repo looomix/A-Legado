@@ -60,6 +60,27 @@
             android:key="sysTtsConfig"
             app:iconSpaceReserved="false" />
 
+        <com.alegado.reader.lib.prefs.EditTextPreference
+            android:defaultValue="20"
+            android:key="ttsPreCacheCount"
+            android:title="@string/tts_pre_cache_count"
+            android:summary="@string/tts_pre_cache_count_summary"
+            app:iconSpaceReserved="false" />
+
+        <com.alegado.reader.lib.prefs.EditTextPreference
+            android:defaultValue=""
+            android:key="ttsVoiceDefault"
+            android:title="@string/tts_voice_default"
+            android:summary="@string/tts_voice_default_summary"
+            app:iconSpaceReserved="false" />
+
+        <com.alegado.reader.lib.prefs.EditTextPreference
+            android:defaultValue=""
+            android:key="ttsVoiceRoles"
+            android:title="@string/tts_voice_roles"
+            android:summary="@string/tts_voice_roles_summary"
+            app:iconSpaceReserved="false" />
+
     </com.alegado.reader.lib.prefs.PreferenceCategory>
 
 </androidx.preference.PreferenceScreen>

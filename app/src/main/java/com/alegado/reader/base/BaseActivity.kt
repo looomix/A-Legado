@@ -18,6 +18,7 @@ import androidx.viewbinding.ViewBinding
 import com.alegado.reader.R
 import com.alegado.reader.constant.AppConst
 import com.alegado.reader.constant.AppLog
+import com.alegado.reader.constant.PreferKey
 import com.alegado.reader.constant.Theme
 import com.alegado.reader.help.config.AppConfig
 import com.alegado.reader.help.config.ThemeConfig
@@ -30,6 +31,7 @@ import com.alegado.reader.utils.applyBackgroundTint
 import com.alegado.reader.utils.applyOpenTint
 import com.alegado.reader.utils.applyTint
 import com.alegado.reader.utils.disableAutoFill
+import com.alegado.reader.utils.getPrefString
 import com.alegado.reader.utils.fullScreen
 import com.alegado.reader.utils.hideSoftInput
 import com.alegado.reader.utils.setLightStatusBar
@@ -156,6 +158,18 @@ abstract class BaseActivity<VB : ViewBinding>(
                window.decorView.applyBackgroundTint(backgroundColor)
             }
         }
+        // 界面字体：默认跟随系统，可切换为内置 Inter，并可选择常规/偏粗字重
+        val uiFont = getPrefString(PreferKey.uiFont, "system")
+        val fontStyle = if (uiFont == "inter") {
+            if (getPrefString(PreferKey.uiFontWeight, "normal") == "bold") {
+                R.style.UiFont_Inter_Bold
+            } else {
+                R.style.UiFont_Inter
+            }
+        } else {
+            R.style.UiFont_System
+        }
+        getTheme().applyStyle(fontStyle, true)
     }
 
     open fun upBackgroundImage() {

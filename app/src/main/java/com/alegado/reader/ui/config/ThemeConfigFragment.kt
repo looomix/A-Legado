@@ -39,7 +39,9 @@ import com.alegado.reader.utils.ColorUtils
 import com.alegado.reader.utils.FileUtils
 import com.alegado.reader.utils.MD5Utils
 import com.alegado.reader.utils.applyTint
+import com.alegado.reader.utils.externalCache
 import com.alegado.reader.utils.externalFiles
+import com.alegado.reader.utils.share
 import com.alegado.reader.utils.getPrefInt
 import com.alegado.reader.utils.getPrefString
 import com.alegado.reader.utils.inputStream
@@ -52,6 +54,7 @@ import com.alegado.reader.utils.setEdgeEffectColor
 import com.alegado.reader.utils.startActivity
 import com.alegado.reader.utils.toastOnUi
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import splitties.init.appCtx
 import java.io.FileOutputStream
 
@@ -63,6 +66,7 @@ class ThemeConfigFragment : PreferenceFragment(),
 
     private val requestCodeBgLight = 121
     private val requestCodeBgDark = 122
+    private val requestCodeThemePack = 123
     private val selectImage = registerForActivityResult(HandleFileContract()) {
         it.uri?.let { uri ->
             when (it.requestCode) {
@@ -73,6 +77,8 @@ class ThemeConfigFragment : PreferenceFragment(),
                 requestCodeBgDark -> setBgFromUri(uri, PreferKey.bgImageN) {
                     upTheme(true)
                 }
+
+                requestCodeThemePack -> importThemePack(uri)
             }
         }
     }
@@ -137,6 +143,29 @@ class ThemeConfigFragment : PreferenceFragment(),
                 ThemeConfig.applyDayNight(requireContext())
                 return true
             }
+
+            R.id.menu_theme_export -> {
+                lifecycleScope.launch {
+                    val file = withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        ThemeConfig.exportThemePack(requireContext())
+                    }
+                    if (file != null) {
+                        requireContext().share(file, "application/json")
+                    } else {
+                        requireContext().toastOnUi(R.string.theme_export_failed)
+                    }
+                }
+                return true
+            }
+
+            R.id.menu_theme_import -> {
+                selectImage.launch {
+                    requestCode = requestCodeThemePack
+                    mode = HandleFileContract.FILE
+                    allowExtensions = arrayOf("json")
+                }
+                return true
+            }
         }
         return false
     }
@@ -146,6 +175,7 @@ class ThemeConfigFragment : PreferenceFragment(),
         when (key) {
             PreferKey.launcherIcon -> LauncherIconHelp.changeIcon(getPrefString(key))
             PreferKey.transparentStatusBar -> recreateActivities()
+            PreferKey.uiFont, PreferKey.uiFontWeight -> recreateActivities()
             PreferKey.immNavigationBar -> recreateActivities()
             PreferKey.cPrimary,
             PreferKey.cAccent,
@@ -217,6 +247,21 @@ class ThemeConfigFragment : PreferenceFragment(),
             }
         }
         return super.onPreferenceTreeClick(preference)
+    }
+
+    private fun importThemePack(uri: Uri) {
+        lifecycleScope.launch {
+            val json = runCatching {
+                withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    requireContext().contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                }
+            }.getOrNull()
+            if (json.isNullOrBlank() || !ThemeConfig.importThemePack(json)) {
+                requireContext().toastOnUi(R.string.theme_import_failed)
+            } else {
+                requireContext().toastOnUi(R.string.theme_import_success)
+            }
+        }
     }
 
     @SuppressLint("InflateParams")

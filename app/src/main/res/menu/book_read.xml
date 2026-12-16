@@ -148,6 +148,11 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/menu_read_notes"
+        android:title="@string/read_notes"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/menu_help"
         android:title="@string/help"
         app:showAsAction="never" />

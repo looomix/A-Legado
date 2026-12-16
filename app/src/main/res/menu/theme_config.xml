@@ -7,4 +7,14 @@
         android:title="@string/theme_mode"
         app:showAsAction="always" />
 
+    <item
+        android:id="@+id/menu_theme_export"
+        android:title="@string/theme_export"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_theme_import"
+        android:title="@string/theme_import"
+        app:showAsAction="never" />
+
 </menu>

@@ -341,6 +341,46 @@ object ThemeConfig {
         )
     }
 
+    const val THEME_PACK_TYPE = "alegado-theme"
+
+    @Keep
+    data class ThemePack(
+        val type: String = THEME_PACK_TYPE,
+        val version: Int = 1,
+        val config: Config? = null
+    )
+
+    /**
+     * 导出当前主题包(.alegado-theme.json),返回生成的文件
+     */
+    fun exportThemePack(context: Context): File? {
+        return runCatching {
+            val config = getDurConfig(context)
+            val pack = ThemePack(config = config)
+            val dir = File(context.externalCacheDir ?: context.cacheDir, "theme").apply { mkdirs() }
+            val safeName = config.themeName.ifBlank { "theme" }.replace(Regex("[\\\\/:*?\"<>|]"), "_")
+            val file = File(dir, "$safeName.alegado-theme.json")
+            file.writeText(GSON.toJson(pack))
+            file
+        }.onFailure {
+            AppLog.put("导出主题包失败\n$it", it)
+        }.getOrNull()
+    }
+
+    /**
+     * 从主题包 JSON 恢复主题
+     */
+    fun importThemePack(json: String): Boolean {
+        val pack = runCatching {
+            GSON.fromJsonObject<ThemePack>(json.trim { it < ' ' }).getOrThrow()
+        }.getOrNull() ?: return false
+        if (pack.type != THEME_PACK_TYPE) return false
+        val config = pack.config ?: return false
+        if (!validateConfig(config)) return false
+        applyConfig(appCtx, config)
+        return true
+    }
+
     fun saveDayTheme(context: Context, name: String) {
         val config = getDayTheme(context, name)
         addConfig(config)

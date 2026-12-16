@@ -65,6 +65,14 @@ class BooksFragment() : BaseFragment(R.layout.fragment_books),
     private val binding by viewBinding(FragmentBooksBinding::bind)
     private val activityViewModel by activityViewModels<MainViewModel>()
     private val bookshelfLayout by lazy { AppConfig.bookshelfLayout }
+    // 紧凑网格:在所选列数基础上 +1 列(最多 6 列),仅对网格模式生效
+    private val gridSpanCount: Int by lazy {
+        var span = AppConfig.bookshelfLayout
+        if (span >= 2 && AppConfig.bookshelfCompactGrid) {
+            span = (span + 1).coerceAtMost(6)
+        }
+        span
+    }
     private val booksAdapter: BaseBooksAdapter<*> by lazy {
         when (bookshelfLayout) {
             0 -> {
@@ -113,8 +121,8 @@ class BooksFragment() : BaseFragment(R.layout.fragment_books),
             binding.refreshLayout.isRefreshing = false
             activityViewModel.upToc(booksAdapter.getItems(), onlyUpdateRead)
         }
-        if (bookshelfLayout >= 2) {
-            binding.rvBookshelf.layoutManager = GridLayoutManager(context, bookshelfLayout)
+        if (gridSpanCount >= 2) {
+            binding.rvBookshelf.layoutManager = GridLayoutManager(context, gridSpanCount)
             binding.rvBookshelf.setRecycledViewPool(activityViewModel.booksGridRecycledViewPool)
         } else {
             binding.rvBookshelf.layoutManager = LinearLayoutManager(context)
@@ -154,8 +162,8 @@ class BooksFragment() : BaseFragment(R.layout.fragment_books),
                 state: RecyclerView.State
             ) {
                 val position = parent.getChildAdapterPosition(view)
-                if (bookshelfLayout >= 2) {
-                    val spanCount = bookshelfLayout
+                if (gridSpanCount >= 2) {
+                    val spanCount = gridSpanCount
                     val rowIndex = position / spanCount
                     when (rowIndex) {
                         0 -> { //第一行加额外上边距
@@ -245,7 +253,7 @@ class BooksFragment() : BaseFragment(R.layout.fragment_books),
                 AppLog.put("书架更新出错", it)
             }.conflate().flowOn(Dispatchers.Default).collect { list ->
                 itemCount = list.size
-                val spanCount = bookshelfLayout
+                val spanCount = gridSpanCount
                 if (spanCount >= 2) {
                     totalRows = if (itemCount % spanCount == 0) itemCount / spanCount else itemCount / spanCount + 1
                 }
@@ -259,7 +267,7 @@ class BooksFragment() : BaseFragment(R.layout.fragment_books),
 
     private fun startLastUpdateTimeJob() {
         upLastUpdateTimeJob?.cancel()
-        if (!AppConfig.showLastUpdateTime || bookshelfLayout >= 2) {
+        if (!AppConfig.showLastUpdateTime || gridSpanCount >= 2) {
             return
         }
         upLastUpdateTimeJob = viewLifecycleOwner.lifecycleScope.launch {

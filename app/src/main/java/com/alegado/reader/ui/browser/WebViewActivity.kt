@@ -14,6 +14,7 @@ import android.webkit.CookieManager
 import android.webkit.SslErrorHandler
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.addCallback
@@ -54,6 +55,7 @@ import com.alegado.reader.help.http.CookieManager as AppCookieManager
 import androidx.core.net.toUri
 import com.alegado.reader.exception.NoStackTraceException
 import com.alegado.reader.help.webView.PooledWebView
+import com.alegado.reader.help.webView.VisibleWebMediaPolicy
 import com.alegado.reader.help.webView.WebViewPool
 import com.alegado.reader.help.webView.WebViewPool.BLANK_HTML
 import com.alegado.reader.help.webView.WebViewPool.DATA_HTML
@@ -83,6 +85,7 @@ class WebViewActivity : VMBaseActivity<ActivityWebViewBinding, WebViewModel>() {
     private var isfullscreen = false
     private var wasScreenOff = false
     private var needClearHistory = true
+    private var blockWebViewMedia = true
     private val saveImage = registerForActivityResult(HandleFileContract()) {
         it.uri?.let { uri ->
             ACache.get().put(imagePathKey, uri.toString())
@@ -242,6 +245,8 @@ class WebViewActivity : VMBaseActivity<ActivityWebViewBinding, WebViewModel>() {
         // 添加 JavaScript 接口
         currentWebView.addJavascriptInterface(JSInterface(this), nameBasic)
         currentWebView.webViewClient = CustomWebViewClient()
+        blockWebViewMedia = AppConfig.blockWebViewMedia
+        VisibleWebMediaPolicy.applyTo(currentWebView)
         currentWebView.settings.apply {
             useWideViewPort = true
             loadWithOverviewMode = true
@@ -442,6 +447,28 @@ class WebViewActivity : VMBaseActivity<ActivityWebViewBinding, WebViewModel>() {
             return true
         }
 
+        override fun shouldInterceptRequest(
+            view: WebView?,
+            request: WebResourceRequest?
+        ): WebResourceResponse? {
+            if (blockWebViewMedia && request != null && !request.isForMainFrame) {
+                val accept = request.requestHeaders?.entries
+                    ?.firstOrNull { it.key.equals("Accept", ignoreCase = true) }?.value
+                if (VisibleWebMediaPolicy.isMediaRequest(request.url.toString(), accept)) {
+                    return VisibleWebMediaPolicy.blockedResponse()
+                }
+            }
+            return super.shouldInterceptRequest(view, request)
+        }
+
+        @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION", "KotlinRedundantDiagnosticSuppress")
+        override fun shouldInterceptRequest(view: WebView?, url: String?): WebResourceResponse? {
+            if (blockWebViewMedia && url != null && VisibleWebMediaPolicy.isMediaRequest(url)) {
+                return VisibleWebMediaPolicy.blockedResponse()
+            }
+            return super.shouldInterceptRequest(view, url)
+        }
+
         override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
             if (needClearHistory) {
                 needClearHistory = false
@@ -453,6 +480,9 @@ class WebViewActivity : VMBaseActivity<ActivityWebViewBinding, WebViewModel>() {
         
         override fun onPageFinished(view: WebView?, url: String?) {
             super.onPageFinished(view, url)
+            if (blockWebViewMedia) {
+                view?.evaluateJavascript(VisibleWebMediaPolicy.BLOCKER_JS, null)
+            }
             val cookieManager = CookieManager.getInstance()
             url?.let {
                 CookieStore.setCookie(it, cookieManager.getCookie(it))

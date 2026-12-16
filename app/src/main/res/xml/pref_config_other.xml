@@ -99,6 +99,12 @@
             android:key="checkSource"
             android:title="@string/check_source_config" />
 
+        <com.alegado.reader.lib.prefs.SwitchPreference
+            android:defaultValue="true"
+            android:key="blockWebViewMedia"
+            android:summary="@string/block_webview_media_summary"
+            android:title="@string/block_webview_media" />
+
         <com.alegado.reader.lib.prefs.Preference
             android:key="uploadRule"
             android:summary="@string/direct_link_upload_rule_summary"

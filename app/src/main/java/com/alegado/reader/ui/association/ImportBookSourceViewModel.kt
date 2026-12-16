@@ -211,8 +211,24 @@ class ImportBookSourceViewModel(app: Application) : BaseViewModel(app) {
         }
     }
 
+    /**
+     * 同一批导入里可能包含重复的 bookSourceUrl,只保留最后一条(通常更新时间最新)
+     */
+    private fun dedupeSources() {
+        val unique = LinkedHashMap<String, BookSource>()
+        allSources.forEach { source ->
+            val old = unique[source.bookSourceUrl]
+            if (old == null || source.lastUpdateTime >= old.lastUpdateTime) {
+                unique[source.bookSourceUrl] = source
+            }
+        }
+        allSources.clear()
+        allSources.addAll(unique.values)
+    }
+
     private fun comparisonSource() {
         execute {
+            dedupeSources()
             allSources.forEach {
                 val source = appDb.bookSourceDao.getBookSourcePart(it.bookSourceUrl)
                 checkSources.add(source)

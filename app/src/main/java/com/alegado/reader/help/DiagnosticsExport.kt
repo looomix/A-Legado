@@ -43,7 +43,7 @@ object DiagnosticsExport {
 
                 logs.forEach { log ->
                     zip.putNextEntry(ZipEntry("crash/${log.name}"))
-                    log.inputStream().use { it.copyTo(zip) }
+                    zip.write(sanitize(readLogText(log)).toByteArray(Charsets.UTF_8))
                     zip.closeEntry()
                 }
             }
@@ -52,6 +52,27 @@ object DiagnosticsExport {
             return@withContext null
         }
         zipFile
+    }
+
+    private fun readLogText(file: File): String {
+        return runCatching { file.readText(Charsets.UTF_8) }.getOrDefault("")
+    }
+
+    private val headerPattern = Regex(
+        "(?i)((?:set-)?cookie|authorization|proxy-authorization|x-auth(?:[a-z-]*)?|token|access[_-]?token|refresh[_-]?token)\\s*[:=]\\s*([^\\r\\n,;]+)"
+    )
+    private val paramPattern = Regex(
+        "(?i)\\b(password|passwd|pwd|secret|token|access[_-]?key|api[_-]?key|sign)\\s*=\\s*([^&\\s\"']+)"
+    )
+
+    /**
+     * 导出前对日志中的敏感信息脱敏:Cookie / Authorization / token / 密码等一律替换为 ***
+     */
+    fun sanitize(text: String): String {
+        if (text.isEmpty()) return text
+        var result = headerPattern.replace(text) { m -> "${m.groupValues[1]}: ***" }
+        result = paramPattern.replace(result) { m -> "${m.groupValues[1]}=***" }
+        return result
     }
 
     /**

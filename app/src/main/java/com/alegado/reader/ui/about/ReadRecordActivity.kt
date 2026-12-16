@@ -12,6 +12,7 @@ import com.alegado.reader.base.BaseActivity
 import com.alegado.reader.base.adapter.ItemViewHolder
 import com.alegado.reader.base.adapter.RecyclerAdapter
 import com.alegado.reader.data.appDb
+import com.alegado.reader.constant.PreferKey
 import com.alegado.reader.data.entities.ReadRecordShow
 import com.alegado.reader.databinding.ActivityReadRecordBinding
 import com.alegado.reader.databinding.ItemReadRecordBinding
@@ -24,9 +25,14 @@ import com.alegado.reader.utils.applyNavigationBarPadding
 import com.alegado.reader.utils.applyTint
 import com.alegado.reader.utils.cnCompare
 import com.alegado.reader.utils.getInt
+import com.alegado.reader.utils.getPrefInt
+import com.alegado.reader.utils.putPrefInt
 import com.alegado.reader.utils.putInt
 import com.alegado.reader.utils.startActivityForBook
+import com.alegado.reader.ui.widget.number.NumberPickerDialog
 import com.alegado.reader.utils.viewbindingdelegate.viewBinding
+import java.util.Calendar
+import java.util.Date
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -49,6 +55,7 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         initView()
+        initStats()
         initAllTime()
         initData()
     }
@@ -102,7 +109,10 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
             alert(R.string.delete, R.string.sure_del) {
                 yesButton {
                     appDb.readRecordDao.clear()
+                    appDb.readDailyRecordDao.clear()
                     initData()
+                    initStats()
+                    initAllTime()
                 }
                 noButton()
             }
@@ -135,6 +145,91 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
             }
             binding.tvReadingTime.text = formatDuring(allTime)
         }
+    }
+
+    private val dayFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+
+    private fun initStats() {
+        binding.tvGoalEdit.setOnClickListener {
+            val goal = getPrefInt(PreferKey.readingGoalMinutes, 30).coerceAtLeast(5)
+            NumberPickerDialog(this)
+                .setTitle(getString(R.string.reading_goal))
+                .setMinValue(5)
+                .setMaxValue(600)
+                .setValue(goal)
+                .show {
+                    putPrefInt(PreferKey.readingGoalMinutes, it)
+                    initStats()
+                }
+        }
+        lifecycleScope.launch {
+            val stats = withContext(IO) {
+                val calendar = Calendar.getInstance()
+                val today = dayFormat.format(calendar.time)
+                calendar.add(Calendar.DAY_OF_YEAR, -6)
+                val start = dayFormat.format(calendar.time)
+                val weekRecords = appDb.readDailyRecordDao.getBetween(start, today)
+                val dailyMap = weekRecords.groupBy { it.date }.mapValues { entry -> entry.value.sumOf { it.readTime } }
+                val labels = ArrayList<String>()
+                val values = ArrayList<Long>()
+                val barCalendar = Calendar.getInstance()
+                barCalendar.add(Calendar.DAY_OF_YEAR, -6)
+                for (i in 0 until 7) {
+                    val date = dayFormat.format(barCalendar.time)
+                    labels.add(date.substring(5))
+                    values.add(dailyMap[date] ?: 0L)
+                    barCalendar.add(Calendar.DAY_OF_YEAR, 1)
+                }
+                val allDays = appDb.readDailyRecordDao.all()
+                    .groupBy { it.date }
+                    .mapValues { entry -> entry.value.sumOf { it.readTime } }
+                    .filterValues { it > 0 }
+                    .keys
+                var streak = 0
+                val cursor = Calendar.getInstance()
+                if (today !in allDays) {
+                    cursor.add(Calendar.DAY_OF_YEAR, -1)
+                }
+                while (dayFormat.format(cursor.time) in allDays) {
+                    streak++
+                    cursor.add(Calendar.DAY_OF_YEAR, -1)
+                }
+                val todayTime = dailyMap[today] ?: 0L
+                val topBooks = appDb.readRecordDao.allShow
+                    .sortedByDescending { it.readTime }
+                    .take(5)
+                    .map { it.bookName to it.readTime }
+                StatsData(todayTime, labels, values, allDays.size, streak, topBooks)
+            }
+            renderStats(stats)
+        }
+    }
+
+    private data class StatsData(
+        val todayTime: Long,
+        val labels: List<String>,
+        val values: List<Long>,
+        val activeDays: Int,
+        val streak: Int,
+        val topBooks: List<Pair<String, Long>>
+    )
+
+    private fun renderStats(stats: StatsData) {
+        val todayMinutes = (stats.todayTime / 60000L).toInt()
+        val goal = getPrefInt(PreferKey.readingGoalMinutes, 30).coerceAtLeast(1)
+        binding.tvTodayTime.text = getString(R.string.read_stats_today, formatDuring(stats.todayTime))
+        binding.tvGoalProgress.text = getString(R.string.read_stats_goal_progress, todayMinutes, goal)
+        binding.pbGoal.progress = ((todayMinutes * 100f / goal).toInt()).coerceIn(0, 100)
+        binding.chartView.setData(stats.labels, stats.values)
+        binding.tvStatsSummary.text = getString(R.string.read_stats_summary, stats.activeDays, stats.streak)
+        val topText = buildString {
+            append(getString(R.string.read_stats_top_books))
+            stats.topBooks.forEachIndexed { index, pair ->
+                append("\n")
+                append(getString(R.string.read_stats_top_book_item, index + 1, pair.first, formatDuring(pair.second)))
+            }
+        }
+        binding.tvTopBooks.text = topText
     }
 
     private fun initData(searchKey: String? = null) {
@@ -208,7 +303,10 @@ class ReadRecordActivity : BaseActivity<ActivityReadRecordBinding>() {
                 setMessage(getString(R.string.sure_del_any, item.bookName))
                 yesButton {
                     appDb.readRecordDao.deleteByName(item.bookName)
+                    appDb.readDailyRecordDao.deleteByBook(item.bookName)
                     initData()
+                    initStats()
+                    initAllTime()
                 }
                 noButton()
             }

@@ -193,6 +193,7 @@ abstract class BaseBookshelfFragment(layoutId: Int) : VMBaseFragment<BookshelfVi
                         swShowLastUpdateTime.isChecked = AppConfig.showLastUpdateTime
                         swShowWaitUpBooks.isChecked = AppConfig.showWaitUpCount
                         swShowBookshelfFastScroller.isChecked = AppConfig.showBookshelfFastScroller
+                        swCompactGrid.isChecked = AppConfig.bookshelfCompactGrid
                         rgLayout.checkByIndex(bookshelfLayout)
                         rgbLayout.checkByIndex(showBookname)
                         if (bookshelfLayout < 2) {
@@ -220,6 +221,10 @@ abstract class BaseBookshelfFragment(layoutId: Int) : VMBaseFragment<BookshelfVi
                     }
                     if (AppConfig.bookshelfMargin != margin.progress) {
                         AppConfig.bookshelfMargin = margin.progress
+                        recreate = true
+                    }
+                    if (AppConfig.bookshelfCompactGrid != swCompactGrid.isChecked) {
+                        AppConfig.bookshelfCompactGrid = swCompactGrid.isChecked
                         recreate = true
                     }
                     if (AppConfig.showUnread != swShowUnread.isChecked) {

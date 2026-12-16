@@ -86,5 +86,27 @@
     "transparentNavBar": false,
     "backgroundImgPath": null,
     "backgroundImgBlur": 0
+  },
+  {
+    "themeName": "夜间护眼",
+    "isNightTheme": true,
+    "primaryColor": "#1E1A14",
+    "accentColor": "#D9A25F",
+    "backgroundColor": "#16130E",
+    "bottomBackground": "#1C1812",
+    "transparentNavBar": false,
+    "backgroundImgPath": null,
+    "backgroundImgBlur": 0
+  },
+  {
+    "themeName": "墨纸",
+    "isNightTheme": false,
+    "primaryColor": "#F7F3EA",
+    "accentColor": "#5B4636",
+    "backgroundColor": "#EFE7D8",
+    "bottomBackground": "#E7DDCB",
+    "transparentNavBar": false,
+    "backgroundImgPath": null,
+    "backgroundImgBlur": 0
   }
 ]

@@ -4,6 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteConstraintException
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
+import androidx.room.withTransaction
 import com.alegado.reader.BuildConfig
 import com.alegado.reader.R
 import com.alegado.reader.constant.AppConst.androidId
@@ -17,6 +18,8 @@ import com.alegado.reader.data.entities.Bookmark
 import com.alegado.reader.data.entities.DictRule
 import com.alegado.reader.data.entities.HttpTTS
 import com.alegado.reader.data.entities.KeyboardAssist
+import com.alegado.reader.data.entities.ReadDailyRecord
+import com.alegado.reader.data.entities.ReadNote
 import com.alegado.reader.data.entities.ReadRecord
 import com.alegado.reader.data.entities.ReplaceRule
 import com.alegado.reader.data.entities.RssSource
@@ -50,6 +53,7 @@ import com.alegado.reader.utils.isContentScheme
 import com.alegado.reader.utils.isJsonArray
 import com.alegado.reader.utils.openInputStream
 import com.alegado.reader.utils.toastOnUi
+import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
@@ -98,8 +102,56 @@ object Restore {
         }
     }
 
+    data class RestorePreview(
+        val bookCount: Int,
+        val bookSourceCount: Int,
+        val bookmarkCount: Int,
+        val replaceRuleCount: Int,
+        val readRecordCount: Int,
+        val noteCount: Int
+    )
+
+    /**
+     * 恢复前预览:解压到临时目录并统计各类数据条数,不写入任何用户数据
+     */
+    suspend fun preview(context: Context, uri: Uri): RestorePreview? = withContext(IO) {
+        val previewPath = File(appCtx.cacheDir, "restore_preview").apply {
+            deleteRecursively()
+            mkdirs()
+        }
+        val unzipResult = runCatching {
+            if (uri.isContentScheme()) {
+                DocumentFile.fromSingleUri(context, uri)!!.openInputStream()!!.use {
+                    ZipUtils.unZipToPath(it, previewPath.absolutePath)
+                }
+            } else {
+                ZipUtils.unZipToPath(File(uri.path!!), previewPath.absolutePath)
+            }
+        }
+        if (unzipResult.isFailure) {
+            previewPath.deleteRecursively()
+            return@withContext null
+        }
+        fun count(name: String): Int {
+            val file = File(previewPath, name)
+            if (!file.exists()) return 0
+            return runCatching { GSON.fromJsonArray<Any>(file).getOrThrow().size }.getOrDefault(0)
+        }
+        val preview = RestorePreview(
+            bookCount = count("bookshelf.json"),
+            bookSourceCount = count("bookSource.json"),
+            bookmarkCount = count("bookmark.json"),
+            replaceRuleCount = count("replaceRule.json"),
+            readRecordCount = count("readRecord.json"),
+            noteCount = count("readNote.json")
+        )
+        previewPath.deleteRecursively()
+        preview
+    }
+
     private suspend fun restore(path: String) {
         val aes = BackupAES()
+        appDb.withTransaction {
         fileToListT<Book>(path, "bookshelf.json")?.let {
             it.forEach { book ->
                 book.upType()
@@ -183,6 +235,15 @@ object Restore {
                 }
             }
         }
+        fileToListT<ReadDailyRecord>(path, "readDailyRecord.json")?.let {
+            it.forEach { record -> appDb.readDailyRecordDao.insert(record) }
+        }
+        fileToListT<ReadNote>(path, "readNote.json")?.let {
+            it.forEach { note ->
+                //重新分配主键,避免不同设备间 id 冲突
+                appDb.readNoteDao.insert(note.copy(id = 0))
+            }
+        }
         File(path, "servers.json").takeIf {
             it.exists()
         }?.runCatching {
@@ -195,6 +256,7 @@ object Restore {
             }
         }?.onFailure {
             AppLog.put("恢复服务器配置出错\n${it.localizedMessage}", it)
+        }
         }
         File(path, DirectLinkUpload.ruleFileName).takeIf {
             it.exists()

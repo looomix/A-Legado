@@ -87,16 +87,48 @@ class BackupConfigFragment : PreferenceFragment(),
     }
     private val restoreDoc = registerForActivityResult(HandleFileContract()) {
         it.uri?.let { uri ->
-            waitDialog.setText("恢复中…")
-            waitDialog.show()
-            val task = Coroutine.async {
-                Restore.restore(appCtx, uri)
-            }.onFinally {
+            lifecycleScope.launch {
+                waitDialog.setText("校验备份文件…")
+                waitDialog.show()
+                val preview = withContext(IO) {
+                    runCatching { Restore.preview(appCtx, uri) }.getOrNull()
+                }
                 waitDialog.dismiss()
+                if (preview == null) {
+                    requireContext().toastOnUi(R.string.restore_file_error)
+                    return@launch
+                }
+                alert(R.string.restore_confirm_title) {
+                    setMessage(
+                        getString(
+                            R.string.restore_preview_summary,
+                            preview.bookCount,
+                            preview.bookSourceCount,
+                            preview.bookmarkCount,
+                            preview.replaceRuleCount,
+                            preview.readRecordCount,
+                            preview.noteCount
+                        )
+                    )
+                    yesButton {
+                        startRestore(uri)
+                    }
+                    noButton()
+                }
             }
-            waitDialog.setOnCancelListener {
-                task.cancel()
-            }
+        }
+    }
+
+    private fun startRestore(uri: android.net.Uri) {
+        waitDialog.setText("恢复中…")
+        waitDialog.show()
+        val task = Coroutine.async {
+            Restore.restore(appCtx, uri)
+        }.onFinally {
+            waitDialog.dismiss()
+        }
+        waitDialog.setOnCancelListener {
+            task.cancel()
         }
     }
 //    private val restoreOld = registerForActivityResult(HandleFileContract()) {

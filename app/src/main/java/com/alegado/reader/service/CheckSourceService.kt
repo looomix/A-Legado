@@ -99,6 +99,7 @@ class CheckSourceService : BaseService() {
 
     override fun onDestroy() {
         super.onDestroy()
+        CheckSource.isChecking = false
         Debug.finishChecking()
         searchCoroutine.close()
         //交给界面决定是否删除校验失败的书源
@@ -120,6 +121,7 @@ class CheckSourceService : BaseService() {
                     }
                 }
             }.onStart {
+                CheckSource.isChecking = true
                 originSize = ids.size
                 finishCount = 0
                 failedSources.clear()
@@ -150,6 +152,7 @@ class CheckSourceService : BaseService() {
                     )
                 }
             }.onCompletion {
+                CheckSource.isChecking = false
                 failedResult = failedSources.toList()
                 stopSelf()
             }.collect()
@@ -165,10 +168,12 @@ class CheckSourceService : BaseService() {
             Debug.updateFinalMessage(source.bookSourceUrl, "校验成功")
         }.onFailure {
             currentCoroutineContext().ensureActive()
-            when (it) {
-                is TimeoutCancellationException -> source.addGroup("校验超时")
-                is ScriptException, is WrappedException -> source.addGroup("js失效")
-                !is NoStackTraceException -> source.addGroup("网站失效")
+            val errorMessage = "${it.message ?: ""} ${it.cause?.message ?: ""}"
+            when {
+                it is TimeoutCancellationException -> source.addGroup("校验超时")
+                errorMessage.contains("需人工验证") -> source.addGroup("需人工验证")
+                it is ScriptException || it is WrappedException -> source.addGroup("js失效")
+                it !is NoStackTraceException -> source.addGroup("网站失效")
             }
             if (CheckSource.wSourceComment) {
                 source.addErrorComment(it)

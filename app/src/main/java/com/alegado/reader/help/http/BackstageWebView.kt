@@ -11,6 +11,7 @@ import android.webkit.CookieManager
 import android.webkit.SslErrorHandler
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -28,6 +29,7 @@ import com.alegado.reader.help.webView.WebJsExtensions.Companion.getInjectionStr
 import com.alegado.reader.help.webView.WebJsExtensions.Companion.nameCache
 import com.alegado.reader.help.webView.WebJsExtensions.Companion.nameJava
 import com.alegado.reader.help.webView.WebJsExtensions.Companion.nameSource
+import com.alegado.reader.help.webView.VisibleWebMediaPolicy
 import com.alegado.reader.help.webView.WebViewPool
 import com.alegado.reader.model.Debug
 import com.alegado.reader.utils.get
@@ -156,6 +158,7 @@ class BackstageWebView(
         webView.onResume() //缓存库拿的需要激活
         val settings = webView.settings
         settings.blockNetworkImage = true
+        settings.mediaPlaybackRequiresUserGesture = true
         settings.userAgentString = headerMap?.get(AppConst.UA_NAME, true) ?: AppConfig.userAgent
         settings.cacheMode = if(cacheFirst) WebSettings.LOAD_CACHE_ELSE_NETWORK else WebSettings.LOAD_DEFAULT
         if (sourceRegex.isNullOrBlank() && overrideUrlRegex.isNullOrBlank()) {
@@ -193,6 +196,13 @@ class BackstageWebView(
 
         private var runnable: EvalJsRunnable? = null
         private var isRedirect = false
+
+        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+            if (!request.isForMainFrame && VisibleWebMediaPolicy.isMediaRequest(request.url.toString())) {
+                return VisibleWebMediaPolicy.blockedResponse()
+            }
+            return super.shouldInterceptRequest(view, request)
+        }
 
         override fun shouldOverrideUrlLoading(
             view: WebView,
@@ -302,6 +312,13 @@ class BackstageWebView(
     }
 
     private inner class SnifferWebClient : WebViewClient() {
+
+        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+            if (!request.isForMainFrame && VisibleWebMediaPolicy.isMediaRequest(request.url.toString())) {
+                return VisibleWebMediaPolicy.blockedResponse()
+            }
+            return super.shouldInterceptRequest(view, request)
+        }
 
         override fun shouldOverrideUrlLoading(
             view: WebView,

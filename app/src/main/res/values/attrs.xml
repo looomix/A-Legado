@@ -236,4 +236,11 @@
             <enum name="right_bottom_fill" value="7" />
         </attr>
     </declare-styleable>
+
+        <!-- 界面字体（跟随系统 / Inter 可切换） -->
+        <attr name="uiFontFamily" format="reference|string" />
+        <attr name="uiFontFamilyMedium" format="reference|string" />
+        <attr name="uiFontFamilySemibold" format="reference|string" />
+        <attr name="uiFontFamilyDisplay" format="reference|string" />
+        <attr name="uiFontFamilyMono" format="reference|string" />
 </resources>

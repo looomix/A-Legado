@@ -9,7 +9,11 @@ import com.alegado.reader.data.entities.BookSourcePart
 import com.alegado.reader.help.CacheManager
 import com.alegado.reader.help.IntentData
 import com.alegado.reader.service.CheckSourceService
+import com.alegado.reader.utils.GSON
 import com.alegado.reader.utils.startService
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 import splitties.init.appCtx
@@ -28,7 +32,25 @@ object CheckSource {
     var checkContent = CacheManager.get("checkContent")?.toBoolean() ?: true
     //校验失败后提示是否删除失效书源
     var promptDeleteInvalid = CacheManager.get("promptDeleteInvalid")?.toBoolean() ?: false
+    //校验时遇到需要人工网页验证的书源直接跳过
+    var skipWebVerification = CacheManager.get("skipWebVerification")?.toBoolean() ?: true
     val summary get() = upSummary()
+
+    //是否正在校验(供 JS 扩展判断是否需要跳过网页验证)
+    @Volatile
+    var isChecking = false
+
+    //最近一次校验失败的书源(供查看/导出报告)
+    @Volatile
+    private var lastFailedSources: List<CheckFailedSource> = emptyList()
+
+    fun rememberFailedSources(sources: List<CheckFailedSource>) {
+        lastFailedSources = sources
+    }
+
+    fun lastReportSources(): List<CheckFailedSource> = lastFailedSources
+
+    fun shouldSkipWebVerification(): Boolean = isChecking && skipWebVerification
 
     //本轮校验失败的书源,校验结束后由界面取出并询问如何处置
     @Volatile
@@ -80,6 +102,7 @@ object CheckSource {
         CacheManager.put("checkCategory", checkCategory)
         CacheManager.put("checkContent", checkContent)
         CacheManager.put("promptDeleteInvalid", promptDeleteInvalid)
+        CacheManager.put("skipWebVerification", skipWebVerification)
     }
 
     fun putFailedSources(sources: List<CheckFailedSource>) {
@@ -172,6 +195,49 @@ object CheckSource {
             .entries
             .sortedByDescending { it.value }
             .map { it.key to it.value }
+    }
+
+    /**
+     * 可读文本报告:供复制/保存
+     */
+    fun buildReportText(failed: List<CheckFailedSource>, time: Long = System.currentTimeMillis()): String {
+        val sb = StringBuilder()
+        val timeText = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(time))
+        sb.append(appCtx.getString(R.string.check_report_title)).append("\n")
+        sb.append(timeText).append("\n")
+        sb.append(appCtx.getString(R.string.check_failed_prompt_title))
+            .append(": ").append(failed.size).append("\n")
+        buildReport(failed).forEach {
+            sb.append("  ").append(it.first).append(" × ").append(it.second).append("\n")
+        }
+        if (failed.isNotEmpty()) {
+            sb.append("\n")
+            failed.forEach {
+                sb.append("· ").append(it.bookSourceName)
+                    .append(" [").append(it.reason).append("] ")
+                    .append(it.bookSourceUrl).append("\n")
+            }
+        }
+        return sb.toString()
+    }
+
+    /**
+     * JSON 报告:供保存/分析
+     */
+    fun buildReportJson(failed: List<CheckFailedSource>, time: Long = System.currentTimeMillis()): String {
+        val timeText = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(time))
+        val list = failed.map {
+            mapOf("name" to it.bookSourceName, "url" to it.bookSourceUrl, "reason" to it.reason)
+        }
+        val groups = buildReport(failed).map { mapOf("reason" to it.first, "count" to it.second) }
+        return GSON.toJson(
+            mapOf(
+                "time" to timeText,
+                "total" to failed.size,
+                "groups" to groups,
+                "failed" to list
+            )
+        )
     }
 
     private fun upSummary(): String {

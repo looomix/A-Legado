@@ -163,6 +163,7 @@ object PreferKey {
     const val openBookInfoByClickTitle = "openBookInfoByClickTitle"
     const val defaultHomePage = "defaultHomePage"
     const val showBookshelfFastScroller = "showBookshelfFastScroller"
+    const val bookshelfCompactGrid = "bookshelfCompactGrid"
     const val importKeepEnable = "importKeepEnable"
     const val importShowComment = "importShowComment"
     const val clickImgWay = "clickImgWay"
@@ -209,4 +210,8 @@ object PreferKey {
     const val editAutoWrap = "editAutoWrap"
     const val editAutoComplete = "editAutoComplete"
     const val showBoardLine = "showBoardLine"
+    const val uiFont = "uiFont"
+    const val uiFontWeight = "uiFontWeight"
+    const val blockWebViewMedia = "blockWebViewMedia"
+    const val readingGoalMinutes = "readingGoalMinutes"
 }
