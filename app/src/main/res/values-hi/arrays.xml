@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="server_type">
+        <item>WEBDAV</item>
+    </string-array>
+
+    <string-array name="book_type">
+        <item>पाठ</item>
+        <item>ऑडियो</item>
+        <item>छवि</item>
+        <item>फ़ाइल</item>
+        <item>वीडियो</item>
+    </string-array>
+
+    <string-array name="layout_type">
+        <item>सूची</item>
+        <item>एकल स्तंभ</item>
+        <item>दोहरी स्तंभ</item>
+        <item>घिरे हुए</item>
+        <item>तीन स्तंभ</item>
+    </string-array>
+
+    <string-array name="rss_type">
+        <item>वेब पृष्ठ</item>
+        <item>छवि</item>
+        <item>वीडियो</item>
+    </string-array>
+
+    <string-array name="group_style">
+        <item>टैब</item>
+        <item>फ़ोल्डर</item>
+    </string-array>
+
+    <string-array name="book_sort">
+        <item>@string/text_default</item>
+        <item>@string/bookshelf_px_0</item>
+        <item>@string/bookshelf_px_1</item>
+        <item>@string/bookshelf_px_2</item>
+        <item>@string/bookshelf_px_3</item>
+        <item>@string/bookshelf_px_4</item>
+        <item>@string/bookshelf_px_5</item>
+    </string-array>
+
+    <string-array name="indent">
+        <item>@string/indent_0</item>
+        <item>@string/indent_1</item>
+        <item>@string/indent_2</item>
+        <item>@string/indent_3</item>
+        <item>@string/indent_4</item>
+    </string-array>
+
+    <string-array name="text_suffix">
+        <item>.txt</item>
+        <item>.json</item>
+        <item>.xml</item>
+    </string-array>
+
+    <string-array name="convert_s">
+        <item>@string/jf_convert_o</item>
+        <item>@string/jf_convert_j</item>
+        <item>@string/jf_convert_f</item>
+    </string-array>
+
+    <string-array name="theme_mode">
+        <item>अनुवर्ती प्रणाली</item>
+        <item>उज्ज्वल मोड</item>
+        <item>अंधेरा मोड</item>
+        <item>ई-इंक मोड</item>
+    </string-array>
+
+    <string-array name="NavBarColors">
+        <item>ऑटो</item>
+        <item>काला</item>
+        <item>सफेद</item>
+        <item>निम्नलिखित</item>
+    </string-array>
+
+    <string-array name="screen_time_out">
+        <item>डिफ़ॉल्ट</item>
+        <item>1 मिनट</item>
+        <item>5 मिनट</item>
+        <item>10 मिनट</item>
+        <item>हमेशा</item>
+    </string-array>
+
+    <string-array name="screen_direction_title">
+        <item>@string/screen_unspecified</item>
+        <item>@string/screen_portrait</item>
+        <item>@string/screen_landscape</item>
+        <item>@string/screen_sensor</item>
+        <item>@string/screen_portrait_reversed</item>
+        <item>@string/screen_landscape_reversed</item>
+    </string-array>
+
+    <string-array name="click_image_way_title">
+        <item>डिफ़ॉल्ट</item>
+        <item>पूर्वावलोकन छवि</item>
+        <item>विरासत संगत</item>
+        <item>विकलांग</item>
+        <item>केवल डबल टैप करें</item>
+    </string-array>
+
+    <string-array name="double_page_title">
+        <item>एकल पृष्ठ</item>
+        <item>दोहरे पृष्ठ</item>
+        <item>परिदृश्य में दोहरे पृष्ठ</item>
+        <item>टैबलेट या लैंडस्केप पर डबल पेज</item>
+    </string-array>
+
+    <string-array name="progress_bar_behavior_title">
+        <item>@string/adjust_chapter_page</item>
+        <item>@string/adjust_chapter_index</item>
+    </string-array>
+
+    <string-array name="icon_names">
+        <item>iconMain</item>
+        <item>icon1</item>
+        <item>icon2</item>
+        <item>icon3</item>
+        <item>icon4</item>
+        <item>icon5</item>
+        <item>icon6</item>
+        <item>icon7</item>
+    </string-array>
+
+    <string-array name="chinese_mode">
+        <item>बंद करो</item>
+        <item>पारंपरिक से सरलीकृत</item>
+        <item>पारंपरिक में सरलीकृत</item>
+    </string-array>
+
+    <string-array name="system_typefaces">
+        <item>डिफ़ॉल्ट फ़ॉन्ट</item>
+        <item>Serif फ़ॉन्ट</item>
+        <item>मोनोस्पेस फ़ॉन्ट</item>
+    </string-array>
+
+    <string-array name="read_tip">
+        <item>खाली</item>
+        <item>पुस्तक का नाम</item>
+        <item>शीर्षक</item>
+        <item>समय</item>
+        <item>बैटरी</item>
+        <item>बैटरी%</item>
+        <item>पृष्ठ</item>
+        <item>प्रगति (%)</item>
+        <item>प्रगति (xx/y)</item>
+        <item>पृष्ठ और प्रगति</item>
+        <item>समय और बैटरी</item>
+        <item>समय और बैटरी%</item>
+    </string-array>
+
+    <string-array name="text_font_weight">
+        <item>सामान्य</item>
+        <item>साहस</item>
+        <item>प्रकाश</item>
+    </string-array>
+
+    <string-array name="language">
+        <item>सिस्टम के अनुसार</item>
+        <item>अंग्रेज़ी</item>
+        <item>सरलीकृत चीनी</item>
+        <item>पारंपरिक चीनी</item>
+        <item>फ़्रेंच</item>
+        <item>जर्मन</item>
+        <item>स्पैनिश</item>
+        <item>पुर्तगाली</item>
+        <item>जापानी</item>
+        <item>कोरियाई</item>
+        <item>रूसी</item>
+        <item>हिन्दी</item>
+    </string-array>
+
+    <string-array name="rule_type">
+        <item>पुस्तक स्रोत</item>
+        <item>RssSource</item>
+        <item>प्रतिस्थापन नियम</item>
+    </string-array>
+
+    <string-array name="default_home_page">
+        <item>@string/bookshelf</item>
+        <item>@string/discovery</item>
+        <item>@string/rss</item>
+        <item>@string/my</item>
+    </string-array>
+
+    <string-array name="default_app_variant">
+        <item>@string/default_version</item>
+        <item>@string/beta_release_version</item>
+        <item>@string/beta_releaseS_version</item>
+    </string-array>
+
+    <string-array name="default_home_page_value">
+        <item>bookshelf</item>
+        <item>explore</item>
+        <item>rss</item>
+        <item>my</item>
+    </string-array>
+
+    <string-array name="default_app_variant_value">
+        <item>default_version</item>
+        <item>beta_release_version</item>
+        <item>beta_releaseS_version</item>
+    </string-array>
+
+    <string-array name="tip_color">
+        <item>सामग्री के समान रंग</item>
+        <item>अनुकूलित करें</item>
+    </string-array>
+
+    <string-array name="tip_divider_color">
+        <item>डिफ़ॉल्ट</item>
+        <item>सामग्री के समान रंग</item>
+        <item>अनुकूलित करें</item>
+    </string-array>
+
+    <string-array name="ui_font_entries">
+        <item>@string/ui_font_follow_system</item>
+        <item>@string/ui_font_inter</item>
+    </string-array>
+
+    <string-array name="ui_font_values">
+        <item>system</item>
+        <item>inter</item>
+    </string-array>
+
+    <string-array name="ui_font_weight_entries">
+        <item>@string/ui_font_weight_normal</item>
+        <item>@string/ui_font_weight_bold</item>
+    </string-array>
+
+    <string-array name="ui_font_weight_values">
+        <item>normal</item>
+        <item>bold</item>
+    </string-array>
+
+</resources>

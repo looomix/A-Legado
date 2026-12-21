@@ -14,17 +14,17 @@
 	</string-array>
 
 	<string-array name="layout_type">
-		<item>列表</item>
-		<item>单列</item>
-		<item>双列</item>
-		<item>瀑布</item>
-        <item>三列</item>
+		<item>List</item>
+		<item>Single column</item>
+		<item>Double column</item>
+		<item>Staggered</item>
+        <item>Three columns</item>
 	</string-array>
 
 	<string-array name="rss_type">
-		<item>网页</item>
-		<item>图片</item>
-		<item>视频</item>
+		<item>Web page</item>
+		<item>Image</item>
+		<item>Video</item>
 	</string-array>
 
 	<string-array name="group_style">
@@ -94,11 +94,11 @@
 	</string-array>
 
     <string-array name="click_image_way_title">
-        <item>默认行为</item>
-        <item>预览图片</item>
-        <item>兼容旧版</item>
-        <item>关闭点击</item>
-        <item>双击生效</item>
+        <item>Default</item>
+        <item>Preview image</item>
+        <item>Legacy compatible</item>
+        <item>Disabled</item>
+        <item>Double-tap only</item>
     </string-array>
 
 	<string-array name="double_page_title">
@@ -158,11 +158,19 @@
 	</string-array>
 
 	<string-array name="language">
-		<item>Auto</item>
-		<item>Simplified_Chinese</item>
-		<item>Traditional_Chinese</item>
-		<item>English</item>
-	</string-array>
+        <item>Auto</item>
+        <item>English</item>
+        <item>Simplified Chinese</item>
+        <item>Traditional Chinese</item>
+        <item>French</item>
+        <item>German</item>
+        <item>Spanish</item>
+        <item>Portuguese</item>
+        <item>Japanese</item>
+        <item>Korean</item>
+        <item>Russian</item>
+        <item>Hindi</item>
+    </string-array>
 
 	<string-array name="rule_type">
 		<item>BookSource</item>

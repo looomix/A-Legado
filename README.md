@@ -10,7 +10,7 @@
 
 [![License](https://img.shields.io/badge/license-GPL--3.0-4a6fa5?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android%205.0%2B-3c8d5a?style=flat-square)](#下载)
-[![Version](https://img.shields.io/badge/version-3.4.3-c08a3e?style=flat-square)](https://github.com/looomix/A-Legado/releases/latest)
+[![Version](https://img.shields.io/badge/version-3.4.3-c08a3e?style=flat-square)](https://github.com/looomix/A-Legado)
 [![Build](https://img.shields.io/badge/build-GitHub%20Actions-6e6e6e?style=flat-square)](../../actions)
 
 </div>
@@ -23,7 +23,7 @@ A-Legado 是一款 Android 本地阅读器，基于开源项目 [gedoor/legado](
 
 界面采用「暖纸 + 墨夜 + 鎏金」视觉体系，内置多款开源字体，界面字体默认跟随系统。
 
-> **English** — A-Legado is a local-first Android reader derived from [gedoor/legado](https://github.com/gedoor/legado) (GPL-3.0). It ships **no content**: it parses what you point it at with your own rules, stores everything on-device, and includes no telemetry, ads or analytics. Features: book sources & feeds, batch source validation with a report page, TTS with multiple voices, reading statistics and goals, notes, theme packs, backup/restore (local & WebDAV), release automation. See the disclaimer for the terms of use.
+> **English** — A-Legado is a local-first Android reader derived from [gedoor/legado](https://github.com/gedoor/legado) (GPL-3.0). It ships **no content**: it parses what you point it at with your own rules, stores everything on-device, and includes no telemetry, ads or analytics. Features: book sources & feeds, batch source validation with a report page, TTS with multiple voices, reading statistics and goals, notes, theme packs, backup/restore (local & WebDAV), in-app language switching (follow system + 11 languages: English, Simplified Chinese, Traditional Chinese, French, German, Spanish, Portuguese, Japanese, Korean, Russian, Hindi), release automation. See the disclaimer for the terms of use.
 
 ## 特性
 
@@ -58,6 +58,11 @@ A-Legado 是一款 Android 本地阅读器，基于开源项目 [gedoor/legado](
 - 界面字体默认跟随系统（更换 ROM 字体后全界面随之变化），可切换内置 Inter 并支持常规 / 偏粗字重
 - 标题与数字使用 Newsreader / JetBrains Mono；中文阅读字体内置霞鹜文楷，首次启动自动解包
 
+**语言**
+
+- 语言随时切换，立即生效：跟随系统 + 英语、简体中文、繁体中文、法语、德语、西班牙语、葡萄牙语、日语、韩语、俄语、印地语，共 11 种语言
+- 跟随系统时自动识别系统语言及地区变体（如简体 / 繁体中文、葡萄牙语巴西 / 欧洲变体），不受支持的系统语言回落到英文
+
 **数据与安全**
 
 - 无服务端、无遥测、无广告与统计 SDK
@@ -74,7 +79,7 @@ A-Legado 是一款 Android 本地阅读器，基于开源项目 [gedoor/legado](
 | `A-Legado_app_3.4.3_x86_64.apk` | x86_64 | 模拟器、少数平板 |
 | `A-Legado_app_3.4.3_x86.apk` | x86 | 旧版模拟器 |
 
-安装包发布于 [Releases](https://github.com/looomix/A-Legado/releases/latest) 的 Assets 中，需 Android 5.0 及以上。每个版本同时提供 `SHA256SUMS.txt` 与混淆映射 `mapping-appRelease.zip`，Release 说明中附有签名证书 SHA-256 指纹，可用于核对下载来源。
+安装包发布于 GitHub 仓库的发布页面 Assets 中，需 Android 5.0 及以上。每个版本同时提供 `SHA256SUMS.txt` 与混淆映射 `mapping-appRelease.zip`，发布说明中附有签名证书 SHA-256 指纹，可用于核对下载来源。
 
 首次启动时书源列表为空，请通过「我的 → 书源管理 → 导入」添加你自己拥有合法使用权的书源。
 
@@ -82,6 +87,7 @@ A-Legado 是一款 Android 本地阅读器，基于开源项目 [gedoor/legado](
 
 | 版本 | 变更摘要 |
 | --- | --- |
+| **未发布** | 新增应用内语言随时切换：跟随系统 + 英语、简体中文、繁体中文、法语、德语、西班牙语、葡萄牙语、日语、韩语、俄语、印地语（共 11 种），补齐各语言翻译；「关于」页新增官方发布页与联系邮箱入口 |
 | **3.4.3** | 新增完整的中英双语免责声明；移除内置的第三方订阅与分享入口；重新整理 README |
 | **3.4.2** | 修复「失效」筛选误命中，改为只按分组匹配；校验成功后清理历史错误注释；启动图标回归经典「阅读」造型 |
 | **3.4.1** | 书源体检报告升级为独立页面，支持按原因筛选、批量停用 / 删除、导出与撤销 |

@@ -6,12 +6,14 @@ import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
-import androidx.core.view.postDelayed
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.activityViewModels
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.jeremyliao.liveeventbus.LiveEventBus
 import com.alegado.reader.R
+import com.alegado.reader.base.AppContextWrapper
 import com.alegado.reader.constant.EventBus
 import com.alegado.reader.constant.PreferKey
 import com.alegado.reader.databinding.DialogEditCodeBinding
@@ -38,7 +40,6 @@ import com.alegado.reader.utils.postEvent
 import com.alegado.reader.utils.putPrefBoolean
 import com.alegado.reader.utils.putPrefString
 import com.alegado.reader.utils.removePref
-import com.alegado.reader.utils.restart
 import com.alegado.reader.utils.setEdgeEffectColor
 import com.alegado.reader.utils.showDialogFragment
 import splitties.init.appCtx
@@ -209,8 +210,8 @@ class OtherConfigFragment : PreferenceFragment(),
             }
 
             PreferKey.showDiscovery, PreferKey.showRss -> postEvent(EventBus.NOTIFY_MAIN, true)
-            PreferKey.language -> listView.postDelayed(1000) {
-                appCtx.restart()
+            PreferKey.language -> view?.post {
+                applyAppLanguage()
             }
 
             PreferKey.userAgent -> listView.post {
@@ -370,4 +371,18 @@ class OtherConfigFragment : PreferenceFragment(),
         }
     }
 
+
+    /**
+     * 应用语言设置：跟随系统时传空 LocaleList，其余按语言标签设置。
+     * AppCompat 会自动把新语言应用到所有界面并重建当前页面，无需重启应用。
+     */
+    private fun applyAppLanguage() {
+        val tag = AppContextWrapper.getLanguageTag(appCtx)
+        val locales = if (tag.isEmpty()) {
+            LocaleListCompat.getEmptyLocaleList()
+        } else {
+            LocaleListCompat.forLanguageTags(tag)
+        }
+        AppCompatDelegate.setApplicationLocales(locales)
+    }
 }

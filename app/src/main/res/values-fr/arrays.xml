@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="server_type">
+        <item>WEBDAV</item>
+    </string-array>
+
+    <string-array name="book_type">
+        <item>Le texte</item>
+        <item>L\'audio</item>
+        <item>L\'image</item>
+        <item>Fichier</item>
+        <item>Vidéo</item>
+    </string-array>
+
+    <string-array name="layout_type">
+        <item>Liste</item>
+        <item>Colonne unique</item>
+        <item>Colonne double</item>
+        <item>Les étagères</item>
+        <item>Trois colonnes</item>
+    </string-array>
+
+    <string-array name="rss_type">
+        <item>Page Web</item>
+        <item>L\'image</item>
+        <item>Vidéo</item>
+    </string-array>
+
+    <string-array name="group_style">
+        <item>Tablette</item>
+        <item>Dossier</item>
+    </string-array>
+
+    <string-array name="book_sort">
+        <item>@string/text_default</item>
+        <item>@string/bookshelf_px_0</item>
+        <item>@string/bookshelf_px_1</item>
+        <item>@string/bookshelf_px_2</item>
+        <item>@string/bookshelf_px_3</item>
+        <item>@string/bookshelf_px_4</item>
+        <item>@string/bookshelf_px_5</item>
+    </string-array>
+
+    <string-array name="indent">
+        <item>@string/indent_0</item>
+        <item>@string/indent_1</item>
+        <item>@string/indent_2</item>
+        <item>@string/indent_3</item>
+        <item>@string/indent_4</item>
+    </string-array>
+
+    <string-array name="text_suffix">
+        <item>.txt</item>
+        <item>.json</item>
+        <item>.xml</item>
+    </string-array>
+
+    <string-array name="convert_s">
+        <item>@string/jf_convert_o</item>
+        <item>@string/jf_convert_j</item>
+        <item>@string/jf_convert_f</item>
+    </string-array>
+
+    <string-array name="theme_mode">
+        <item>Système de suivi</item>
+        <item>Mode lumineux</item>
+        <item>Mode sombre</item>
+        <item>Mode d\'encre électrique</item>
+    </string-array>
+
+    <string-array name="NavBarColors">
+        <item>Automobile</item>
+        <item>Noir</item>
+        <item>Le blanc</item>
+        <item>Suivant</item>
+    </string-array>
+
+    <string-array name="screen_time_out">
+        <item>Par défaut</item>
+        <item>1 minute</item>
+        <item>5 minutes</item>
+        <item>10 minutes</item>
+        <item>Toujours</item>
+    </string-array>
+
+    <string-array name="screen_direction_title">
+        <item>@string/screen_unspecified</item>
+        <item>@string/screen_portrait</item>
+        <item>@string/screen_landscape</item>
+        <item>@string/screen_sensor</item>
+        <item>@string/screen_portrait_reversed</item>
+        <item>@string/screen_landscape_reversed</item>
+    </string-array>
+
+    <string-array name="click_image_way_title">
+        <item>Par défaut</item>
+        <item>Image d\'aperçu</item>
+        <item>Compatible avec l\'héritage</item>
+        <item>Des handicapés</item>
+        <item>Seulement à double tapage</item>
+    </string-array>
+
+    <string-array name="double_page_title">
+        <item>Une seule page</item>
+        <item>Une double page</item>
+        <item>Double page dans le paysage</item>
+        <item>Double page sur tablette ou paysage</item>
+    </string-array>
+
+    <string-array name="progress_bar_behavior_title">
+        <item>@string/adjust_chapter_page</item>
+        <item>@string/adjust_chapter_index</item>
+    </string-array>
+
+    <string-array name="icon_names">
+        <item>iconMain</item>
+        <item>icon1</item>
+        <item>icon2</item>
+        <item>icon3</item>
+        <item>icon4</item>
+        <item>icon5</item>
+        <item>icon6</item>
+        <item>icon7</item>
+    </string-array>
+
+    <string-array name="chinese_mode">
+        <item>C\' est fini.</item>
+        <item>Traditionnelle à simplifiée</item>
+        <item>Simplifié à l\'habituel</item>
+    </string-array>
+
+    <string-array name="system_typefaces">
+        <item>La police par défaut</item>
+        <item>La police</item>
+        <item>Fonts à un seul espace</item>
+    </string-array>
+
+    <string-array name="read_tip">
+        <item>Le vide</item>
+        <item>Nom du livre</item>
+        <item>Titre</item>
+        <item>Le temps</item>
+        <item>La batterie</item>
+        <item>Pourcentage de batterie</item>
+        <item>Les pages</item>
+        <item>Progression (%)</item>
+        <item>Progresses (xx/y)</item>
+        <item>Pages et progrès</item>
+        <item>Le temps et la batterie</item>
+        <item>Temps et batterie %</item>
+    </string-array>
+
+    <string-array name="text_font_weight">
+        <item>Normalement</item>
+        <item>Le courage</item>
+        <item>Lumière</item>
+    </string-array>
+
+    <string-array name="language">
+        <item>Automatique (système)</item>
+        <item>Anglais</item>
+        <item>Chinois simplifié</item>
+        <item>Chinois traditionnel</item>
+        <item>Français</item>
+        <item>Allemand</item>
+        <item>Espagnol</item>
+        <item>Portugais</item>
+        <item>Japonais</item>
+        <item>Coréen</item>
+        <item>Russe</item>
+        <item>Hindi</item>
+    </string-array>
+
+    <string-array name="rule_type">
+        <item>Source du livre</item>
+        <item>RssSource</item>
+        <item>RemplaceRule</item>
+    </string-array>
+
+    <string-array name="default_home_page">
+        <item>@string/bookshelf</item>
+        <item>@string/discovery</item>
+        <item>@string/rss</item>
+        <item>@string/my</item>
+    </string-array>
+
+    <string-array name="default_app_variant">
+        <item>@string/default_version</item>
+        <item>@string/beta_release_version</item>
+        <item>@string/beta_releaseS_version</item>
+    </string-array>
+
+    <string-array name="default_home_page_value">
+        <item>bookshelf</item>
+        <item>explore</item>
+        <item>rss</item>
+        <item>my</item>
+    </string-array>
+
+    <string-array name="default_app_variant_value">
+        <item>default_version</item>
+        <item>beta_release_version</item>
+        <item>beta_releaseS_version</item>
+    </string-array>
+
+    <string-array name="tip_color">
+        <item>La même couleur que le contenu</item>
+        <item>Personnaliser</item>
+    </string-array>
+
+    <string-array name="tip_divider_color">
+        <item>Par défaut</item>
+        <item>La même couleur que le contenu</item>
+        <item>Personnaliser</item>
+    </string-array>
+
+    <string-array name="ui_font_entries">
+        <item>@string/ui_font_follow_system</item>
+        <item>@string/ui_font_inter</item>
+    </string-array>
+
+    <string-array name="ui_font_values">
+        <item>system</item>
+        <item>inter</item>
+    </string-array>
+
+    <string-array name="ui_font_weight_entries">
+        <item>@string/ui_font_weight_normal</item>
+        <item>@string/ui_font_weight_bold</item>
+    </string-array>
+
+    <string-array name="ui_font_weight_values">
+        <item>normal</item>
+        <item>bold</item>
+    </string-array>
+
+</resources>

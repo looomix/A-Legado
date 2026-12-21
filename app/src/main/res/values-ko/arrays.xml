@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="server_type">
+        <item>WEBDAV</item>
+    </string-array>
+
+    <string-array name="book_type">
+        <item>본문</item>
+        <item>오디오</item>
+        <item>이미지</item>
+        <item>파일</item>
+        <item>비디오</item>
+    </string-array>
+
+    <string-array name="layout_type">
+        <item>목록</item>
+        <item>단일 열</item>
+        <item>두 개의 열</item>
+        <item>침착 상태</item>
+        <item>3개의 기둥</item>
+    </string-array>
+
+    <string-array name="rss_type">
+        <item>웹 페이지</item>
+        <item>이미지</item>
+        <item>비디오</item>
+    </string-array>
+
+    <string-array name="group_style">
+        <item>탭</item>
+        <item>폴더</item>
+    </string-array>
+
+    <string-array name="book_sort">
+        <item>@string/text_default</item>
+        <item>@string/bookshelf_px_0</item>
+        <item>@string/bookshelf_px_1</item>
+        <item>@string/bookshelf_px_2</item>
+        <item>@string/bookshelf_px_3</item>
+        <item>@string/bookshelf_px_4</item>
+        <item>@string/bookshelf_px_5</item>
+    </string-array>
+
+    <string-array name="indent">
+        <item>@string/indent_0</item>
+        <item>@string/indent_1</item>
+        <item>@string/indent_2</item>
+        <item>@string/indent_3</item>
+        <item>@string/indent_4</item>
+    </string-array>
+
+    <string-array name="text_suffix">
+        <item>.txt</item>
+        <item>.json</item>
+        <item>.xml</item>
+    </string-array>
+
+    <string-array name="convert_s">
+        <item>@string/jf_convert_o</item>
+        <item>@string/jf_convert_j</item>
+        <item>@string/jf_convert_f</item>
+    </string-array>
+
+    <string-array name="theme_mode">
+        <item>추적 시스템</item>
+        <item>밝은 모드</item>
+        <item>어두운 모드</item>
+        <item>전자 잉크 모드</item>
+    </string-array>
+
+    <string-array name="NavBarColors">
+        <item>자동차</item>
+        <item>검은색</item>
+        <item>흰색</item>
+        <item>다음</item>
+    </string-array>
+
+    <string-array name="screen_time_out">
+        <item>기본 설정</item>
+        <item>1분</item>
+        <item>5분</item>
+        <item>10분</item>
+        <item>항상</item>
+    </string-array>
+
+    <string-array name="screen_direction_title">
+        <item>@string/screen_unspecified</item>
+        <item>@string/screen_portrait</item>
+        <item>@string/screen_landscape</item>
+        <item>@string/screen_sensor</item>
+        <item>@string/screen_portrait_reversed</item>
+        <item>@string/screen_landscape_reversed</item>
+    </string-array>
+
+    <string-array name="click_image_way_title">
+        <item>기본 설정</item>
+        <item>미리보기 이미지</item>
+        <item>유적 호환성</item>
+        <item>장애인</item>
+        <item>두 번 만</item>
+    </string-array>
+
+    <string-array name="double_page_title">
+        <item>단일 페이지</item>
+        <item>이중 페이지</item>
+        <item>풍경에서 두 개의 페이지</item>
+        <item>태블릿이나 풍경에 두 개의 페이지</item>
+    </string-array>
+
+    <string-array name="progress_bar_behavior_title">
+        <item>@string/adjust_chapter_page</item>
+        <item>@string/adjust_chapter_index</item>
+    </string-array>
+
+    <string-array name="icon_names">
+        <item>iconMain</item>
+        <item>icon1</item>
+        <item>icon2</item>
+        <item>icon3</item>
+        <item>icon4</item>
+        <item>icon5</item>
+        <item>icon6</item>
+        <item>icon7</item>
+    </string-array>
+
+    <string-array name="chinese_mode">
+        <item>꺼져</item>
+        <item>전통적 으로 단순화 된 것</item>
+        <item>전통적 으로 단순화 된 것</item>
+    </string-array>
+
+    <string-array name="system_typefaces">
+        <item>기본 글꼴</item>
+        <item>세리프 글꼴</item>
+        <item>단공간 글꼴</item>
+    </string-array>
+
+    <string-array name="read_tip">
+        <item>빈 공간</item>
+        <item>책 이름</item>
+        <item>제목</item>
+        <item>시간</item>
+        <item>배터리</item>
+        <item>배터리 %</item>
+        <item>페이지</item>
+        <item>진전 (%)</item>
+        <item>진전 (xx/yy)</item>
+        <item>페이지 및 발전</item>
+        <item>시간 과 배터리</item>
+        <item>시간 및 배터리%</item>
+    </string-array>
+
+    <string-array name="text_font_weight">
+        <item>정상</item>
+        <item>용기</item>
+        <item>빛</item>
+    </string-array>
+
+    <string-array name="language">
+        <item>시스템 설정</item>
+        <item>영어</item>
+        <item>중국어 간체</item>
+        <item>중국어 번체</item>
+        <item>프랑스어</item>
+        <item>독일어</item>
+        <item>스페인어</item>
+        <item>포르투갈어</item>
+        <item>일본어</item>
+        <item>한국어</item>
+        <item>러시아어</item>
+        <item>힌디어</item>
+    </string-array>
+
+    <string-array name="rule_type">
+        <item>책원</item>
+        <item>RssSource</item>
+        <item>대체규칙</item>
+    </string-array>
+
+    <string-array name="default_home_page">
+        <item>@string/bookshelf</item>
+        <item>@string/discovery</item>
+        <item>@string/rss</item>
+        <item>@string/my</item>
+    </string-array>
+
+    <string-array name="default_app_variant">
+        <item>@string/default_version</item>
+        <item>@string/beta_release_version</item>
+        <item>@string/beta_releaseS_version</item>
+    </string-array>
+
+    <string-array name="default_home_page_value">
+        <item>bookshelf</item>
+        <item>explore</item>
+        <item>rss</item>
+        <item>my</item>
+    </string-array>
+
+    <string-array name="default_app_variant_value">
+        <item>default_version</item>
+        <item>beta_release_version</item>
+        <item>beta_releaseS_version</item>
+    </string-array>
+
+    <string-array name="tip_color">
+        <item>내용과 같은 색상</item>
+        <item>사용자 정의</item>
+    </string-array>
+
+    <string-array name="tip_divider_color">
+        <item>기본 설정</item>
+        <item>내용과 같은 색상</item>
+        <item>사용자 정의</item>
+    </string-array>
+
+    <string-array name="ui_font_entries">
+        <item>@string/ui_font_follow_system</item>
+        <item>@string/ui_font_inter</item>
+    </string-array>
+
+    <string-array name="ui_font_values">
+        <item>system</item>
+        <item>inter</item>
+    </string-array>
+
+    <string-array name="ui_font_weight_entries">
+        <item>@string/ui_font_weight_normal</item>
+        <item>@string/ui_font_weight_bold</item>
+    </string-array>
+
+    <string-array name="ui_font_weight_values">
+        <item>normal</item>
+        <item>bold</item>
+    </string-array>
+
+</resources>

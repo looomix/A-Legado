@@ -86,9 +86,17 @@
 
     <string-array name="language">
         <item>Theo hệ thống</item>
+        <item>Tiếng Anh</item>
         <item>Tiếng Trung (Giản thể)</item>
         <item>Tiếng Trung (Phồn thể)</item>
-        <item>Tiếng Anh</item>
+        <item>Tiếng Pháp</item>
+        <item>Tiếng Đức</item>
+        <item>Tiếng Tây Ban Nha</item>
+        <item>Tiếng Bồ Đào Nha</item>
+        <item>Tiếng Nhật</item>
+        <item>Tiếng Hàn</item>
+        <item>Tiếng Nga</item>
+        <item>Tiếng Hindi</item>
     </string-array>
 
     <string-array name="rule_type">

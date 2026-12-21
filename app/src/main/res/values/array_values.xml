@@ -58,9 +58,17 @@
 
     <string-array name="language_value">
         <item>auto</item>
+        <item>en</item>
         <item>zh</item>
         <item>tw</item>
-        <item>en</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>es</item>
+        <item>pt</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>ru</item>
+        <item>hi</item>
     </string-array>
 
 </resources>

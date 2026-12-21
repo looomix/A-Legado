@@ -94,9 +94,17 @@
 
     <string-array name="language">
         <item>跟随系统</item>
+        <item>英语</item>
         <item>简体中文</item>
         <item>繁体中文</item>
-        <item>英文</item>
+        <item>法语</item>
+        <item>德语</item>
+        <item>西班牙语</item>
+        <item>葡萄牙语</item>
+        <item>日语</item>
+        <item>韩语</item>
+        <item>俄语</item>
+        <item>印地语</item>
     </string-array>
 
     <string-array name="rule_type">
@@ -116,4 +124,26 @@
         <item>自定义</item>
     </string-array>
 
+
+    <string-array name="layout_type">
+        <item>列表</item>
+        <item>单列</item>
+        <item>双列</item>
+        <item>瀑布流</item>
+        <item>三列</item>
+    </string-array>
+
+    <string-array name="rss_type">
+        <item>网页</item>
+        <item>图片</item>
+        <item>视频</item>
+    </string-array>
+
+    <string-array name="click_image_way_title">
+        <item>默认行为</item>
+        <item>预览图片</item>
+        <item>兼容旧版</item>
+        <item>关闭点击</item>
+        <item>双击生效</item>
+    </string-array>
 </resources>

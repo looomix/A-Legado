@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string-array name="book_type">
-		<item>Texto</item>
-		<item>Áudio</item>
-		<item>Image</item>
-		<item>File</item>
-	</string-array>
+    <string-array name="book_type">
+        <item>Texto</item>
+        <item>Áudio</item>
+        <item>Imagem</item>
+        <item>Arquivo</item>
+        <item>Vídeo</item>
+    </string-array>
 
 	<string-array name="group_style">
 		<item>Aba</item>
@@ -108,11 +109,19 @@
 	</string-array>
 
 	<string-array name="language">
-		<item>Autom.</item>
-		<item>Chinês simplificado</item>
-		<item>Chinês tradicional</item>
-		<item>Inglês</item>
-	</string-array>
+        <item>Automático (sistema)</item>
+        <item>Inglês</item>
+        <item>Chinês simplificado</item>
+        <item>Chinês tradicional</item>
+        <item>Francês</item>
+        <item>Alemão</item>
+        <item>Espanhol</item>
+        <item>Português</item>
+        <item>Japonês</item>
+        <item>Coreano</item>
+        <item>Russo</item>
+        <item>Hindi</item>
+    </string-array>
 
 	<string-array name="rule_type">
 		<item>FonteLivro</item>
@@ -120,4 +129,44 @@
 		<item>SubstituirRegra</item>
 	</string-array>
 
+
+    <string-array name="layout_type">
+        <item>Lista</item>
+        <item>Coluna única</item>
+        <item>Coluna dupla</item>
+        <item>Staggered</item>
+        <item>Três colunas</item>
+    </string-array>
+
+    <string-array name="rss_type">
+        <item>Página Web</item>
+        <item>Imagem</item>
+        <item>Vídeo</item>
+    </string-array>
+
+    <string-array name="click_image_way_title">
+        <item>Default</item>
+        <item>Imagem de visualização</item>
+        <item>Compatível com o legado</item>
+        <item>Discapacitados</item>
+        <item>Só com duplo toque</item>
+    </string-array>
+
+    <string-array name="double_page_title">
+        <item>Página única</item>
+        <item>Página dupla</item>
+        <item>Duas páginas na paisagem</item>
+        <item>Página dupla em tablet ou paisagem</item>
+    </string-array>
+
+    <string-array name="tip_color">
+        <item>A mesma cor do conteúdo</item>
+        <item>Personalizar</item>
+    </string-array>
+
+    <string-array name="tip_divider_color">
+        <item>Default</item>
+        <item>A mesma cor do conteúdo</item>
+        <item>Personalizar</item>
+    </string-array>
 </resources>

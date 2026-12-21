@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="server_type">
+        <item>WEBDAV</item>
+    </string-array>
+
+    <string-array name="book_type">
+        <item>Текст</item>
+        <item>Аудио</item>
+        <item>Изображение</item>
+        <item>Файл</item>
+        <item>Видео</item>
+    </string-array>
+
+    <string-array name="layout_type">
+        <item>Список</item>
+        <item>Единая колонка</item>
+        <item>Двойная колонка</item>
+        <item>Стангированные</item>
+        <item>Три колонны</item>
+    </string-array>
+
+    <string-array name="rss_type">
+        <item>Сайт</item>
+        <item>Изображение</item>
+        <item>Видео</item>
+    </string-array>
+
+    <string-array name="group_style">
+        <item>Вкладка</item>
+        <item>Складка</item>
+    </string-array>
+
+    <string-array name="book_sort">
+        <item>@string/text_default</item>
+        <item>@string/bookshelf_px_0</item>
+        <item>@string/bookshelf_px_1</item>
+        <item>@string/bookshelf_px_2</item>
+        <item>@string/bookshelf_px_3</item>
+        <item>@string/bookshelf_px_4</item>
+        <item>@string/bookshelf_px_5</item>
+    </string-array>
+
+    <string-array name="indent">
+        <item>@string/indent_0</item>
+        <item>@string/indent_1</item>
+        <item>@string/indent_2</item>
+        <item>@string/indent_3</item>
+        <item>@string/indent_4</item>
+    </string-array>
+
+    <string-array name="text_suffix">
+        <item>.txt</item>
+        <item>.json</item>
+        <item>.xml</item>
+    </string-array>
+
+    <string-array name="convert_s">
+        <item>@string/jf_convert_o</item>
+        <item>@string/jf_convert_j</item>
+        <item>@string/jf_convert_f</item>
+    </string-array>
+
+    <string-array name="theme_mode">
+        <item>Следующая система</item>
+        <item>Светочный режим</item>
+        <item>Темный режим</item>
+        <item>Режим E-Ink</item>
+    </string-array>
+
+    <string-array name="NavBarColors">
+        <item>Автомобиль</item>
+        <item>Черный</item>
+        <item>Белый</item>
+        <item>Следующие</item>
+    </string-array>
+
+    <string-array name="screen_time_out">
+        <item>По умолчанию</item>
+        <item>1 минута</item>
+        <item>5 минут</item>
+        <item>10 минут</item>
+        <item>Всегда.</item>
+    </string-array>
+
+    <string-array name="screen_direction_title">
+        <item>@string/screen_unspecified</item>
+        <item>@string/screen_portrait</item>
+        <item>@string/screen_landscape</item>
+        <item>@string/screen_sensor</item>
+        <item>@string/screen_portrait_reversed</item>
+        <item>@string/screen_landscape_reversed</item>
+    </string-array>
+
+    <string-array name="click_image_way_title">
+        <item>По умолчанию</item>
+        <item>Просмотр изображения</item>
+        <item>Совместимость наследия</item>
+        <item>Инвалиды</item>
+        <item>Только двойным нажатием</item>
+    </string-array>
+
+    <string-array name="double_page_title">
+        <item>Одной страницы</item>
+        <item>Двойная страница</item>
+        <item>Двойная страница в пейзаже</item>
+        <item>Двойная страница на планшете или пейзаже</item>
+    </string-array>
+
+    <string-array name="progress_bar_behavior_title">
+        <item>@string/adjust_chapter_page</item>
+        <item>@string/adjust_chapter_index</item>
+    </string-array>
+
+    <string-array name="icon_names">
+        <item>iconMain</item>
+        <item>icon1</item>
+        <item>icon2</item>
+        <item>icon3</item>
+        <item>icon4</item>
+        <item>icon5</item>
+        <item>icon6</item>
+        <item>icon7</item>
+    </string-array>
+
+    <string-array name="chinese_mode">
+        <item>Отойдите.</item>
+        <item>Традиционный - упрощенный</item>
+        <item>Упрощенный в традиционный</item>
+    </string-array>
+
+    <string-array name="system_typefaces">
+        <item>По умолчанию шрифт</item>
+        <item>Шрифт серифа</item>
+        <item>Монопространственный шрифт</item>
+    </string-array>
+
+    <string-array name="read_tip">
+        <item>Пустое место</item>
+        <item>Название книги</item>
+        <item>Название</item>
+        <item>Время</item>
+        <item>Батерия</item>
+        <item>Аккумуляторы</item>
+        <item>Страницы</item>
+        <item>Прогресс (%)</item>
+        <item>Прогресс (xx/y)</item>
+        <item>Страницы и прогресс</item>
+        <item>Время и батарея</item>
+        <item>Время и батарея %</item>
+    </string-array>
+
+    <string-array name="text_font_weight">
+        <item>Нормально</item>
+        <item>Смелость</item>
+        <item>Свет</item>
+    </string-array>
+
+    <string-array name="language">
+        <item>Как в системе</item>
+        <item>Английский</item>
+        <item>Китайский (упрощённый)</item>
+        <item>Китайский (традиционный)</item>
+        <item>Французский</item>
+        <item>Немецкий</item>
+        <item>Испанский</item>
+        <item>Португальский</item>
+        <item>Японский</item>
+        <item>Корейский</item>
+        <item>Русский</item>
+        <item>Хинди</item>
+    </string-array>
+
+    <string-array name="rule_type">
+        <item>Книжный источник</item>
+        <item>RssSource</item>
+        <item>ЗаменитьРуль</item>
+    </string-array>
+
+    <string-array name="default_home_page">
+        <item>@string/bookshelf</item>
+        <item>@string/discovery</item>
+        <item>@string/rss</item>
+        <item>@string/my</item>
+    </string-array>
+
+    <string-array name="default_app_variant">
+        <item>@string/default_version</item>
+        <item>@string/beta_release_version</item>
+        <item>@string/beta_releaseS_version</item>
+    </string-array>
+
+    <string-array name="default_home_page_value">
+        <item>bookshelf</item>
+        <item>explore</item>
+        <item>rss</item>
+        <item>my</item>
+    </string-array>
+
+    <string-array name="default_app_variant_value">
+        <item>default_version</item>
+        <item>beta_release_version</item>
+        <item>beta_releaseS_version</item>
+    </string-array>
+
+    <string-array name="tip_color">
+        <item>Тот же цвет, что и содержание</item>
+        <item>Настраивать</item>
+    </string-array>
+
+    <string-array name="tip_divider_color">
+        <item>По умолчанию</item>
+        <item>Тот же цвет, что и содержание</item>
+        <item>Настраивать</item>
+    </string-array>
+
+    <string-array name="ui_font_entries">
+        <item>@string/ui_font_follow_system</item>
+        <item>@string/ui_font_inter</item>
+    </string-array>
+
+    <string-array name="ui_font_values">
+        <item>system</item>
+        <item>inter</item>
+    </string-array>
+
+    <string-array name="ui_font_weight_entries">
+        <item>@string/ui_font_weight_normal</item>
+        <item>@string/ui_font_weight_bold</item>
+    </string-array>
+
+    <string-array name="ui_font_weight_values">
+        <item>normal</item>
+        <item>bold</item>
+    </string-array>
+
+</resources>

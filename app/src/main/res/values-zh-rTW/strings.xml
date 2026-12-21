@@ -1,11 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!--App-->
     <string name="app_name">A-Legado</string>
     <string name="app_name_a">閱讀·A</string>
+    <string name="app_name_s" translatable="false">A-Legado</string>
     <string name="receiving_shared_label">閱讀·搜尋</string>
     <string name="tip_perm_request_storage">閱讀需要存取記憶卡權限，請前往「設定」—「應用程式權限」—打開所需權限</string>
-
-    <!--Other-->
     <string name="menu_backup">備份</string>
     <string name="menu_restore">復原</string>
     <string name="menu_import_old">匯入閱讀資料</string>
@@ -17,13 +16,15 @@
     <string name="menu_import_github">匯入Github資料</string>
     <string name="menu_replace_rule">淨化取代</string>
     <string name="menu_send">傳送</string>
-
     <string name="dialog_title">提示</string>
     <string name="dialog_cancel">取消</string>
     <string name="dialog_confirm">確定</string>
     <string name="dialog_setting">去設定</string>
     <string name="tip_cannot_jump_setting_page">無法跳轉至設定介面</string>
-
+    <string name="manual_input">手動輸入</string>
+    <string name="enter_directory_path">請輸入目錄路徑</string>
+    <string name="invalid_directory">目錄路徑無效</string>
+    <string name="empty_directory_input">目錄路徑不能為空</string>
     <string name="dynamic_click_retry">點擊重試</string>
     <string name="dynamic_loading">正在載入</string>
     <string name="draw">提醒</string>
@@ -31,10 +32,10 @@
     <string name="delete">刪除</string>
     <string name="delete_select_group">刪除當前分組</string>
     <string name="delete_all">刪除所有</string>
+    <string name="custom_export_section">自定義Epub導出章節</string>
     <string name="replace">取代</string>
     <string name="replace_purify">取代淨化</string>
     <string name="replace_purify_desc">配置取代淨化規則</string>
-    <string name="custom_export_section">自定義Epub導出章節</string>
     <string name="not_available">暫無</string>
     <string name="enable">啟用</string>
     <string name="replace_purify_search">取代淨化-搜尋</string>
@@ -52,6 +53,7 @@
     <string name="action_search">搜尋</string>
     <string name="action_download">下載</string>
     <string name="layout_list">列表</string>
+    <string name="layout_grid2">網格二列</string>
     <string name="layout_grid3">網格三列</string>
     <string name="layout_grid4">網格四列</string>
     <string name="layout_grid5">網格五列</string>
@@ -202,6 +204,7 @@
     <string name="click_turn_page">點擊翻頁</string>
     <string name="page_anim">翻頁動畫</string>
     <string name="book_page_anim">翻頁動畫(本書)</string>
+    <string name="disable_manga_page_anim">禁用翻頁動畫</string>
     <string name="keep_light">螢幕超時</string>
     <string name="back">返回</string>
     <string name="menu">選單</string>
@@ -349,12 +352,13 @@
     <string name="ps_show_all_find">關閉則只顯示勾選源的發現</string>
     <string name="update_toc">更新目錄</string>
     <string name="txt_toc_rule">TXT 目錄規則</string>
+    <string name="select_section_export">選擇待導出章節</string>
     <string name="set_charset">設定編碼</string>
     <string name="swap_sort">倒序-順序</string>
     <string name="sort">排序</string>
     <string name="sort_auto">智慧排序</string>
-    <string name="sort_default">默認排序</string>
     <string name="sort_manual">手動排序</string>
+    <string name="sort_default">默認排序</string>
     <string name="sort_by_name">名稱排序</string>
     <string name="go_to_top">滾動到頂部</string>
     <string name="go_to_bottom">滾動到底部</string>
@@ -378,7 +382,6 @@
     <string name="page_anim_simulation">模擬</string>
     <string name="page_anim_scroll">滾動</string>
     <string name="page_anim_none">無動畫</string>
-    <string name="disable_manga_page_anim">禁用翻頁動畫</string>
     <string name="up_change_source_last_chapter_t">後台更新換源最新章節</string>
     <string name="up_change_source_last_chapter_s">開啟則會在軟體打開1分鐘後開始更新</string>
     <string name="behavior_main_t">書架ToolBar自動隱藏</string>
@@ -389,8 +392,6 @@
     <string name="source_no_login">目前源沒有配置登入地址</string>
     <string name="no_prev_page">沒有上一頁</string>
     <string name="no_next_page">沒有下一頁</string>
-
-    <!-- source start-->
     <string name="source_name">源名稱(sourceName)</string>
     <string name="source_url">源URL(sourceUrl)</string>
     <string name="source_group">源分組(sourceGroup)</string>
@@ -428,11 +429,10 @@
     <string name="rule_book_content">正文規則(content)</string>
     <string name="rule_next_content">正文下一頁URL規則(nextContentUrl)</string>
     <string name="rule_web_js">WebViewJs(webJs)</string>
-    <string name="rule_image_style">圖片樣式(imageStyle)</string>
-    <string name="rule_replace_regex">取代規則(replaceRegex)</string>
     <string name="rule_source_regex">資源正則(sourceRegex)</string>
+    <string name="rule_replace_regex">取代規則(replaceRegex)</string>
+    <string name="rule_image_style">圖片樣式(imageStyle)</string>
     <string name="rule_pay_action">購買操作(payAction)</string>
-
     <string name="source_icon">圖示(sourceIcon)</string>
     <string name="r_articles">列表規則(ruleArticles)</string>
     <string name="r_next">列表下一頁規則(ruleNextArticles)</string>
@@ -444,14 +444,11 @@
     <string name="r_image">圖片url規則(ruleImage)</string>
     <string name="r_content">內容規則(ruleContent)</string>
     <string name="r_style">樣式(style)</string>
-    <string name="r_inject_js">注入Js(injectJs)</string>
     <string name="r_link">連結規則(ruleLink)</string>
+    <string name="r_inject_js">注入Js(injectJs)</string>
     <string name="check_key_word">校驗關鍵字(checkKeyWord)</string>
     <string name="rule_actions">操作(actions)</string>
     <string name="rule_is_pay">購買標誌(isPay)</string>
-    <!-- source end-->
-
-    <!--error string start-->
     <string name="error_no_source">沒有源</string>
     <string name="error_get_book_info">書籍訊息獲取失敗</string>
     <string name="error_get_content">內容獲取失敗</string>
@@ -464,8 +461,6 @@
     <string name="net_error_10001">沒有網路</string>
     <string name="net_error_10002">網路連接超時</string>
     <string name="net_error_10003">資料解析失敗</string>
-    <!--error string end-->
-
     <string name="source_http_header">請求頭(header)</string>
     <string name="debug_source">除錯源</string>
     <string name="import_by_qr_code">二維碼匯入</string>
@@ -533,14 +528,12 @@
     <string name="on_change_source">正在換源請等待…</string>
     <string name="chapter_list_empty">目錄列表為空</string>
     <string name="text_letter_spacing">字距</string>
-
     <string name="source_tab_base">基本</string>
     <string name="source_tab_search">搜尋</string>
     <string name="source_tab_find">發現</string>
     <string name="source_tab_info">詳情</string>
     <string name="source_tab_toc">目錄</string>
     <string name="source_tab_content">正文</string>
-
     <string name="e_ink_mode">E-Ink 模式</string>
     <string name="e_ink_mode_detail">去除動畫，最佳化電紙書使用體驗</string>
     <string name="web_menu">Web服務</string>
@@ -575,6 +568,7 @@
     <string name="bg_image">背景圖片</string>
     <string name="bg_color">背景顏色</string>
     <string name="text_color">文字顏色</string>
+    <string name="text_accent_color">強調色</string>
     <string name="select_image">選擇圖片</string>
     <string name="group_manage">分組管理</string>
     <string name="group_select">分組選擇</string>
@@ -662,6 +656,7 @@
     <string name="import_default_rule">匯入預設規則</string>
     <string name="name">名稱</string>
     <string name="regex">正則</string>
+    <string name="example">範例</string>
     <string name="more_menu">更多選單</string>
     <string name="reduce">減</string>
     <string name="plus">加</string>
@@ -692,6 +687,8 @@
     <string name="media_button_on_exit_title">全程響應耳機按鍵</string>
     <string name="media_button_on_exit_summary">即使退出軟體也響應耳機按鍵</string>
     <string name="contributors">開發人員</string>
+    <string name="official_releases">官方發佈頁</string>
+    <string name="contact_email">聯絡信箱</string>
     <string name="contact">聯繫我們</string>
     <string name="license">開源許可</string>
     <string name="other">其它</string>
@@ -708,8 +705,6 @@
     <string name="text_font_weight_converter">文章字重轉換</string>
     <string name="full_screen_gestures_support">全面屏手勢最佳化</string>
     <string name="disable_return_key">禁用返回鍵</string>
-
-    <!--color-->
     <string name="primary">主色調</string>
     <string name="accent">強調色</string>
     <string name="background_color">背景色</string>
@@ -787,6 +782,7 @@
     <string name="theme_list_summary">使用儲存主題，匯入、分享主題</string>
     <string name="select_theme">切換預設主題</string>
     <string name="sort_by_lastUpdateTime">更新時間排序</string>
+    <string name="sort_by_respondTime">反應時間排序</string>
     <string name="search_content">全文搜尋</string>
     <string name="rss_source_empty">這裡目前什麼都沒有！</string>
     <string name="explore_empty">目前沒有發現源！</string>
@@ -799,8 +795,6 @@
     <string name="empty_msg_import_book">點擊右上角資料夾圖示，選擇資料夾</string>
     <string name="scan_folder">智慧掃描</string>
     <string name="import_file_name">匯入檔案名</string>
-    <string name="copy_book_url">複製書籍URL</string>
-    <string name="copy_toc_url">複製目錄URL</string>
     <string name="no_book">沒有書籍</string>
     <string name="keep_original_name">保留原名</string>
     <string name="click_regional_config">點擊區域設定</string>
@@ -816,10 +810,12 @@
     <string name="get_book_progress">拉取雲端進度</string>
     <string name="cover_book_progress">覆蓋雲端進度</string>
     <string name="current_progress_exceeds_cloud">目前進度超過雲端進度，是否同步？</string>
+    <string name="cloud_progress_exceeds_current">雲端進度超過目前進度，是否同步？</string>
     <string name="sync_book_progress_t">同步閱讀進度</string>
     <string name="sync_book_progress_s">進入退出閱讀介面時同步閱讀進度</string>
     <string name="sync_book_progress_plus_t">同步增強</string>
     <string name="sync_book_progress_plus_s">重新進入頁面（息屏、從背景返回等）或網路恢復可用時同步雲端進度，同步新進度時會詢問</string>
+    <string name="sync_book_progress_success">進度同步成功</string>
     <string name="create_bookmark_error">建立書籤失敗</string>
     <string name="single_url">單URL</string>
     <string name="export_bookshelf">匯出書單</string>
@@ -832,9 +828,10 @@
     <string name="background_image_blurring">背景圖片虛化</string>
     <string name="background_image_blurring_radius">虛化半徑</string>
     <string name="background_image_hint">0為停用，啟用範圍1~25\n半徑數值越大，虛化效果越高</string>
+    <string name="copy_book_url">複製書籍URL</string>
+    <string name="copy_toc_url">複製目錄URL</string>
     <string name="export_folder">匯出資料夾</string>
     <string name="export_charset">匯出編碼</string>
-    <string name="export_no_chapter_name">TXT不匯出章節名</string>
     <string name="export_to_web_dav">匯出到WebDav</string>
     <string name="reverse_content">反轉內容</string>
     <string name="debug">除錯</string>
@@ -844,11 +841,6 @@
     <string name="system_tts">系統TTS</string>
     <string name="export_type">匯出格式</string>
     <string name="checkAuthor">校驗作者</string>
-    <string name="search_src">搜尋原始碼</string>
-    <string name="boo_src">書籍原始碼</string>
-    <string name="toc_src">目錄原始碼</string>
-    <string name="content_src">正文原始碼</string>
-    <string name="list_src">列表原始碼</string>
     <string name="url_already">此url已訂閱</string>
     <string name="high_brush_title">高刷</string>
     <string name="high_brush_summary">使用螢幕最高更新率</string>
@@ -857,6 +849,11 @@
     <string name="show_unread">顯示未讀標誌</string>
     <string name="use_default_cover">總是使用預設封面</string>
     <string name="use_default_cover_s">總是顯示預設封面，不顯示網路封面</string>
+    <string name="search_src">搜尋原始碼</string>
+    <string name="boo_src">書籍原始碼</string>
+    <string name="toc_src">目錄原始碼</string>
+    <string name="content_src">正文原始碼</string>
+    <string name="list_src">列表原始碼</string>
     <string name="title_font_size">字號</string>
     <string name="title_margin_top">上邊距</string>
     <string name="title_margin_bottom">下邊距</string>
@@ -872,6 +869,7 @@
     <string name="null_url">url為空</string>
     <string name="dict">字典</string>
     <string name="unknown_error">未知錯誤</string>
+    <string name="export_no_chapter_name">TXT不匯出章節名</string>
     <string name="autobackup_fail">自動備份失敗\n%s</string>
     <string name="end">結束</string>
     <string name="custom_group_summary">關閉取代分組/開啟新增分組</string>
@@ -886,14 +884,13 @@
     <string name="pref_anti_alias_summary">繪製圖片時抗鋸齒</string>
     <string name="upload_url">上傳URL</string>
     <string name="download_url_rule">下载URL规则(downloadUrls)</string>
-    <string name="sort_by_respondTime">反應時間排序</string>
-    <string name="respondTime">反應時間：%1$d ms</string>
     <string name="export_success">匯出成功</string>
     <string name="path">路徑</string>
     <string name="direct_link_upload_rule">直鏈上傳規則</string>
     <string name="direct_link_upload_rule_summary">用於匯出書源書單時生成直鏈url</string>
     <string name="direct_link_upload_config">直鏈上傳配置</string>
     <string name="copy_play_url">複製播放Url</string>
+    <string name="skip_book_credits">跳過片頭片尾</string>
     <string name="set_source_variable">設定源變數</string>
     <string name="set_book_variable">設定書籍變數</string>
     <string name="summary">注釋</string>
@@ -926,20 +923,18 @@
     <string name="login_header">登入頭</string>
     <string name="font_scale">字體大小</string>
     <string name="font_scale_summary">目前字體大小：%.1f</string>
+    <string name="search_content_size">搜尋結果</string>
+    <string name="search_content_empty">搜索内容为空，检查净化/简繁设置</string>
     <string name="tts_speech_reduce">語速減</string>
     <string name="tts_speech_add">語速加</string>
     <string name="open_sys_dir_picker_error">打開系統資料夾選擇器出錯，自動打開應用程式資料夾選擇器</string>
     <string name="open_sys_doc_picker_error">打開系統檔案選擇器出錯，自動打開應用文件選擇器</string>
     <string name="expand_text_menu">展開文字選擇選單</string>
-    <string name="search_content_size">搜尋結果</string>
-    <string name="search_content_empty">搜索内容为空，检查净化/简繁设置</string>
     <string name="book_tree_uri_t">書籍儲存位置</string>
     <string name="book_tree_uri_s">從其它應用程式打開的書籍儲存位置</string>
     <string name="select_book_folder">選擇儲存書籍的資料夾</string>
     <string name="user_agent">使用者代理</string>
     <string name="bg_alpha">背景透明度</string>
-
-    <!-- check source config string -->
     <string name="check_source_config">校驗設定</string>
     <string name="check_source_item">校驗項目</string>
     <string name="check_source_timeout">單個書源校驗超時(秒)</string>
@@ -947,6 +942,22 @@
     <string name="seconds">秒</string>
     <string name="less_than">小於</string>
     <string name="check_source_config_summary">校驗超時：%1$s秒\n校驗項目：%2$s</string>
+    <string name="check_prompt_delete_invalid">校驗後詢問處理失效書源</string>
+    <string name="check_prompt_delete_invalid_hint">校驗成功的書源保留；校驗結束後若存在校驗失敗的書源，會詢問一次如何處理（停用 / 刪除 / 保留），停用與刪除都可撤銷。</string>
+    <string name="check_failed_prompt_title">校驗失敗的書源</string>
+    <string name="check_failed_prompt_message">共 %1$d 個書源校驗失敗。可以停用或刪除，處理後可撤銷。</string>
+    <string name="check_failed_more">… 另有 %1$d 個</string>
+    <string name="check_failed_keep">保留</string>
+    <string name="check_failed_deleted">已刪除 %1$d 個書源</string>
+    <string name="check_failed_nothing_deleted">沒有可處理的書源</string>
+    <string name="check_failed_undo">撤銷</string>
+    <string name="check_failed_undo_done">已恢復 %1$d 個書源</string>
+    <string name="check_report_summary">分類：%1$s</string>
+    <string name="check_report_separator">\" · \"</string>
+    <string name="check_failed_disable">停用</string>
+    <string name="check_failed_disabled">已停用 %1$d 個書源</string>
+    <string name="export_diagnostics">匯出診斷包</string>
+    <string name="export_diagnostics_failed">診斷包生成失敗</string>
     <string name="record_debug_log">記錄除錯日誌</string>
     <string name="sub_dir">子資料夾</string>
     <string name="general">全域</string>
@@ -1010,7 +1021,6 @@
     <string name="image_retain_number_summary">保留已讀章節數量 %s</string>
     <string name="image_retain_number">漫畫保留數量</string>
     <string name="export_pics_file">TXT匯出圖片</string>
-    <!-- string end -->
     <string name="error_decode_bitmap">圖片解碼失敗</string>
     <string name="error_image_url_empty">圖片連結為空，檢查取代淨化規則</string>
     <string name="variable_comment">變數說明(variableComment)</string>
@@ -1022,13 +1032,15 @@
     <string name="page_touch_slop_title">滑動翻頁閾值</string>
     <string name="page_touch_slop_dialog_title">滑動翻頁閾值（0 = 系統預設值）</string>
     <string name="page_touch_slop_summary">滑動多長距離才會觸發滑動翻頁（系統預設值 %s px）</string>
-    <string name="example">範例</string>
+    <string name="page_touch_click_title">邊緣點選閾值</string>
+    <string name="page_touch_click_summary">左右邊緣不觸發點選翻頁的距離，預設 0px</string>
+    <string name="page_touch_click_dialog_title">邊緣點選閾值</string>
     <string name="check_selected_interval">選中所選區間</string>
     <string name="show_add_to_shelf_alert_title">返回時提示放入書架</string>
     <string name="show_add_to_shelf_alert_summary">閱讀未放入書架的書籍在返回時提示放入書架</string>
     <string name="review">段評</string>
-    <string name="rule_review_url">段評URL（reviewUrl）</string>
     <string name="rule_avatar">段評發布者大頭貼（avatarRule）</string>
+    <string name="rule_review_url">段評URL（reviewUrl）</string>
     <string name="rule_review_content">段評內容（contentRule）</string>
     <string name="rule_post_time">段評發布時間（postTimeRule）</string>
     <string name="rule_review_quote">段評回復URL（reviewQuoteUrl）</string>
@@ -1108,6 +1120,8 @@
     <string name="file_manage_summary">管理私有文件夹的文件</string>
     <string name="create_folder">创建文件夹</string>
     <string name="allow_drop_down_refresh">允许下拉刷新</string>
+    <string name="only_update_read">僅更新已讀完的書</string>
+    <string name="ps_only_update_read">自動重新整理時，只更新已讀完的書籍</string>
     <string name="text_underline">文字下划线</string>
     <string name="select_new_source">选中新增源</string>
     <string name="select_update_source">选中更新源</string>
@@ -1116,11 +1130,11 @@
     <string name="only_latest_backup_t">仅保留最新备份</string>
     <string name="only_latest_backup_s">本地备份仅保留最新备份文件</string>
     <string name="webdav_application_authorization_error">webDav应用验证失败</string>
+    <string name="respondTime">反應時間：%1$d ms</string>
     <string name="load_word_count">加載字數</string>
     <string name="replace_exclude_scope">排除范围，选填书名或者书源 URL</string>
     <string name="format_js_rule">格式化规则(formatJs)</string>
     <string name="adjust_pos">调整位置</string>
-    <string name="select_section_export">選擇待導出章節</string>
     <string name="error_scope_input">請輸入正確的範圍</string>
     <string name="custom_export">自定義導出</string>
     <string name="file_contains_number">每個文件包含的章節數量</string>
@@ -1143,14 +1157,13 @@
     <string name="change_source_progress">" 結果 %1$d, 當前進度 %2$d / %3$d: %4$s"</string>
     <string name="open_book_info_by_click_title">点击书名打开详情</string>
     <string name="export_wait">等待导出</string>
-    <string name="sync_book_progress_success">進度同步成功</string>
-    <string name="default_home_page">默认主页</string>
     <string name="show_bookshelf_fast_scroller">显示快速滚动条</string>
     <string name="export_all_use_book_source">导出所有书的书源</string>
-    <string name="cloud_progress_exceeds_current">雲端進度超過目前進度，是否同步？</string>
     <string name="keep_enable">保留启用状态</string>
     <string name="preview_image_by_click">点击预览图片</string>
+    <string name="default_home_page">默认主页</string>
     <string name="screen_portrait_reversed">反向竖屏</string>
+    <string name="screen_landscape_reversed">反向橫屏</string>
     <string name="del_ruby_tag">删除ruby标签</string>
     <string name="del_h_tag">删除h标签</string>
     <string name="adjust_chapter_page">调整本章页数</string>
@@ -1176,6 +1189,7 @@
     <string name="official_version">正式版</string>
     <string name="beta_release_version">测试版</string>
     <string name="beta_releaseA_version">共存版</string>
+    <string name="beta_releaseS_version" translatable="false">Stable</string>
     <string name="stream_read_aloud_audio">流式播放音频</string>
     <string name="stream_read_aloud_audio_summary">即边下边播，网络不好时播放会断断续续，仅TTS源有效</string>
     <string name="pause_read_aloud_while_phone_calls_title">来电期间暂停朗读</string>
@@ -1216,11 +1230,172 @@
     <string name="padding_display_cutouts">填充刘海区域</string>
     <string name="read_aloud_pause_resume">朗讀暫停/繼續</string>
     <string name="manga_epaper">墨水屏</string>
+    <string name="manga_epaper_stting">墨水屏設定</string>
     <string name="manga_epaper_value">阈值</string>
     <string name="disable_horizontal_page_snap">禁用水平翻页效果</string>
     <string name="enable_manga_gray">开启图片灰色</string>
+    <string name="play_mode">播放模式</string>
+    <string name="speed_control">語速控制</string>
+    <string name="next">下一首</string>
+    <string name="previous">上一首</string>
+    <string name="custom_hosts">自定義Hosts</string>
+    <string name="custom_hosts_summary">域名到IP的對映</string>
+    <string name="source_tab_start">啟動</string>
+    <string name="r_startHtml">啟動頁 HTML 文字（startHtml）</string>
+    <string name="r_startStyle">啟動頁樣式文字（startStyle）</string>
+    <string name="r_startJs">啟動頁 JS（startJs）</string>
+    <string name="load_with_web_log">輸出 WebLog</string>
+    <string name="auto_update">自動更新</string>
+    <string name="time_day">天</string>
+    <string name="update_interval">間隔：</string>
+    <string name="silent_update">靜默更新</string>
+    <string name="show_web_log">輸出日誌</string>
+    <string name="please_focus_cursor_on_textbox">請將游標聚焦到文字框</string>
+    <string name="focus_lost_on_textbox">文字框失去游標焦點</string>
+    <string name="edit_code">編輯程式碼</string>
+    <string name="edit_theme_monokai">Monokai 亮色</string>
+    <string name="edit_theme_monokai_dimmed">Monokai 柔光</string>
+    <string name="change_theme">選擇主題</string>
+    <string name="edit_theme_modern_dark">現代深色</string>
+    <string name="edit_theme_modern_light">現代淺色</string>
+    <string name="edit_theme_solarized_dark">Solarized 深色</string>
+    <string name="edit_theme_solarized_light">Solarized 淺色</string>
+    <string name="edit_theme_abyss">淵默如海</string>
+    <string name="edit_theme_quiet_light">素影清暉</string>
+    <string name="search_result">搜尋結果：</string>
+    <string name="find">查詢</string>
+    <string name="btn_previous">上一個</string>
+    <string name="btn_next">下一個</string>
+    <string name="replace_all">全部替換</string>
+    <string name="format_code">格式化</string>
+    <string name="config_settings">配置</string>
+    <string name="auto_wrap">自動換行</string>
+    <string name="font_size">字型大小 %d</string>
+    <string name="view_code">檢視程式碼</string>
+    <string name="show_bookname">顯示書名</string>
+    <string name="float_permission_rationale">A-Legado 需要懸浮窗許可權以顯示播放視窗</string>
+    <string name="video">影片</string>
+    <string name="float_window">懸浮窗</string>
+    <string name="video_play">影片播放</string>
+    <string name="no_more_chapter">沒有更多章節</string>
+    <string name="overlay">疊加</string>
+    <string name="margin">間距</string>
+    <string name="replace_to_js">JS 處理</string>
+    <string name="layout_type">樣式：</string>
+    <string name="layout_list_compact">緊湊列表</string>
+    <string name="enable_preload">預載入</string>
+    <string name="is_event_listener">事件監聽</string>
+    <string name="rule_call_back">回撥操作（callBackJs）</string>
+    <string name="time_hour">小時</string>
+    <string name="custom_button">定製按鈕</string>
+    <string name="welcome_show_time">歡迎頁顯示時間</string>
+    <string name="welcome_show_time_summary">設為 0 不顯示歡迎頁</string>
+    <string name="domain">域名</string>
+    <string name="write_source_comment">寫入書源註釋</string>
+    <string name="auto_play">自動播放</string>
+    <string name="start_full">直接全屏播放</string>
+    <string name="video_setting">影片設定</string>
+    <string name="video_setting_summary">自動播放、全屏播放等配置</string>
+    <string name="history">歷史記錄</string>
+    <string name="app_name_sigma">A-Legado</string>
+    <string name="about_description_sigma">\u3000\u3000A-Legado 是一款以“安靜閱讀”為設計取向的本地閱讀器，介面重新配色與排版，核心與功能保持穩定。</string>
+    <string name="contributors_summary_sigma">A-Legado 專案組</string>
+    <string name="app_share_description_sigma">A-Legado 下載地址：\nhttps://github.com/looomix/A-Legado/releases</string>
     <string name="sure_cache_book">是否确认开始缓存？</string>
+    <string name="non_printable_set">不可見字元設定</string>
+    <string name="whitespace_leading">行首</string>
+    <string name="whitespace_inner">行中</string>
+    <string name="whitespace_trailing">行尾</string>
+    <string name="whitespace_empty">空行</string>
+    <string name="line_separator">換行</string>
+    <string name="whitespace_selection">選中</string>
+    <string name="press_speed">長按倍速</string>
+    <string name="press_speed_summary">長按倍速 %.1f</string>
+    <string name="full_bottom_progress">全屏時顯示底部進度條</string>
+    <string name="json_format">JSON 格式</string>
+    <string name="open_other_video_player">使用其他播放器開啟</string>
+    <string name="show_source_comment">顯示書源註釋</string>
+    <string name="adapt_special_style">適配特殊樣式</string>
+    <string name="show_line_number">顯示 %d 行</string>
+    <string name="setting_show_line_number">設定輔助按鍵顯示的行數</string>
+    <string name="menu_page">第 %d 頁</string>
+    <string name="change_page">選擇頁碼</string>
     <string name="auto_check_new_backup_t">自动检查新备份</string>
     <string name="auto_check_new_backup_s">打开软件时检查是否有新备份，有新备份时提示是否更新</string>
+    <string name="r_preloadJs">預注入 JS（preloadJs）</string>
+    <string name="cache_first">優先載入快取</string>
+    <string name="rule_sub_content">副文規則（subContent）</string>
+    <string name="system_auto">跟隨系統</string>
     <string name="sys_image_picker">系统图片选择器</string>
+    <string name="immersion_nav_bar">沉浸式導航欄</string>
+    <string name="day_nav_bar_immersion">日間操作欄透明</string>
+    <string name="night_nav_bar_immersion">夜間操作欄透明</string>
+    <string name="manual_input_img_src">手動輸入圖片連結</string>
+    <string name="enter_img_src_path">請輸入圖片連結</string>
+    <string name="empty_img_src_input">圖片連結不能為空</string>
+    <string name="invalid_file_path">檔案路徑無效</string>
+    <string name="is_system_tts_no_export">系統 TTS 無法匯出</string>
+    <string name="click_image_way">點選圖片方式</string>
+    <string name="auto_update_summary">每天自動檢查軟體更新</string>
+    <string name="shibboleth">口令</string>
+    <string name="read_stats_today">今日閱讀：%1$s</string>
+    <string name="read_stats_goal_progress">每日目標：%1$d / %2$d 分鐘</string>
+    <string name="reading_goal">每日閱讀目標（分鐘）</string>
+    <string name="reading_goal_edit">設定目標</string>
+    <string name="read_stats_summary">活躍 %1$d 天 · 連續閱讀 %2$d 天</string>
+    <string name="read_stats_top_books">單書時長 Top5</string>
+    <string name="read_stats_top_book_item">%1$d. %2$s  %3$s</string>
+    <string name="add_note">新增想法</string>
+    <string name="read_notes">讀書筆記</string>
+    <string name="note_content_hint">寫下此刻的想法…</string>
+    <string name="note_empty">還沒有筆記</string>
+    <string name="note_export_md">匯出 Markdown</string>
+    <string name="note_share">分享筆記</string>
+    <string name="note_delete">刪除</string>
+    <string name="theme_export">匯出主題包</string>
+    <string name="theme_import">匯入主題包</string>
+    <string name="theme_export_failed">匯出主題包失敗</string>
+    <string name="theme_import_failed">主題包無效</string>
+    <string name="theme_import_success">主題已匯入</string>
+    <string name="copy_raw_response">複製原始響應</string>
+    <string name="copy_debug_log">複製除錯日誌</string>
+    <string name="raw_empty">暫無可複製內容</string>
+    <string name="raw_copied">原始響應已複製</string>
+    <string name="debug_log_copied">除錯日誌已複製</string>
+    <string name="tts_pre_cache_count">預快取段落數</string>
+    <string name="tts_pre_cache_count_summary">提前快取下一章音訊的段落數（0-200，預設 20）</string>
+    <string name="tts_voice_default">預設發音人/音色</string>
+    <string name="tts_voice_default_summary">可選，線上 TTS 指令碼可用變數 speakVoice 讀取</string>
+    <string name="tts_voice_roles">角色音色對映</string>
+    <string name="tts_voice_roles_summary">格式：角色:音色，多個用逗號分隔，如 旁白:zh-CN-XiaoxiaoNeural,張三:zh-CN-YunxiNeural</string>
+    <string name="restore_confirm_title">確認恢復備份</string>
+    <string name="restore_file_error">無法讀取該備份檔案</string>
+    <string name="restore_preview_summary">將恢復以下資料：\n書架：%1$d 本\n書源：%2$d 個\n書籤：%3$d 條\n替換規則：%4$d 條\n閱讀記錄：%5$d 條\n讀書筆記：%6$d 條\n是否繼續？</string>
+    <string name="ui_font_weight">介面字重</string>
+    <string name="ui_font_weight_summary">僅在內建 Inter 介面字型下生效</string>
+    <string name="ui_font_weight_normal">常規</string>
+    <string name="ui_font_weight_bold">偏粗</string>
+    <string name="bookshelf_compact_grid">緊湊網格（多 1 列）</string>
+    <string name="ui_font">介面字型</string>
+    <string name="ui_font_follow_system">跟隨系統</string>
+    <string name="ui_font_inter">Inter（內建）</string>
+    <string name="block_webview_media">內建瀏覽器禁止自動播放影片</string>
+    <string name="block_webview_media_summary">網頁影片需點選後才播放，避免校驗或網頁驗證時彈出影片</string>
+    <string name="skip_web_verification">遇到網頁驗證時跳過</string>
+    <string name="skip_web_verification_hint">需要人工網頁驗證的書源直接判定失敗（歸類為“需人工驗證”），不再開啟內建瀏覽器</string>
+    <string name="check_report_title">校驗報告</string>
+    <string name="check_report_copy">複製報告</string>
+    <string name="check_report_save">儲存並分享</string>
+    <string name="check_report_view">檢視報告</string>
+    <string name="check_report_copied">報告已複製</string>
+    <string name="check_report_saved">報告已儲存：%1$s</string>
+    <string name="check_report_empty">暫無校驗報告</string>
+    <string name="check_report_idle">最近一次校驗沒有失敗書源</string>
+    <string name="check_report_summary_total">共 %1$d 個失敗書源 · %2$d 類原因</string>
+    <string name="check_report_filter_all">全部（%1$d）</string>
+    <string name="check_report_select_all">全選</string>
+    <string name="check_report_unselect_all">取消全選</string>
+    <string name="check_report_select_first">請先選擇書源</string>
+    <string name="check_report_nothing_processed">沒有可處理的書源</string>
+    <string name="check_report_export">匯出報告</string>
 </resources>

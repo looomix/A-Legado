@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string-array name="book_type">
-		<item>Texto</item>
-		<item>Audio</item>
-		<item>Image</item>
-		<item>File</item>
-	</string-array>
+    <string-array name="book_type">
+        <item>El texto</item>
+        <item>Audio</item>
+        <item>Imagen</item>
+        <item>Archivo</item>
+        <item>El video</item>
+    </string-array>
 
 	<string-array name="group_style">
 		<item>Pestaña</item>
@@ -108,11 +109,19 @@
 	</string-array>
 
 	<string-array name="language">
-		<item>Autom.</item>
-		<item>Chino simplificado</item>
-		<item>Chino tradicional</item>
-		<item>Inglés</item>
-	</string-array>
+        <item>Automático (sistema)</item>
+        <item>Inglés</item>
+        <item>Chino simplificado</item>
+        <item>Chino tradicional</item>
+        <item>Francés</item>
+        <item>Alemán</item>
+        <item>Español</item>
+        <item>Portugués</item>
+        <item>Japonés</item>
+        <item>Coreano</item>
+        <item>Ruso</item>
+        <item>Hindi</item>
+    </string-array>
 
 	<string-array name="rule_type">
 		<item>FuenteLibro</item>
@@ -120,4 +129,44 @@
 		<item>SustituirRegla</item>
 	</string-array>
 
+
+    <string-array name="layout_type">
+        <item>Lista</item>
+        <item>Columna única</item>
+        <item>Columna doble</item>
+        <item>Estaggerado</item>
+        <item>Tres columnas</item>
+    </string-array>
+
+    <string-array name="rss_type">
+        <item>Página web</item>
+        <item>Imagen</item>
+        <item>El video</item>
+    </string-array>
+
+    <string-array name="click_image_way_title">
+        <item>Por defecto</item>
+        <item>Imagen de vista previa</item>
+        <item>Compatibilidad con el legado</item>
+        <item>Incapacidad</item>
+        <item>Sólo con doble toque</item>
+    </string-array>
+
+    <string-array name="double_page_title">
+        <item>Página única</item>
+        <item>Página doble</item>
+        <item>Dos páginas en paisaje</item>
+        <item>Dos páginas en tabletas o paisajes</item>
+    </string-array>
+
+    <string-array name="tip_color">
+        <item>El mismo color que el contenido</item>
+        <item>Personalización</item>
+    </string-array>
+
+    <string-array name="tip_divider_color">
+        <item>Por defecto</item>
+        <item>El mismo color que el contenido</item>
+        <item>Personalización</item>
+    </string-array>
 </resources>

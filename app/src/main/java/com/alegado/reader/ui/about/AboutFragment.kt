@@ -51,10 +51,20 @@ class AboutFragment : PreferenceFragmentCompat() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         listView.overScrollMode = View.OVER_SCROLL_NEVER
+        // 长按复制链接 / 邮箱，点击分别打开浏览器与邮件客户端
+        (findPreference<Preference>("github_releases") as? com.alegado.reader.lib.prefs.Preference)?.onLongClick {
+            requireContext().sendToClip(getString(R.string.official_releases_url))
+            true
+        }
+        (findPreference<Preference>("mail") as? com.alegado.reader.lib.prefs.Preference)?.onLongClick {
+            requireContext().sendToClip(getString(R.string.email))
+            true
+        }
     }
 
     override fun onPreferenceTreeClick(preference: Preference): Boolean {
         when (preference.key) {
+            "github_releases" -> openUrl(R.string.official_releases_url)
             "contributors" -> openUrl(R.string.contributors_url)
             "update_log" -> showMdFile(getString(R.string.update_log), "updateLog.md")
             "check_update" -> checkUpdate()
