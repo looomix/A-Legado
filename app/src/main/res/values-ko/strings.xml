@@ -800,7 +800,7 @@
     <string name="non_action">아무 것도 없습니다</string>
     <string name="body_title">제목</string>
     <string name="show_hide">표시/숨기</string>
-    <string name="header_footer">발자국 &lt;![CDATA[&amp;]]&gt; 헤더</string>
+    <string name="header_footer">바닥글 &amp; 헤더</string>
     <string name="rule_subscription">규칙 가입</string>
     <string name="rule_sub_empty_msg">보스가 제공한 규칙 수입 주소를 추가합니다.\n추가 후 수입 규칙을 클릭하세요.</string>
     <string name="get_book_progress">클라우드 진전을 끌어내</string>

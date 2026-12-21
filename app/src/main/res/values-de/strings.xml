@@ -800,7 +800,7 @@
     <string name="non_action">Keine.</string>
     <string name="body_title">Titel</string>
     <string name="show_hide">Zeigen/Verstecken</string>
-    <string name="header_footer">Fußnote &lt;![CDATA[&amp;]]&gt; Header</string>
+    <string name="header_footer">Fußzeile &amp; Kopfzeile</string>
     <string name="rule_subscription">Regeln Abonnement</string>
     <string name="rule_sub_empty_msg">Fügen Sie die von den Chefs bereitgestellte Regelimportadresse hinzu\nKlicken Sie nach dem Hinzufügen auf Importregeln</string>
     <string name="get_book_progress">Ziehen Sie den Fortschritt der Wolke</string>

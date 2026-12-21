@@ -800,7 +800,7 @@
     <string name="non_action">कोई नहीं</string>
     <string name="body_title">शीर्षक</string>
     <string name="show_hide">दिखाएँ/छोड़ें</string>
-    <string name="header_footer">Footer &lt;![CDATA[&amp;]]&gt; हेडर</string>
+    <string name="header_footer">फ़ुटर &amp; हेडर</string>
     <string name="rule_subscription">नियम सदस्यता</string>
     <string name="rule_sub_empty_msg">नियम आयात पते जोड़ें जो मालिकों द्वारा प्रदान की गई\nजोड़ने के बाद आयात नियमों पर क्लिक करें</string>
     <string name="get_book_progress">बादल प्रगति खींचें</string>

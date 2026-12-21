@@ -804,7 +804,7 @@
     <string name="non_action">どれか</string>
     <string name="body_title">タイトル</string>
     <string name="show_hide">展示/隠す</string>
-    <string name="header_footer">footer <![CDATA[&]]> header</string>
+    <string name="header_footer">フッター &amp; ヘッダー</string>
     <string name="rule_subscription">ルール サブスクリプション</string>
     <string name="rule_sub_empty_msg">管理者が提供したルールの輸入アドレス\nを追加した後,輸入ルールをクリックします</string>
     <string name="get_book_progress">クラウド上の進捗状況のカバー</string>

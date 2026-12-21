@@ -800,7 +800,7 @@
     <string name="non_action">Никаких</string>
     <string name="body_title">Название</string>
     <string name="show_hide">Показать / спрятать</string>
-    <string name="header_footer">Футер &lt;![CDATA[&amp;]]&gt; Заголовок</string>
+    <string name="header_footer">Нижний колонтитул &amp; Верхний колонтитул</string>
     <string name="rule_subscription">Подпись к правилам</string>
     <string name="rule_sub_empty_msg">Добавьте адрес импорта правила, указанный боссами\nНажмите, чтобы импортировать правила после добавления</string>
     <string name="get_book_progress">Вытащи облачный прогресс</string>

@@ -804,7 +804,7 @@
     <string name="non_action">Nenhuma Ação</string>
     <string name="body_title">Título</string>
     <string name="show_hide">Mostrar/ocultar</string>
-    <string name="header_footer">rodapé <![CDATA[&]]> cabeçalho</string>
+    <string name="header_footer">Rodapé &amp; Cabeçalho</string>
     <string name="rule_subscription">Assinatura de regras</string>
     <string name="rule_sub_empty_msg">Adicione o endereço de importação de regra fornecido pelos chefes\nClique para importar regras após adicionar</string>
     <string name="get_book_progress">Obter o progresso da nuvem</string>

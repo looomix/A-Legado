@@ -800,7 +800,7 @@
     <string name="non_action">Sin acciones</string>
     <string name="body_title">Título</string>
     <string name="show_hide">Mostrar/ocultar</string>
-    <string name="header_footer">pie de página <![CDATA[&]]> encabezado</string>
+    <string name="header_footer">Pie de página &amp; Encabezado</string>
     <string name="rule_subscription">Suscripción de reglsa</string>
     <string name="rule_sub_empty_msg">Añadir la dirección de importación de la regla proporcionada por los jefes\nHaga clic para importar reglas después de añadir</string>
     <string name="get_book_progress">Obtener progreso en la nube</string>

@@ -800,7 +800,7 @@
     <string name="non_action">Aucune</string>
     <string name="body_title">Titre</string>
     <string name="show_hide">Afficher ou cacher</string>
-    <string name="header_footer">Titre &lt;![CDATA[&amp;]]&gt; Titre</string>
+    <string name="header_footer">Pied de page &amp; En-tête</string>
     <string name="rule_subscription">Règles d\'abonnement</string>
     <string name="rule_sub_empty_msg">Ajoutez l\'adresse d\'importation de la règle fournie par les patrons\nCliquez pour importer les règles après avoir ajouté</string>
     <string name="get_book_progress">Tirez le progrès du nuage</string>
