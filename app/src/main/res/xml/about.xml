@@ -2,26 +2,21 @@
 <androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <PreferenceCategory
-        android:title="@string/contact"
-        app:allowDividerAbove="false"
-        app:allowDividerBelow="false"
-        app:iconSpaceReserved="false"
-        app:layout="@layout/view_preference_category">
+    <com.alegado.reader.ui.about.AboutHeaderPreference
+        android:key="about_header"
+        app:iconSpaceReserved="false" />
 
-        <com.alegado.reader.lib.prefs.Preference
-            android:key="github_releases"
-            android:summary="@string/official_releases_url"
-            android:title="@string/official_releases"
-            app:iconSpaceReserved="false" />
+    <com.alegado.reader.lib.prefs.Preference
+        android:key="github_releases"
+        android:summary="@string/official_releases_url"
+        android:title="@string/official_releases"
+        app:iconSpaceReserved="false" />
 
-        <com.alegado.reader.lib.prefs.Preference
-            android:key="mail"
-            android:summary="@string/email"
-            android:title="@string/contact_email"
-            app:iconSpaceReserved="false" />
-
-    </PreferenceCategory>
+    <com.alegado.reader.lib.prefs.Preference
+        android:key="mail"
+        android:summary="@string/email"
+        android:title="@string/contact_email"
+        app:iconSpaceReserved="false" />
 
     <com.alegado.reader.lib.prefs.Preference
         android:key="contributors"

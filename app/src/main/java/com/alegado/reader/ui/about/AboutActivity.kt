@@ -5,9 +5,7 @@ import android.view.Menu
 import android.view.MenuItem
 import com.alegado.reader.R
 import com.alegado.reader.base.BaseActivity
-import com.alegado.reader.constant.AppConst
 import com.alegado.reader.databinding.ActivityAboutBinding
-import com.alegado.reader.lib.theme.filletBackground
 import com.alegado.reader.utils.openUrl
 import com.alegado.reader.utils.share
 import com.alegado.reader.utils.viewbindingdelegate.viewBinding
@@ -18,8 +16,6 @@ class AboutActivity : BaseActivity<ActivityAboutBinding>() {
     override val binding by viewBinding(ActivityAboutBinding::inflate)
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
-        binding.llAbout.background = filletBackground
-        binding.tvAppVersion.text = "v${AppConst.appInfo.versionName}"
         val fTag = "aboutFragment"
         var aboutFragment = supportFragmentManager.findFragmentByTag(fTag)
         if (aboutFragment == null) aboutFragment = AboutFragment()
