@@ -228,6 +228,23 @@ object ReadBook : CoroutineScope by MainScope() {
         nextTextChapter = null
     }
 
+    /**
+     * 系统内存吃紧时的降级处理：只保留当前正在阅读的章节，
+     * 丢弃上一章/下一章的分页结果与预加载任务，回到当前章时再按需重新排版。
+     */
+    fun trimMemory() {
+        if (prevTextChapter != null) {
+            runCatching { prevTextChapter?.cancelLayout() }
+            prevTextChapter = null
+        }
+        if (nextTextChapter != null) {
+            runCatching { nextTextChapter?.cancelLayout() }
+            nextTextChapter = null
+        }
+        chapterLoadingJobs.values.forEach { runCatching { it.cancel() } }
+        chapterLoadingJobs.clear()
+    }
+
     fun clearSearchResult() {
         curTextChapter?.clearSearchResult()
         prevTextChapter?.clearSearchResult()

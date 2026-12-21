@@ -35,6 +35,7 @@
         <item name="android:popupMenuStyle">@style/Style.PopupMenu</item>
         <item name="android:statusBarColor">@color/transparent</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowBackground">@color/background</item>
         <item name="titleTextAppearance">@style/ToolbarTitle</item>
         <item name="android:navigationBarColor">@color/navigation_bar_bag</item>
         <!-- 全局字体：内置 Inter（拉丁）+ 系统中文字体回退 -->
@@ -226,4 +227,39 @@
         <item name="uiFontFamilyDisplay">serif</item>
         <item name="uiFontFamilyMono">monospace</item>
     </style>
+
+    <!-- ===== 统一字阶（标题 / 摘要 / 分组 / 空状态） ===== -->
+    <style name="Style.Text.PreferenceTitle" parent="android:Widget">
+        <item name="android:fontFamily">?attr/uiFontFamilyMedium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0.012</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Style.Text.PreferenceSummary" parent="android:Widget">
+        <item name="android:fontFamily">?attr/uiFontFamily</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="Style.Text.Category" parent="android:Widget">
+        <item name="android:fontFamily">?attr/uiFontFamilySemibold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="Style.EmptyState" parent="android:Widget">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_margin">32dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">?attr/uiFontFamily</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textColor">@color/tv_text_summary</item>
+        <item name="android:drawablePadding">12dp</item>
+    </style>
+
 </resources>

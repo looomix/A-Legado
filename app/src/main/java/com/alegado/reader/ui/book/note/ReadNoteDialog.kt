@@ -86,7 +86,7 @@ class ReadNoteDialog() : BaseDialogFragment(R.layout.dialog_bookmark, true) {
                 content = content,
                 createTime = args.getLong("createTime", System.currentTimeMillis())
             )
-            lifecycleScope.launch {
+            viewLifecycleOwner.lifecycleScope.launch {
                 withContext(IO) {
                     if (noteId > 0) appDb.readNoteDao.update(note) else appDb.readNoteDao.insert(note)
                 }

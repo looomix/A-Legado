@@ -74,7 +74,7 @@ class CrashLogsDialog : BaseDialogFragment(R.layout.dialog_recycler_view),
      * 导出诊断包:崩溃日志 + 环境信息,打包后交给系统分享
      */
     private fun exportDiagnostics() {
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             val file = DiagnosticsExport.export(requireContext())
             if (file == null) {
                 toastOnUi(R.string.export_diagnostics_failed)
@@ -86,7 +86,7 @@ class CrashLogsDialog : BaseDialogFragment(R.layout.dialog_recycler_view),
 
     private fun showLogFile(fileDoc: FileDoc) {
         viewModel.readFile(fileDoc) {
-            if (lifecycleScope.isActive) {
+            if (viewLifecycleOwner.lifecycleScope.isActive) {
                 showDialogFragment(TextDialog(fileDoc.name, it))
             }
         }

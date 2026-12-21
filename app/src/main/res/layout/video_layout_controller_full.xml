@@ -26,7 +26,7 @@
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:background="#000000"
+        android:background="@color/palette_ff000000"
         android:scaleType="fitCenter" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -34,7 +34,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="#80000000"
+        android:background="@color/palette_80000000"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingBottom="12dp"
@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:text="00:00"
-            android:textColor="#ffffff"
+            android:textColor="@color/palette_ffffffff"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:ignore="HardcodedText" />
@@ -57,7 +57,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="/"
-            android:textColor="#ffffff"
+            android:textColor="@color/palette_ffffffff"
             app:layout_constraintStart_toEndOf="@+id/current"
             app:layout_constraintTop_toTopOf="parent"
             tools:ignore="HardcodedText" />
@@ -67,7 +67,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="00:00"
-            android:textColor="#ffffff"
+            android:textColor="@color/palette_ffffffff"
             app:layout_constraintStart_toEndOf="@+id/sprit"
             app:layout_constraintTop_toTopOf="parent"
             tools:ignore="HardcodedText" />
@@ -96,7 +96,7 @@
             android:layout_marginStart="12dp"
             android:src="@drawable/ic_play_24dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/progress" />
+            app:layout_constraintTop_toBottomOf="@+id/progress" android:contentDescription="@string/start" />
 
         <ImageView
             android:id="@+id/next"
@@ -108,7 +108,7 @@
             android:layout_marginStart="12dp"
             android:src="@drawable/ic_skip_next"
             app:layout_constraintStart_toEndOf="@+id/start"
-            app:layout_constraintTop_toBottomOf="@+id/progress" />
+            app:layout_constraintTop_toBottomOf="@+id/progress" android:contentDescription="@string/next" />
 
         <TextView
             android:id="@+id/toggle_danmaku"
@@ -117,8 +117,8 @@
             android:layout_marginEnd="16dp"
             android:gravity="center"
             android:minEms="2"
-            android:text="关弹幕"
-            android:textColor="#ffffff"
+            android:text="@string/danmaku_off"
+            android:textColor="@color/palette_ffffffff"
             android:visibility="invisible"
             app:layout_constraintEnd_toStartOf="@+id/episode_list"
             app:layout_constraintTop_toBottomOf="@+id/progress"
@@ -131,8 +131,8 @@
             android:layout_marginEnd="16dp"
             android:gravity="center"
             android:minEms="2"
-            android:text="选集"
-            android:textColor="#ffffff"
+            android:text="@string/select_episode"
+            android:textColor="@color/palette_ffffffff"
             app:layout_constraintEnd_toStartOf="@+id/playback_speed"
             app:layout_constraintTop_toBottomOf="@+id/progress" />
 
@@ -143,8 +143,8 @@
             android:layout_marginEnd="32dp"
             android:gravity="center"
             android:minEms="2"
-            android:text="倍速"
-            android:textColor="#ffffff"
+            android:text="@string/speed"
+            android:textColor="@color/palette_ffffffff"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/progress" />
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -164,7 +164,7 @@
         android:layout_height="24dp"
         android:layout_marginStart="6dp"
         android:layout_marginTop="6dp"
-        android:visibility="gone" />
+        android:visibility="gone" android:importantForAccessibility="no" />
 
     <moe.codeest.enviews.ENDownloadView
         android:id="@+id/loading"
@@ -183,7 +183,7 @@
         android:paddingTop="10dp"
         android:scaleType="centerInside"
         android:src="@drawable/video_small_close"
-        android:visibility="gone" />
+        android:visibility="gone" android:contentDescription="@string/close" />
 
     <ImageView
         android:id="@+id/lock_screen"
@@ -195,7 +195,7 @@
         android:scaleType="centerInside"
         android:src="@drawable/unlock"
         android:visibility="gone"
-        tools:visibility="visible" />
+        tools:visibility="visible" android:contentDescription="@string/lock_screen" />
 
     <LinearLayout
         android:id="@+id/layout_top"
@@ -213,7 +213,7 @@
             android:paddingStart="10dp"
             android:scaleType="centerInside"
             android:src="@drawable/video_back"
-            tools:ignore="RtlSymmetry" />
+            tools:ignore="RtlSymmetry" android:contentDescription="@string/back" />
 
         <TextView
             android:id="@+id/title"

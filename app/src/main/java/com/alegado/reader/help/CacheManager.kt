@@ -151,6 +151,12 @@ object CacheManager {
         deleteMemory(key)
         ACache.get().remove(key)
     }
+
+    /** 清空内存 LRU 缓存（磁盘缓存保留），用于系统内存吃紧时释放内存 */
+    fun clearMemoryCache(): Boolean {
+        memoryLruCache.evictAll()
+        return true
+    }
 }
 
 @Keep

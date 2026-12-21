@@ -5,7 +5,7 @@
     <string name="app_name_s" translatable="false">A-Legado</string>
     <string name="receiving_shared_label">A-Legado ·Recherche</string>
     <string name="tip_perm_request_storage">A-Legado a besoin d\'accès au stockage pour trouver et lire des livres. Veuillez aller dans \"Application Settings\" pour autoriser \"Permis de stockage\".</string>
-    <string name="menu_backup">À la maison</string>
+    <string name="menu_backup">Sauvegarde</string>
     <string name="menu_restore">Restaurer</string>
     <string name="menu_import_old">Importation de données A-Legado</string>
     <string name="webdav_cache_backup">Réservation de cache hors ligne</string>
@@ -154,7 +154,7 @@
     <string name="ps_hide_navigation_bar">Masquer des boutons virtuels lors de la lecture</string>
     <string name="pt_hide_navigation_bar">Cacher la barre de navigation</string>
     <string name="re_navigation_bar_color">Couleur de la barre de navigation</string>
-    <string name="scoring">Rating</string>
+    <string name="scoring">Note</string>
     <string name="send_mail">Courrier électronique</string>
     <string name="can_not_open">Ouverture échouée</string>
     <string name="can_not_share">Partage échoué</string>
@@ -412,7 +412,7 @@
     <string name="rule_word_count">Le nombre de mots (wordCount)</string>
     <string name="book_url_pattern">Le modèle d\'url du livre (bookUrlPattern)</string>
     <string name="rule_book_info_init">Résumé du livre (bookInfoInit)</string>
-    <string name="rule_toc_url">TOC url(tocUrl)</string>
+    <string name="rule_toc_url">URL TDM (tocUrl)</string>
     <string name="rule_can_re_name">Peut-on réappeler canReName</string>
     <string name="rule_next_toc_url">Le prochain url (nextTocUrl)</string>
     <string name="rule_chapter_list">Liste des chapitres (chapterList)</string>
@@ -1333,7 +1333,7 @@
     <string name="is_system_tts_no_export">Le système TTS ne peut pas être exporté</string>
     <string name="click_image_way">Action de tapage d\'image</string>
     <string name="auto_update_summary">Vérifiez les mises à jour automatiquement tous les jours</string>
-    <string name="shibboleth">Passphrase</string>
+    <string name="shibboleth">Phrase secrète</string>
     <string name="read_stats_today">Aujourd\'hui: %1$s</string>
     <string name="read_stats_goal_progress">Objectif quotidien: %1$d / %2$d min</string>
     <string name="reading_goal">Objectif de lecture quotidienne (minutes)</string>
@@ -1394,4 +1394,31 @@
     <string name="check_report_select_first">Sélectionnez d\'abord les sources</string>
     <string name="check_report_nothing_processed">Rien à traiter.</string>
     <string name="check_report_export">Rapport d\'exportation</string>
+    <string name="crash_dialog_message">L\'application s\'est arrêtée de façon inattendue la dernière fois. Vous pouvez consulter le journal d\'erreur ou le partager pour nous aider à identifier et corriger le problème.</string>
+    <string name="crash_dialog_share">Partager le journal</string>
+    <string name="reload">Recharger</string>
+    <string name="debug_search_hint">Recherche debug >> saisir un mot-clé, ex. :</string>
+    <string name="debug_find_hint">Découverte debug >> saisir l\'URL de découverte, ex. :</string>
+    <string name="debug_info_hint">Page de détail debug >> saisir l\'URL de la page de détail, ex. :</string>
+    <string name="debug_toc_hint">Page de sommaire debug >> saisir l\'URL du sommaire, ex. :</string>
+    <string name="debug_content_hint">Page de contenu debug >> saisir l\'URL du contenu, ex. :</string>
+    <string name="debug_category_hint">Catégorie debug >> saisir l\'URL de la catégorie, ex. :</string>
+    <string name="debug_url_example">Système::http://xxx</string>
+    <string name="debug_group_my">Mes</string>
+    <string name="debug_group_system">Système</string>
+    <string name="welcome_tagline">Lire en paix · Savourer chaque page</string>
+    <string name="welcome_subtitle">Faites de chaque page un moment rien qu\'à vous</string>
+    <string name="audio_skip_intro">Générique de début</string>
+    <string name="audio_skip_outro">Générique de fin</string>
+    <string name="open_url_confirm">Confirmer la redirection</string>
+    <string name="switching_wait">Changement en cours, veuillez patienter</string>
+    <string name="select_episode">Épisodes</string>
+    <string name="danmaku_off">Bulles désactivées</string>
+    <string name="speed">Vitesse</string>
+    <string name="search_results_short">Résultats</string>
+    <string name="cd_prev_result">Résultat précédent</string>
+    <string name="cd_next_result">Résultat suivant</string>
+    <string name="donate_subtitle">Votre soutien m\'encourage à poursuivre les mises à jour</string>
+    <string name="lock_screen">Verrouiller l\'écran</string>
+    <string name="unlock_screen">Déverrouiller l\'écran</string>
 </resources>

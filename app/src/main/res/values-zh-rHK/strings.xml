@@ -5,7 +5,7 @@
     <string name="app_name_s" translatable="false">A-Legado</string>
     <string name="receiving_shared_label">閲讀·搜尋</string>
     <string name="tip_perm_request_storage">閲讀需要訪問存儲卡權限，請前往「設定」—「應用程式權限」—開啟所需要的權限</string>
-    <string name="menu_backup">Home</string>
+    <string name="menu_backup">備份</string>
     <string name="menu_restore">還原</string>
     <string name="menu_import_old">導入閲讀數據</string>
     <string name="webdav_cache_backup">離線緩存書籍備份</string>
@@ -15,7 +15,7 @@
     <string name="menu_import_old_version">導入舊版數據</string>
     <string name="menu_import_github">導入 Github 數據</string>
     <string name="menu_replace_rule">淨化替換</string>
-    <string name="menu_send">Send</string>
+    <string name="menu_send">傳送</string>
     <string name="dialog_title">提示</string>
     <string name="dialog_cancel">取消</string>
     <string name="dialog_confirm">確認</string>
@@ -99,7 +99,7 @@
     <string name="app_share_description">
         閲讀3.0下載地址：\nhttps://github.com/looomix/A-Legado/releases
     </string>
-    <string name="version_name">Version %s</string>
+    <string name="version_name">版本 %s</string>
     <string name="pt_background_verification">後臺校驗書源</string>
     <string name="ps_background_verification">打開后可以在校驗書源時自由操作</string>
     <string name="pt_auto_refresh">自動刷新</string>
@@ -694,7 +694,7 @@
     <string name="other">其它</string>
     <string name="official_account">alegado-top</string>
     <string name="follow_official_account">關注公眾號</string>
-    <string name="wechat">WeChat</string>
+    <string name="wechat">微信</string>
     <string name="thanks">你的支持是我更新的動力</string>
     <string name="about_official_account">公眾號[开源阅读]</string>
     <string name="source_auto_changing">正在自動換源</string>
@@ -784,7 +784,7 @@
     <string name="sort_by_lastUpdateTime">更新時間排序</string>
     <string name="sort_by_respondTime">響應時間排序</string>
     <string name="search_content">全文搜索</string>
-    <string name="rss_source_empty">Empty now!</string>
+    <string name="rss_source_empty">暫無內容</string>
     <string name="explore_empty">目前沒有發現源!</string>
     <string name="page_key_set_help">將焦點放到輸入框按下物理按鍵會自動輸入鍵值,多個按鍵會自動用英文逗號隔開.</string>
     <string name="theme_name">主題名</string>
@@ -871,7 +871,7 @@
     <string name="unknown_error">未知錯誤</string>
     <string name="export_no_chapter_name">TXT不導出章節名</string>
     <string name="autobackup_fail">自動備份失敗\n%s</string>
-    <string name="end">end</string>
+    <string name="end">結束</string>
     <string name="custom_group_summary">關閉替換分組/開啟添加分組</string>
     <string name="pref_media_button_per_next">媒體按鈕•上一首|下一首</string>
     <string name="pref_media_button_per_next_summary">上一段|下一段/上一章|下一章</string>
@@ -1010,11 +1010,11 @@
     <string name="auto_save_cookie">CookieJar</string>
     <string name="cookie">清除cookie</string>
     <string name="download_and_import_file">导入在线书籍文件</string>
-    <string name="upload_book_success">Upload Success</string>
-    <string name="upload_book_fail">Upload Fail</string>
-    <string name="download_book_success">Download Success</string>
-    <string name="download_book_fail">Download Fail</string>
-    <string name="upload_to_remote">Upload</string>
+    <string name="upload_book_success">上傳成功</string>
+    <string name="upload_book_fail">上傳失敗</string>
+    <string name="download_book_success">下載成功</string>
+    <string name="download_book_fail">下載失敗</string>
+    <string name="upload_to_remote">上傳</string>
     <string name="add_remote_book">远程书籍</string>
     <string name="bitmap_cache_size_summary">当前最大缓存 %1$s MB</string>
     <string name="bitmap_cache_size">图片绘制缓存</string>
@@ -1189,7 +1189,7 @@
     <string name="official_version">正式版</string>
     <string name="beta_release_version">测试版</string>
     <string name="beta_releaseA_version">共存版</string>
-    <string name="beta_releaseS_version" translatable="false">Stable</string>
+    <string name="beta_releaseS_version">穩定版</string>
     <string name="stream_read_aloud_audio">流式播放音频</string>
     <string name="stream_read_aloud_audio_summary">即边下边播，网络不好时播放会断断续续，仅TTS源有效</string>
     <string name="pause_read_aloud_while_phone_calls_title">来电期间暂停朗读</string>
@@ -1398,4 +1398,31 @@
     <string name="check_report_select_first">請先選擇書源</string>
     <string name="check_report_nothing_processed">沒有可處理的書源</string>
     <string name="check_report_export">導出報告</string>
+    <string name="crash_dialog_message">上次執行發生異常退出。你可以檢視崩潰日誌，或將日誌分享給我們以便定位並修正問題。</string>
+    <string name="crash_dialog_share">分享日誌</string>
+    <string name="reload">重新載入</string>
+    <string name="debug_search_hint">偵錯搜尋>>輸入關鍵字，如：</string>
+    <string name="debug_find_hint">偵錯發現>>輸入發現URL，如：</string>
+    <string name="debug_info_hint">偵錯詳情頁>>輸入詳情頁URL，如：</string>
+    <string name="debug_toc_hint">偵錯目錄頁>>輸入目錄頁URL，如：</string>
+    <string name="debug_content_hint">偵錯正文頁>>輸入正文頁URL，如：</string>
+    <string name="debug_category_hint">偵錯分類>>輸入分類URL，如：</string>
+    <string name="debug_url_example">系統::http://xxx</string>
+    <string name="debug_group_my">我的</string>
+    <string name="debug_group_system">系統</string>
+    <string name="welcome_tagline">靜 讀 · 悅 享</string>
+    <string name="welcome_subtitle">把每一頁，讀成自己的時光</string>
+    <string name="audio_skip_intro">片頭</string>
+    <string name="audio_skip_outro">片尾</string>
+    <string name="open_url_confirm">跳轉確認</string>
+    <string name="switching_wait">切換中，請稍後</string>
+    <string name="select_episode">選集</string>
+    <string name="danmaku_off">關閉彈幕</string>
+    <string name="speed">倍速</string>
+    <string name="search_results_short">結果</string>
+    <string name="cd_prev_result">上個結果</string>
+    <string name="cd_next_result">下個結果</string>
+    <string name="donate_subtitle">您的支持是我更新的動力</string>
+    <string name="lock_screen">鎖定螢幕</string>
+    <string name="unlock_screen">解鎖螢幕</string>
 </resources>

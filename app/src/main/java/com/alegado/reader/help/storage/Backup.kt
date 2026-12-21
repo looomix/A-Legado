@@ -233,7 +233,18 @@ object Backup {
         } else {
             zipFileName
         }
-        if (ZipUtils.zipFiles(paths, zipFilePath)) {
+        // 原子写入：先写临时文件，校验成功后再重命名为正式备份包，避免中途失败留下损坏的 zip
+        val tmpZipPath = "$zipFilePath.tmp"
+        FileUtils.delete(tmpZipPath)
+        if (ZipUtils.zipFiles(paths, tmpZipPath) && File(tmpZipPath).let { it.exists() && it.length() > 0 }) {
+            FileUtils.delete(zipFilePath)
+            if (!File(tmpZipPath).renameTo(File(zipFilePath))) {
+                FileUtils.delete(zipFilePath)
+                FileInputStream(tmpZipPath).use { input ->
+                    FileOutputStream(zipFilePath).use { output -> input.copyTo(output) }
+                }
+            }
+            FileUtils.delete(tmpZipPath)
             when {
                 path.isNullOrBlank() -> {
                     copyBackup(context.getExternalFilesDir(null)!!, backupFileName)
@@ -253,6 +264,7 @@ object Backup {
                 AppLog.put("上传备份至webdav失败\n$e", e)
             }
         }
+        FileUtils.delete(tmpZipPath)
         FileUtils.delete(backupPath)
         FileUtils.delete(zipFilePath)
         currentCoroutineContext().ensureActive()
@@ -302,11 +314,26 @@ object Backup {
     @Throws(Exception::class)
     @Suppress("SameParameterValue")
     private fun copyBackup(rootFile: File, fileName: String) {
-        FileInputStream(File(zipFilePath)).use { inputS ->
-            val file = FileUtils.createFileIfNotExist(rootFile, fileName)
-            FileOutputStream(file).use { outputS ->
-                inputS.copyTo(outputS)
+        val file = FileUtils.createFileIfNotExist(rootFile, fileName)
+        val tmpFile = File(rootFile, "$fileName.tmp")
+        try {
+            FileInputStream(File(zipFilePath)).use { inputS ->
+                FileOutputStream(tmpFile).use { outputS ->
+                    inputS.copyTo(outputS)
+                    outputS.fd.sync()
+                }
             }
+            if (tmpFile.length() <= 0L) throw NoStackTraceException("备份文件写入为空")
+            // 同目录 rename 是原子操作，失败时保留旧备份不受影响
+            if (!tmpFile.renameTo(file)) {
+                FileUtils.delete(file)
+                if (!tmpFile.renameTo(file)) {
+                    tmpFile.copyTo(file, overwrite = true)
+                    tmpFile.delete()
+                }
+            }
+        } finally {
+            if (tmpFile.exists()) tmpFile.delete()
         }
     }
 

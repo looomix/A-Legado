@@ -1,11 +1,13 @@
 package com.alegado.reader.lib.prefs
 
 import android.app.Dialog
+import android.widget.ListView
 import android.os.Bundle
 import android.view.Gravity
 import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.forEach
+import androidx.preference.ListPreference
 import androidx.preference.ListPreferenceDialogFragmentCompat
 import com.alegado.reader.R
 import com.alegado.reader.help.config.AppConfig
@@ -36,8 +38,25 @@ class ListPreferenceDialog : ListPreferenceDialogFragmentCompat() {
                 getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(accentColor)
                 getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(accentColor)
                 getButton(AlertDialog.BUTTON_NEUTRAL)?.setTextColor(accentColor)
-                listView?.forEach {
-                    it.applyTint(accentColor)
+                val checkedIndex = (preference as? ListPreference)?.let { p ->
+                    p.findIndexOfValue(p.value)
+                } ?: -1
+                listView?.let { lv ->
+                    lv.choiceMode = ListView.CHOICE_MODE_SINGLE
+                    val itemCount = lv.adapter?.count ?: 0
+                    if (checkedIndex in 0 until itemCount) {
+                        lv.setItemChecked(checkedIndex, true)
+                        lv.post {
+                            // 语言项较多时自动滚动到当前选中项附近，避免用户反复滑动查找
+                            val offset = (lv.height / 3).coerceAtLeast(0)
+                            if (checkedIndex < lv.count) {
+                                lv.setSelectionFromTop(checkedIndex, offset)
+                            }
+                        }
+                    }
+                    lv.forEach {
+                        it.applyTint(accentColor)
+                    }
                 }
             }
         }

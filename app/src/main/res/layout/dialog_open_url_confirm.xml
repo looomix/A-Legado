@@ -13,7 +13,7 @@
         android:elevation="5dp"
         android:theme="?attr/actionBarStyle"
         app:popupTheme="@style/AppTheme.PopupOverlay"
-        app:title="跳转确认"
+        app:title="@string/open_url_confirm"
         app:titleTextAppearance="@style/ToolbarTitle" />
 
     <TextView

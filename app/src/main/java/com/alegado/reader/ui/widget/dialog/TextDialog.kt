@@ -125,7 +125,7 @@ class TextDialog() : BaseDialogFragment(R.layout.dialog_text_view) {
         }
         if (time > 0) {
             binding.badgeView.setBadgeCount((time / 1000).toInt())
-            lifecycleScope.launch {
+            viewLifecycleOwner.lifecycleScope.launch {
                 while (time > 0) {
                     delay(1000)
                     time -= 1000

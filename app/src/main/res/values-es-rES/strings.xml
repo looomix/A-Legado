@@ -5,7 +5,7 @@
     <string name="app_name_s" translatable="false">A-Legado</string>
     <string name="receiving_shared_label">A-Legado·buscador</string>
     <string name="tip_perm_request_storage">A-Legado necesita de acceso de almacenamineto para buscar y leer libros. Por favor, diríjase a los "Ajustes de la aplicación" para conceder el "Permiso de almacenamineto".</string>
-    <string name="menu_backup">Inicio</string>
+    <string name="menu_backup">Copia de seguridad</string>
     <string name="menu_restore">Restaurar</string>
     <string name="menu_import_old">Importar datos de A-Legado</string>
     <string name="webdav_cache_backup">Respaldo de caché de libros sin conexión</string>
@@ -1185,7 +1185,7 @@
     <string name="official_version">Estables</string>
     <string name="beta_release_version">Beta</string>
     <string name="beta_releaseA_version">Coexistir</string>
-    <string name="beta_releaseS_version" translatable="false">Stable</string>
+    <string name="beta_releaseS_version">Estable</string>
     <string name="stream_read_aloud_audio">Transmisión de audio</string>
     <string name="stream_read_aloud_audio_summary">Juegue mientras se descarga. La reproducción puede tartamudear en las redes pobres. Sólo funciona con fuentes TTS.</string>
     <string name="pause_read_aloud_while_phone_calls_title">Pausa de lectura en voz alta durante las llamadas</string>
@@ -1394,4 +1394,31 @@
     <string name="check_report_select_first">Seleccione las fuentes primero</string>
     <string name="check_report_nothing_processed">Nada para procesar.</string>
     <string name="check_report_export">Informe de exportación</string>
+    <string name="crash_dialog_message">La aplicación se cerró inesperadamente la última vez. Puedes ver el registro de errores o compartirlo para que podamos localizar y solucionar el problema.</string>
+    <string name="crash_dialog_share">Compartir registro</string>
+    <string name="reload">Recargar</string>
+    <string name="debug_search_hint">Búsqueda de depuración >> introduce una palabra clave, p. ej.:</string>
+    <string name="debug_find_hint">Descubrimiento de depuración >> introduce la URL de descubrimiento, p. ej.:</string>
+    <string name="debug_info_hint">Página de detalle de depuración >> introduce la URL de la página de detalle, p. ej.:</string>
+    <string name="debug_toc_hint">Página de índice de depuración >> introduce la URL de la página de índice, p. ej.:</string>
+    <string name="debug_content_hint">Página de contenido de depuración >> introduce la URL de la página de contenido, p. ej.:</string>
+    <string name="debug_category_hint">Categoría de depuración >> introduce la URL de categoría, p. ej.:</string>
+    <string name="debug_url_example">Sistema::http://xxx</string>
+    <string name="debug_group_my">Míos</string>
+    <string name="debug_group_system">Sistema</string>
+    <string name="welcome_tagline">Leer con calma · Disfrutar cada página</string>
+    <string name="welcome_subtitle">Convierte cada página en tu propio momento</string>
+    <string name="audio_skip_intro">Intro</string>
+    <string name="audio_skip_outro">Cierre</string>
+    <string name="open_url_confirm">Confirmar redirección</string>
+    <string name="switching_wait">Cambiando, espera un momento</string>
+    <string name="select_episode">Episodios</string>
+    <string name="danmaku_off">Danmaku desactivado</string>
+    <string name="speed">Velocidad</string>
+    <string name="search_results_short">Resultados</string>
+    <string name="cd_prev_result">Resultado anterior</string>
+    <string name="cd_next_result">Resultado siguiente</string>
+    <string name="donate_subtitle">Tu apoyo me motiva a seguir actualizando</string>
+    <string name="lock_screen">Bloquear pantalla</string>
+    <string name="unlock_screen">Desbloquear pantalla</string>
 </resources>

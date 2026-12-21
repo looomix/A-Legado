@@ -54,7 +54,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="调试搜索>>输入关键字，如："
+                android:text="@string/debug_search_hint"
                 android:textColor="@color/secondaryText"
                 tools:ignore="HardcodedText" />
 
@@ -76,7 +76,7 @@
                     android:paddingTop="4dp"
                     android:paddingRight="12dp"
                     android:paddingBottom="4dp"
-                    android:text="我的"
+                    android:text="@string/debug_group_my"
                     android:textColor="@color/primaryText"
                     android:textSize="14sp"
                     tools:ignore="HardcodedText,UnusedAttribute" />
@@ -94,7 +94,7 @@
                     android:paddingTop="4dp"
                     android:paddingRight="12dp"
                     android:paddingBottom="4dp"
-                    android:text="系统"
+                    android:text="@string/debug_group_system"
                     android:textColor="@color/primaryText"
                     android:textSize="14sp"
                     tools:ignore="HardcodedText,UnusedAttribute" />
@@ -104,7 +104,7 @@
                 android:id="@+id/text_fl_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="调试分类>>输入分类URL，如："
+                android:text="@string/debug_category_hint"
                 android:textColor="@color/secondaryText"
                 tools:ignore="HardcodedText" />
 
@@ -121,7 +121,7 @@
                 android:paddingTop="4dp"
                 android:paddingRight="12dp"
                 android:paddingBottom="4dp"
-                android:text="系统::http://xxx"
+                android:text="@string/debug_url_example"
                 android:textColor="@color/primaryText"
                 android:textSize="14sp"
                 tools:ignore="HardcodedText,UnusedAttribute" />
@@ -129,7 +129,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="调试内容页>>输入内容页URL，如："
+                android:text="@string/debug_content_hint"
                 android:textColor="@color/secondaryText"
                 tools:ignore="HardcodedText" />
 

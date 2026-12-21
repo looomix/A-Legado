@@ -30,7 +30,7 @@
             android:paddingStart="6dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_close_with__shadow"
-            tools:ignore="RtlSymmetry" />
+            tools:ignore="RtlSymmetry" android:contentDescription="@string/back" />
         <Space
             android:layout_width="0dp"
             android:layout_height="1dp"
@@ -44,7 +44,7 @@
             android:layout_alignParentEnd="true"
             android:layout_alignParentTop="true"
             android:src="@drawable/ic_fullscreen"
-            tools:ignore="RtlSymmetry" />
+            tools:ignore="RtlSymmetry" android:contentDescription="@string/full_screen" />
     </LinearLayout>
 
     <moe.codeest.enviews.ENPlayView

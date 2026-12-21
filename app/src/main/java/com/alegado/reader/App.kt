@@ -32,6 +32,9 @@ import com.alegado.reader.data.entities.rule.ContentRule
 import com.alegado.reader.data.entities.rule.ExploreRule
 import com.alegado.reader.data.entities.rule.SearchRule
 import com.alegado.reader.help.AppFreezeMonitor
+import com.alegado.reader.help.CacheManager
+import com.alegado.reader.help.webView.WebViewPool
+import android.content.ComponentCallbacks2
 import com.alegado.reader.help.AppWebDav
 import com.alegado.reader.help.CrashHandler
 import com.alegado.reader.help.DefaultData
@@ -52,6 +55,8 @@ import com.alegado.reader.help.rhino.NativeBaseSource
 import com.alegado.reader.help.source.SourceHelp
 import com.alegado.reader.help.storage.Backup
 import com.alegado.reader.model.BookCover
+import com.alegado.reader.model.ImageProvider
+import com.alegado.reader.model.ReadBook
 import com.alegado.reader.utils.ChineseUtils
 import com.alegado.reader.utils.LogUtils
 import com.alegado.reader.utils.defaultSharedPreferences
@@ -86,8 +91,6 @@ class App : Application() {
             LogUtils.init(this@App)
             LogUtils.d("App", "onCreate")
             LogUtils.logDeviceInfo()
-            //预下载Cronet so
-            Cronet.preDownload()
             createNotificationChannels()
             LiveEventBus.config()
                 .lifecycleObserverAlwaysActive(true)
@@ -95,8 +98,6 @@ class App : Application() {
                 .enableLogger(BuildConfig.DEBUG || AppConfig.recordLog)
                 .setLogger(EventLogger())
             DefaultData.upVersion()
-            AppFreezeMonitor.init(this@App)
-            DispatchersMonitor.init()
             URL.setURLStreamHandlerFactory(ObsoleteUrlFactory(okHttpClient))
             launch { installGmsTlsProvider(appCtx) }
             initRhino()
@@ -108,13 +109,6 @@ class App : Application() {
                 val clearTime = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
                 appDb.searchBookDao.clearExpired(clearTime)
             }
-            RuleBigDataHelp.clearInvalid()
-            BookHelp.clearInvalidCache()
-            Backup.clearCache()
-            ReadBookConfig.clearBgAndCache()
-            //解包内置开源字体到字体目录（仅首次或字体包升级时执行）
-            BundledFonts.ensureInstalled(this@App)
-//            ThemeConfig.clearBg() //每次手动切换主题时清理多余图片
             //初始化简繁转换引擎
             when (AppConfig.chineseConverterType) {
                 1 -> {
@@ -124,12 +118,33 @@ class App : Application() {
 
                 2 -> ChineseUtils.preLoad(true, TransType.SIMPLE_TO_TRADITIONAL)
             }
+        }
+    }
+
+    /**
+     * 首屏渲染之后再执行的非关键初始化/清理任务：
+     * 字体解包、缓存清理、预下载、同步等均延后到主界面显示后执行，缩短冷启动时间。
+     */
+    fun runDeferredInit() {
+        if (!deferredInitStarted.compareAndSet(false, true)) return
+        Coroutine.async {
+            kotlin.runCatching { Cronet.preDownload() }
+            kotlin.runCatching { RuleBigDataHelp.clearInvalid() }
+            kotlin.runCatching { BookHelp.clearInvalidCache() }
+            kotlin.runCatching { Backup.clearCache() }
+            kotlin.runCatching { ReadBookConfig.clearBgAndCache() }
+            //解包内置开源字体到字体目录（仅首次或字体包升级时执行）
+            kotlin.runCatching { BundledFonts.ensureInstalled(this@App) }
             //调整排序序号
-            SourceHelp.adjustSortNumber()
+            kotlin.runCatching { SourceHelp.adjustSortNumber() }
+            kotlin.runCatching { AppFreezeMonitor.init(this@App) }
+            kotlin.runCatching { DispatchersMonitor.init() }
             //同步阅读记录
             if (AppConfig.syncBookProgress) {
-                AppWebDav.downloadAllBookProgress()
+                kotlin.runCatching { AppWebDav.downloadAllBookProgress() }
             }
+        }.onError {
+            LogUtils.e("App", "deferred init error: ${it.localizedMessage}")
         }
     }
 
@@ -151,6 +166,16 @@ class App : Application() {
                 .penaltyLog()
                 .build()
         )
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+            kotlin.runCatching { WebViewPool.trimMemory() }
+            kotlin.runCatching { ReadBook.trimMemory() }
+            kotlin.runCatching { CacheManager.clearMemoryCache() }
+            kotlin.runCatching { ImageProvider.bitmapLruCache.trimToSize(ImageProvider.bitmapLruCache.maxSize() / 2) }
+        }
     }
 
     override fun attachBaseContext(base: Context) {
@@ -278,6 +303,8 @@ class App : Application() {
     }
 
     companion object {
+        private val deferredInitStarted = java.util.concurrent.atomic.AtomicBoolean(false)
+
         init {
             if (BuildConfig.DEBUG) {
                 System.setProperty("kotlinx.coroutines.debug", "on")

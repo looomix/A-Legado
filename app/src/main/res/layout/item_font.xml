@@ -22,6 +22,6 @@
         android:layout_height="24dp"
         android:src="@drawable/ic_check"
         android:visibility="invisible"
-        app:tint="@color/primaryText" />
+        app:tint="@color/primaryText" android:importantForAccessibility="no" />
 
 </LinearLayout>

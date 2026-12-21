@@ -99,7 +99,7 @@ class AboutFragment : PreferenceFragmentCompat() {
     private fun checkUpdate() {
         waitDialog.show()
         AppUpdate.giteeUpdate.run {
-            check(lifecycleScope)
+            check(viewLifecycleOwner.lifecycleScope)
                 .onSuccess {
                     showDialogFragment(
                         UpdateDialog(it)

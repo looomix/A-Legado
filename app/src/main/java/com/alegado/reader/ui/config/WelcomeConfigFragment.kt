@@ -199,7 +199,7 @@ class WelcomeConfigFragment : PreferenceFragment(),
 
     private fun setCoverFromUri(preferenceKey: String, uri: Uri) {
         if (uri.scheme?.lowercase() in listOf("http", "https")) {
-            lifecycleScope.launch {
+            viewLifecycleOwner.lifecycleScope.launch {
                 kotlin.runCatching {
                     appCtx.toastOnUi("下载图片中...")
                     val analyzeUrl = AnalyzeUrl(uri.toString())

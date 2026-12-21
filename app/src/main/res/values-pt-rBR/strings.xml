@@ -5,7 +5,7 @@
     <string name="app_name_s" translatable="false">A-Legado</string>
     <string name="receiving_shared_label">A-Legado·pesquisa</string>
     <string name="tip_perm_request_storage">A-Legado precisa de acesso ao armazenamento para encontrar e ler livros. Por favor, vá às "Configurações do App" para conceder "Permissão de armazenamento".</string>
-    <string name="menu_backup">Início</string>
+    <string name="menu_backup">Backup</string>
     <string name="menu_restore">Restaurar</string>
     <string name="menu_import_old">Importar dados ao A-Legado</string>
     <string name="webdav_cache_backup">Backup do cache dos livros para leitura off-line</string>
@@ -882,7 +882,7 @@
     <string name="pref_cronet_summary">Usando componentes de rede Cronet</string>
     <string name="anti_alias">Anti-aliasing</string>
     <string name="pref_anti_alias_summary">Anti-aliasing ao desenhar uma imagem</string>
-    <string name="upload_url">upload url</string>
+    <string name="upload_url">URL de upload</string>
     <string name="download_url_rule">Download UrlRule (downloadUrls)</string>
     <string name="export_success">sucesso nas exportações</string>
     <string name="path">Caminho</string>
@@ -910,7 +910,7 @@
     <string name="disable_source">Desativar fonte</string>
     <string name="delete_source">Excluir fonte</string>
     <string name="chapter_pay">remuneração</string>
-    <string name="double_page_horizontal">Tablet/Landscape Dual Page</string>
+    <string name="double_page_horizontal">Página dupla (tablet/paisagem)</string>
     <string name="open_in_browser">aberta no navegador</string>
     <string name="copy_url">Copiar URL</string>
     <string name="full_screen">tela completa</string>
@@ -960,7 +960,7 @@
     <string name="export_diagnostics_failed">Não conseguiu construir o pacote de diagnóstico</string>
     <string name="record_debug_log">Registo de log de depuração</string>
     <string name="sub_dir">Subdirecção</string>
-    <string name="general">General</string>
+    <string name="general">Geral</string>
     <string name="use_replace">Usar substituição</string>
     <string name="scope_title">Actuar com base no título</string>
     <string name="scope_content">Agir com base no conteúdo</string>
@@ -1173,7 +1173,7 @@
     <string name="save_log">Salvar registos</string>
     <string name="create_heap_dump">Criação de depósito em pilhas</string>
     <string name="record_heap_dump_s">Salvar um depósito de pilhas quando o aplicativo falha pela OOM</string>
-    <string name="record_heap_dump_t">Capture heap dump</string>
+    <string name="record_heap_dump_t">Capturar heap dump</string>
     <string name="font_weight_text">N/B/L</string>
     <string name="keep_swipe_tip">Continua a deslizar para carregar o próximo capítulo...</string>
     <string name="enable_optimize_render">Habilitar a otimização de desenho</string>
@@ -1189,7 +1189,7 @@
     <string name="official_version">Estabilidade</string>
     <string name="beta_release_version">Beta</string>
     <string name="beta_releaseA_version">Coexistência</string>
-    <string name="beta_releaseS_version" translatable="false">Stable</string>
+    <string name="beta_releaseS_version">Estável</string>
     <string name="stream_read_aloud_audio">Rastrear áudio</string>
     <string name="stream_read_aloud_audio_summary">Reproduzir ao baixar. Reproduzir pode gaguejar em redes pobres. Só funciona com fontes TTS.</string>
     <string name="pause_read_aloud_while_phone_calls_title">Pausa de leitura em voz alta durante as chamadas</string>
@@ -1398,4 +1398,31 @@
     <string name="check_report_select_first">Selecione as fontes primeiro</string>
     <string name="check_report_nothing_processed">Nada para processar</string>
     <string name="check_report_export">Relatório de exportação</string>
+    <string name="crash_dialog_message">O aplicativo foi encerrado inesperadamente na última vez. Você pode ver o registro de falhas ou compartilhá-lo para que possamos identificar e corrigir o problema.</string>
+    <string name="crash_dialog_share">Compartilhar registro</string>
+    <string name="reload">Recarregar</string>
+    <string name="debug_search_hint">Pesquisa de depuração >> digite a palavra-chave, ex.:</string>
+    <string name="debug_find_hint">Descoberta de depuração >> digite a URL de descoberta, ex.:</string>
+    <string name="debug_info_hint">Página de detalhes de depuração >> digite a URL da página de detalhes, ex.:</string>
+    <string name="debug_toc_hint">Página de sumário de depuração >> digite a URL da página de sumário, ex.:</string>
+    <string name="debug_content_hint">Página de conteúdo de depuração >> digite a URL da página de conteúdo, ex.:</string>
+    <string name="debug_category_hint">Categoria de depuração >> digite a URL da categoria, ex.:</string>
+    <string name="debug_url_example">Sistema::http://xxx</string>
+    <string name="debug_group_my">Meus</string>
+    <string name="debug_group_system">Sistema</string>
+    <string name="welcome_tagline">Leia em paz · Desfrute cada página</string>
+    <string name="welcome_subtitle">Transforme cada página em um momento seu</string>
+    <string name="audio_skip_intro">Abertura</string>
+    <string name="audio_skip_outro">Encerramento</string>
+    <string name="open_url_confirm">Confirmar redirecionamento</string>
+    <string name="switching_wait">Alternando, aguarde</string>
+    <string name="select_episode">Episódios</string>
+    <string name="danmaku_off">Danmaku desativado</string>
+    <string name="speed">Velocidade</string>
+    <string name="search_results_short">Resultados</string>
+    <string name="cd_prev_result">Resultado anterior</string>
+    <string name="cd_next_result">Próximo resultado</string>
+    <string name="donate_subtitle">Seu apoio me motiva a continuar atualizando</string>
+    <string name="lock_screen">Bloquear tela</string>
+    <string name="unlock_screen">Desbloquear tela</string>
 </resources>

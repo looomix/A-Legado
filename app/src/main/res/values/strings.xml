@@ -8,7 +8,7 @@
     <string name="tip_perm_request_storage">A-Legado needs storage access to find and read books. please go "App Settings" to allow "Storage permission".</string>
 
     <!--Other-->
-    <string name="menu_backup">Home</string>
+    <string name="menu_backup">Backup</string>
     <string name="menu_restore">Restore</string>
     <string name="menu_import_old">Import A-Legado data</string>
     <string name="webdav_cache_backup">Offline cache book backup</string>
@@ -1416,4 +1416,31 @@
     <string name="check_report_select_first">Select sources first</string>
     <string name="check_report_nothing_processed">Nothing to process</string>
     <string name="check_report_export">Export report</string>
+    <string name="crash_dialog_message">The app exited unexpectedly last time. You can view or share the crash log so we can find and fix the problem.</string>
+    <string name="crash_dialog_share">Share log</string>
+    <string name="reload">Reload</string>
+    <string name="debug_search_hint">Debug search >> enter keyword, e.g.:</string>
+    <string name="debug_find_hint">Debug discovery >> enter discovery URL, e.g.:</string>
+    <string name="debug_info_hint">Debug detail page >> enter detail page URL, e.g.:</string>
+    <string name="debug_toc_hint">Debug TOC page >> enter TOC page URL, e.g.:</string>
+    <string name="debug_content_hint">Debug content page >> enter content page URL, e.g.:</string>
+    <string name="debug_category_hint">Debug category >> enter category URL, e.g.:</string>
+    <string name="debug_url_example">System::http://xxx</string>
+    <string name="debug_group_my">My</string>
+    <string name="debug_group_system">System</string>
+    <string name="welcome_tagline">Quiet reading · Joyful sharing</string>
+    <string name="welcome_subtitle">Turn every page into your own moment</string>
+    <string name="audio_skip_intro">Intro</string>
+    <string name="audio_skip_outro">Outro</string>
+    <string name="open_url_confirm">Confirm redirect</string>
+    <string name="switching_wait">Switching, please wait</string>
+    <string name="select_episode">Episodes</string>
+    <string name="danmaku_off">Danmaku off</string>
+    <string name="speed">Speed</string>
+    <string name="search_results_short">Results</string>
+    <string name="cd_prev_result">Previous result</string>
+    <string name="cd_next_result">Next result</string>
+    <string name="donate_subtitle">Your support keeps this project going</string>
+    <string name="lock_screen">Lock screen</string>
+    <string name="unlock_screen">Unlock screen</string>
 </resources>

@@ -424,7 +424,7 @@ class BgTextConfigDialog : BaseDialogFragment(R.layout.dialog_read_bg_text) {
 
     private fun setBgFromUri(uri: Uri) {
         if (uri.scheme?.lowercase() in listOf("http", "https")) {
-            lifecycleScope.launch {
+            viewLifecycleOwner.lifecycleScope.launch {
                 kotlin.runCatching {
                     appCtx.toastOnUi("下载图片中...")
                     val analyzeUrl = AnalyzeUrl(uri.toString())

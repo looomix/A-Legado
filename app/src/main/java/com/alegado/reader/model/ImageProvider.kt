@@ -70,23 +70,22 @@ object ImageProvider {
                     removeCount++
                 }
             }
-            //错误图片不能释放,占位用,防止一直重复获取图片
-            if (oldValue != errorBitmap) {
-                oldValue.recycle()
-                //putDebug("ImageProvider: trigger bitmap recycle. URI: $filePath")
-                //putDebug("ImageProvider : cacheUsage ${size()}bytes / ${maxSize()}bytes")
-            }
+            // 注意：LruCache 淘汰时只解除引用，不主动 recycle。
+            // 被淘汰的 Bitmap 可能仍在 ImageView/Canvas 上绘制，强行 recycle 会触发
+            // "Canvas: trying to use a recycled bitmap" 崩溃；交给 GC 回收更安全，
+            // 并且 getNotRecycled() 会在取出时校验并丢弃已回收的缓存项。
         }
 
     }
 
     fun put(key: String, bitmap: Bitmap) {
+        if (bitmap.isRecycled) return
         ensureLruCacheSize(bitmap)
         bitmapLruCache.put(key, bitmap)
     }
 
     fun get(key: String): Bitmap? {
-        return bitmapLruCache[key]
+        return getNotRecycled(key)
     }
 
     fun remove(key: String): Bitmap? {

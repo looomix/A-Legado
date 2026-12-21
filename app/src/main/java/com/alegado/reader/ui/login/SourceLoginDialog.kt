@@ -113,7 +113,7 @@ class SourceLoginDialog : BaseDialogFragment(R.layout.dialog_login, true),
         }
         if (codeStr != null) {
             hasChange = true
-            lifecycleScope.launch(Main) {
+            viewLifecycleOwner.lifecycleScope.launch(Main) {
                 withContext(IO) {
                     val loginUiJson = evalUiJs(codeStr)
                     rowUis = loginUi(loginUiJson)
@@ -677,7 +677,7 @@ class SourceLoginDialog : BaseDialogFragment(R.layout.dialog_login, true),
             }
         }
         if (codeStr != null) {
-            lifecycleScope.launch(Main) {
+            viewLifecycleOwner.lifecycleScope.launch(Main) {
                 withContext(IO) {
                     val loginUiJson = evalUiJs(codeStr)
                     rowUis = loginUi(loginUiJson)
@@ -695,7 +695,7 @@ class SourceLoginDialog : BaseDialogFragment(R.layout.dialog_login, true),
     }
 
     private fun handleButtonClick(source: BaseSource, action: String?, name: String, isLongClick: Boolean) {
-        lifecycleScope.launch(IO) {
+        viewLifecycleOwner.lifecycleScope.launch(IO) {
             if (action.isAbsUrl()) {
                 context?.openUrl(action!!)
             } else if (action != null) {
@@ -736,7 +736,7 @@ class SourceLoginDialog : BaseDialogFragment(R.layout.dialog_login, true),
     }
 
     private fun login(source: BaseSource) {
-        lifecycleScope.launch(IO) {
+        viewLifecycleOwner.lifecycleScope.launch(IO) {
             val loginData = getLoginData(rowUis)
             if (loginData.isEmpty()) {
                 source.removeLoginInfo()

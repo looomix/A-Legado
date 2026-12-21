@@ -5,7 +5,7 @@
     <string name="app_name_s" translatable="false">A-Legado</string>
     <string name="receiving_shared_label">A-Legado ·खोज</string>
     <string name="tip_perm_request_storage">A-Legado किताबें खोजने और पढ़ने के लिए भंडारण पहुंच की आवश्यकता है. कृपया \"स्टोरेज अनुमति\" को अनुमति देने के लिए \"ऐप सेटिंग्स\" पर जाएं।</string>
-    <string name="menu_backup">घर</string>
+    <string name="menu_backup">बैकअप</string>
     <string name="menu_restore">पुनर्स्थापना</string>
     <string name="menu_import_old">A-Legado डेटा आयात करें</string>
     <string name="webdav_cache_backup">ऑफ़लाइन कैश बुक बैकअप</string>
@@ -651,7 +651,7 @@
     <string name="browser">ब्राउज़र</string>
     <string name="import_default_rule">आयात डिफ़ॉल्ट नियम</string>
     <string name="name">नाम</string>
-    <string name="regex">Regex</string>
+    <string name="regex">रेगुलर एक्सप्रेशन</string>
     <string name="example">उदाहरण</string>
     <string name="more_menu">अधिक मेनू</string>
     <string name="reduce">घटाएं</string>
@@ -1185,7 +1185,7 @@
     <string name="official_version">स्थिर</string>
     <string name="beta_release_version">बीटा</string>
     <string name="beta_releaseA_version">एक साथ रहना</string>
-    <string name="beta_releaseS_version" translatable="false">Stable</string>
+    <string name="beta_releaseS_version">स्थिर</string>
     <string name="stream_read_aloud_audio">स्ट्रीम ऑडियो</string>
     <string name="stream_read_aloud_audio_summary">डाउनलोड करते समय खेलें. खराब नेटवर्क पर प्लेबैक गपशप हो सकता है. केवल TTS स्रोतों के साथ काम करता है.</string>
     <string name="pause_read_aloud_while_phone_calls_title">कॉल के दौरान उच्च स्वर में पढ़ने के लिए रोकें</string>
@@ -1394,4 +1394,31 @@
     <string name="check_report_select_first">पहले स्रोतों का चयन करें</string>
     <string name="check_report_nothing_processed">संसाधित करने के लिए कुछ नहीं</string>
     <string name="check_report_export">निर्यात रिपोर्ट</string>
+    <string name="crash_dialog_message">पिछली बार ऐप अप्रत्याशित रूप से बंद हो गया था। आप क्रैश लॉग देख सकते हैं या उसे साझा कर सकते हैं, ताकि हम समस्या ढूँढकर ठीक कर सकें।</string>
+    <string name="crash_dialog_share">लॉग साझा करें</string>
+    <string name="reload">पुनः लोड करें</string>
+    <string name="debug_search_hint">डीबग खोज >> कीवर्ड दर्ज करें, उदा.:</string>
+    <string name="debug_find_hint">डीबग खोज >> खोज URL दर्ज करें, उदा.:</string>
+    <string name="debug_info_hint">डीबग विवरण पृष्ठ >> विवरण पृष्ठ URL दर्ज करें, उदा.:</string>
+    <string name="debug_toc_hint">डीबग विषय-सूची पृष्ठ >> विषय-सूची पृष्ठ URL दर्ज करें, उदा.:</string>
+    <string name="debug_content_hint">डीबग सामग्री पृष्ठ >> सामग्री पृष्ठ URL दर्ज करें, उदा.:</string>
+    <string name="debug_category_hint">डीबग श्रेणी >> श्रेणी URL दर्ज करें, उदा.:</string>
+    <string name="debug_url_example">सिस्टम::http://xxx</string>
+    <string name="debug_group_my">मेरे</string>
+    <string name="debug_group_system">सिस्टम</string>
+    <string name="welcome_tagline">शांति से पढ़ें · आनंद लें</string>
+    <string name="welcome_subtitle">हर पृष्ठ को अपना खास पल बनाएँ</string>
+    <string name="audio_skip_intro">इंट्रो</string>
+    <string name="audio_skip_outro">आउट्रो</string>
+    <string name="open_url_confirm">रीडायरेक्ट की पुष्टि करें</string>
+    <string name="switching_wait">स्विच हो रहा है, कृपया प्रतीक्षा करें</string>
+    <string name="select_episode">एपिसोड</string>
+    <string name="danmaku_off">डैनमाकू बंद</string>
+    <string name="speed">गति</string>
+    <string name="search_results_short">परिणाम</string>
+    <string name="cd_prev_result">पिछला परिणाम</string>
+    <string name="cd_next_result">अगला परिणाम</string>
+    <string name="donate_subtitle">आपका सहयोग मुझे अपडेट जारी रखने की प्रेरणा देता है</string>
+    <string name="lock_screen">स्क्रीन लॉक करें</string>
+    <string name="unlock_screen">स्क्रीन अनलॉक करें</string>
 </resources>

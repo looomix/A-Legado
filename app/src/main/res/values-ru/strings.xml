@@ -5,7 +5,7 @@
     <string name="app_name_s" translatable="false">A-Legado</string>
     <string name="receiving_shared_label">A-Legado ·Поиск</string>
     <string name="tip_perm_request_storage">A-Legado нуждается в доступе к хранилищу для поиска и чтения книг. Пожалуйста, перейдите в \"Настройки приложения\", чтобы разрешить \"Должность хранения\".</string>
-    <string name="menu_backup">Дом</string>
+    <string name="menu_backup">Резервная копия</string>
     <string name="menu_restore">Восстановление</string>
     <string name="menu_import_old">Импорт данных A-Legado</string>
     <string name="webdav_cache_backup">Резервная запись не подключенной кэш-книги</string>
@@ -651,7 +651,7 @@
     <string name="browser">Браузер</string>
     <string name="import_default_rule">По умолчанию правила импорта</string>
     <string name="name">Наименование</string>
-    <string name="regex">Regex</string>
+    <string name="regex">Регулярное выражение</string>
     <string name="example">Пример</string>
     <string name="more_menu">Еще меню</string>
     <string name="reduce">Минус</string>
@@ -1185,7 +1185,7 @@
     <string name="official_version">Устойчивый</string>
     <string name="beta_release_version">Бета</string>
     <string name="beta_releaseA_version">Сосуществование</string>
-    <string name="beta_releaseS_version" translatable="false">Stable</string>
+    <string name="beta_releaseS_version">Стабильная</string>
     <string name="stream_read_aloud_audio">Поток аудио</string>
     <string name="stream_read_aloud_audio_summary">Играть во время загрузки. воспроизведение может заикаться в плохих сетях. работает только с источниками TTS.</string>
     <string name="pause_read_aloud_while_phone_calls_title">Пауза чтения вслух во время звонков</string>
@@ -1394,4 +1394,31 @@
     <string name="check_report_select_first">Сначала выберите источники</string>
     <string name="check_report_nothing_processed">Ничего для обработки</string>
     <string name="check_report_export">Отчет об экспорте</string>
+    <string name="crash_dialog_message">В прошлый раз приложение неожиданно закрылось. Вы можете просмотреть журнал сбоя или поделиться им, чтобы помочь нам найти и исправить проблему.</string>
+    <string name="crash_dialog_share">Поделиться журналом</string>
+    <string name="reload">Перезагрузить</string>
+    <string name="debug_search_hint">Отладочный поиск >> введите ключевое слово, напр.:</string>
+    <string name="debug_find_hint">Отладочное обнаружение >> введите URL обнаружения, напр.:</string>
+    <string name="debug_info_hint">Отладочная страница сведений >> введите URL страницы сведений, напр.:</string>
+    <string name="debug_toc_hint">Отладочная страница оглавления >> введите URL страницы оглавления, напр.:</string>
+    <string name="debug_content_hint">Отладочная страница содержимого >> введите URL страницы содержимого, напр.:</string>
+    <string name="debug_category_hint">Отладочная категория >> введите URL категории, напр.:</string>
+    <string name="debug_url_example">Система::http://xxx</string>
+    <string name="debug_group_my">Мои</string>
+    <string name="debug_group_system">Система</string>
+    <string name="welcome_tagline">Читайте спокойно · Наслаждайтесь</string>
+    <string name="welcome_subtitle">Превратите каждую страницу в личное мгновение</string>
+    <string name="audio_skip_intro">Заставка</string>
+    <string name="audio_skip_outro">Концовка</string>
+    <string name="open_url_confirm">Подтвердите переход</string>
+    <string name="switching_wait">Переключение, подождите</string>
+    <string name="select_episode">Серии</string>
+    <string name="danmaku_off">Данмаку выкл.</string>
+    <string name="speed">Скорость</string>
+    <string name="search_results_short">Результаты</string>
+    <string name="cd_prev_result">Предыдущий результат</string>
+    <string name="cd_next_result">Следующий результат</string>
+    <string name="donate_subtitle">Ваша поддержка вдохновляет меня продолжать обновления</string>
+    <string name="lock_screen">Заблокировать экран</string>
+    <string name="unlock_screen">Разблокировать экран</string>
 </resources>

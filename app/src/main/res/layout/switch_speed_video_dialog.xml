@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#80121212"
+    android:background="@color/palette_80121212"
     android:orientation="vertical"
     android:paddingTop="8dp"
     android:paddingBottom="8dp">
@@ -19,9 +19,9 @@
         android:layout_marginStart="4dp"
         android:layout_marginEnd="16dp"
         android:background="@null"
-        android:cacheColorHint="#00000000"
-        android:divider="#00000000"
+        android:cacheColorHint="@color/palette_00000000"
+        android:divider="@color/palette_00000000"
         android:dividerHeight="4dp"
-        android:listSelector="#00000000" />
+        android:listSelector="@color/palette_00000000" />
 
 </LinearLayout>

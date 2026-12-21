@@ -73,8 +73,8 @@
 
     <!-- 文字层级：主 #1E2733 / 次 #6B6258 / 弱 #9A9186 -->
     <color name="primaryText">#E61E2733</color>
-    <color name="secondaryText">#996B6258</color>
-    <color name="tv_text_summary">#8F6B6258</color>
+    <color name="secondaryText">#E66B6258</color>
+    <color name="tv_text_summary">#D96B6258</color>
     <color name="tv_text_book_detail">#dfdfdf</color>
     <color name="menu_color_default">#FF2E3A45</color>
 

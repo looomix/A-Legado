@@ -3,6 +3,7 @@ package com.alegado.reader.data
 import android.content.ContentValues
 import android.database.sqlite.SQLiteDatabase
 import android.os.Build
+import android.os.Looper
 import android.util.Log
 import androidx.room.AutoMigration
 import androidx.room.Database
@@ -56,7 +57,9 @@ import com.alegado.reader.data.entities.SearchBook
 import com.alegado.reader.data.entities.SearchKeyword
 import com.alegado.reader.data.entities.Server
 import com.alegado.reader.data.entities.TxtTocRule
+import com.alegado.reader.constant.AppLog
 import com.alegado.reader.help.DefaultData
+import com.alegado.reader.help.config.AppConfig
 import org.intellij.lang.annotations.Language
 import splitties.init.appCtx
 import java.util.Locale
@@ -65,9 +68,38 @@ val appDb by lazy {
     Room.databaseBuilder(appCtx, AppDatabase::class.java, AppDatabase.DATABASE_NAME)
         .fallbackToDestructiveMigrationFrom(false, 1, 2, 3, 4, 5, 6, 7, 8, 9)
         .addMigrations(*DatabaseMigrations.migrations)
+        // 兼容旧代码：仍有少量历史调用在 UI 线程直接读库，直接关闭会崩溃；
+        // 这里保留兼容开关，同时挂上主线程访问监控（见 MainThreadDbMonitor），
+        // 新代码统一走协程 IO，启动路径的查询已全部在 IO 线程执行。
         .allowMainThreadQueries()
+        .setQueryCallback(MainThreadDbMonitor, java.util.concurrent.Executor { it.run() })
         .addCallback(AppDatabase.dbCallback)
         .build()
+}
+
+/**
+ * 主线程数据库访问监控：
+ * - 记录主线程直接访问 Room 的次数、最近 SQL 与堆栈，便于持续把热点迁到 IO 线程；
+ * - 仅在 Debug 或开启日志记录时输出警告，不阻断正常流程。
+ */
+object MainThreadDbMonitor : RoomDatabase.QueryCallback {
+    @Volatile
+    var mainThreadQueryCount: Long = 0
+        private set
+
+    private val lastWarnTime = java.util.concurrent.atomic.AtomicLong(0)
+
+    override fun onQuery(sql: String, bindArgs: List<Any?>) {
+        if (Looper.myLooper() != Looper.getMainLooper()) return
+        mainThreadQueryCount++
+        val now = System.currentTimeMillis()
+        val last = lastWarnTime.get()
+        if (now - last > 1000 && lastWarnTime.compareAndSet(last, now)) {
+            if (AppConfig.recordLog || com.alegado.reader.BuildConfig.DEBUG) {
+                AppLog.put("主线程访问数据库(累计 $mainThreadQueryCount 次): ${sql.take(160)}\n${Throwable().stackTraceToString()}")
+            }
+        }
+    }
 }
 
 @Database(

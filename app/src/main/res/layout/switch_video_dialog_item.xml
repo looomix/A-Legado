@@ -9,7 +9,7 @@
     android:paddingTop="10dp"
     android:paddingRight="15dp"
     android:paddingBottom="10dp"
-    android:textColor="#FFFFFF"
+    android:textColor="@color/palette_ffffffff"
     android:textSize="15sp">
 
 </TextView>

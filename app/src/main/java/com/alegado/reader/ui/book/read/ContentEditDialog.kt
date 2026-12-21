@@ -49,7 +49,7 @@ class ContentEditDialog : BaseDialogFragment(R.layout.dialog_content_edit) {
         binding.toolBar.title = ReadBook.curTextChapter?.title
         initMenu()
         binding.toolBar.setOnClickListener {
-            lifecycleScope.launch {
+            viewLifecycleOwner.lifecycleScope.launch {
                 val book = ReadBook.book ?: return@launch
                 val chapter = withContext(IO) {
                     appDb.bookChapterDao.getChapter(book.bookUrl, ReadBook.durChapterIndex)
@@ -104,7 +104,7 @@ class ContentEditDialog : BaseDialogFragment(R.layout.dialog_content_edit) {
             setCustomView(alertBinding.root)
             okButton {
                 chapter.title = alertBinding.editView.text.toString()
-                lifecycleScope.launch {
+                viewLifecycleOwner.lifecycleScope.launch {
                     withContext(IO) {
                         chapter.update()
                     }

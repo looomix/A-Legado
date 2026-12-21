@@ -87,7 +87,7 @@ class BackupConfigFragment : PreferenceFragment(),
     }
     private val restoreDoc = registerForActivityResult(HandleFileContract()) {
         it.uri?.let { uri ->
-            lifecycleScope.launch {
+            viewLifecycleOwner.lifecycleScope.launch {
                 waitDialog.setText("校验备份文件…")
                 waitDialog.show()
                 val preview = withContext(IO) {
@@ -295,7 +295,7 @@ class BackupConfigFragment : PreferenceFragment(),
             backupDir.launch()
         } else {
             if (backupPath.isContentScheme()) {
-                lifecycleScope.launch {
+                viewLifecycleOwner.lifecycleScope.launch {
                     val canWrite = withContext(IO) {
                         FileDoc.fromDir(backupPath).checkWrite()
                     }
@@ -318,7 +318,7 @@ class BackupConfigFragment : PreferenceFragment(),
         }
         waitDialog.show()
         backupJob?.cancel()
-        backupJob = lifecycleScope.launch {
+        backupJob = viewLifecycleOwner.lifecycleScope.launch {
             try {
                 Backup.backupLocked(requireContext(), backupPath)
                 appCtx.toastOnUi(R.string.backup_success)

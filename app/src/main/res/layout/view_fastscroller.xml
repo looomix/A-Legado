@@ -14,7 +14,7 @@
         android:visibility="gone"
         tools:background="@drawable/fastscroll_bubble"
         tools:text="A"
-        tools:textColor="#ffffff"
+        tools:textColor="@color/palette_ffffffff"
         tools:visibility="visible" />
 
     <FrameLayout

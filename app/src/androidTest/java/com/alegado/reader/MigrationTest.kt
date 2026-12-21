@@ -16,7 +16,7 @@ import java.io.IOException
  * 数据库迁移回归:从历史库一路升到当前版本,Room 会逐条校验目标 schema。
  * 覆盖点:
  * 1. 从较老的版本(50)全链路升级到最新版本;
- * 2. 从相邻的上一个版本(88)升级到最新版本。
+ * 2. 从相邻的历史版本(88 / 89)升级到最新版本，防止最近一次结构变更回归。
  * 任一字段/索引不一致都会在此抛错,避免老用户升级后丢数据或崩溃。
  */
 @RunWith(AndroidJUnit4::class)
@@ -74,6 +74,25 @@ class MigrationTest {
             testDb
         ).addMigrations(*DatabaseMigrations.migrations).build()
         db.openHelper.writableDatabase
+        db.close()
+    }
+
+    @Test
+    @Throws(IOException::class)
+    fun migrate89ToLatest() {
+        helper.createDatabase(testDb, 89).close()
+
+        val db = Room.databaseBuilder(
+            InstrumentationRegistry.getInstrumentation().targetContext,
+            AppDatabase::class.java,
+            testDb
+        ).addMigrations(*DatabaseMigrations.migrations).build()
+        db.openHelper.writableDatabase.apply {
+            query("PRAGMA user_version").use { cursor ->
+                cursor.moveToFirst()
+                assertTrue("迁移后版本号应不低于 89", cursor.getInt(0) >= 89)
+            }
+        }
         db.close()
     }
 }

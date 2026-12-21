@@ -124,6 +124,16 @@ object WebViewPool {
         }
     }
 
+    /** 系统内存吃紧时销毁所有闲置 WebView，释放原生内存 */
+    @Synchronized
+    fun trimMemory() {
+        while (idlePool.isNotEmpty()) {
+            val pooled = idlePool.pop()
+            runCatching { pooled.realWebView.destroy() }
+        }
+        needInitialize = true
+    }
+
     private fun createNewWebView(): PooledWebView {
         val webView = VisibleWebView(MutableContextWrapper(appCtx))
         preInitWebView(webView)

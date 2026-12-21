@@ -5,7 +5,7 @@
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:padding="16dp"
-    android:background="#CC000000">
+    android:background="@color/palette_cc000000">
 
     <!-- 播放/暂停按钮 -->
     <ImageButton
@@ -14,7 +14,7 @@
         android:layout_height="48dp"
         android:src="@drawable/exo_icon_play"
         android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:layout_marginEnd="16dp" />
+        android:layout_marginEnd="16dp" android:contentDescription="@string/pause" />
 
     <!-- 进度条 -->
     <SeekBar
@@ -30,6 +30,6 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:src="@drawable/exo_icon_fullscreen_enter"
-        android:background="?android:attr/selectableItemBackgroundBorderless" />
+        android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/full_screen" />
 
 </LinearLayout>

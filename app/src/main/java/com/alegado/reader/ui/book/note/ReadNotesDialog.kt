@@ -68,7 +68,7 @@ class ReadNotesDialog : BaseDialogFragment(R.layout.dialog_read_notes, true) {
     }
 
     private fun loadNotes(bookName: String) {
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             val notes = withContext(IO) { appDb.readNoteDao.getByBook(bookName) }
             render(notes)
         }
@@ -133,7 +133,7 @@ class ReadNotesDialog : BaseDialogFragment(R.layout.dialog_read_notes, true) {
                 requireContext().share(text)
             }
             neutralButton(R.string.note_delete) {
-                lifecycleScope.launch {
+                viewLifecycleOwner.lifecycleScope.launch {
                     withContext(IO) { appDb.readNoteDao.delete(note) }
                     loadNotes(note.bookName)
                 }
@@ -161,7 +161,7 @@ class ReadNotesDialog : BaseDialogFragment(R.layout.dialog_read_notes, true) {
     }
 
     private fun exportMarkdown(bookName: String) {
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             runCatching {
                 withContext(IO) {
                     val notes = appDb.readNoteDao.getByBook(bookName)

@@ -94,9 +94,20 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
         }
     }
 
+    private var listVersion = 0L
+
+    /**
+     * 默认的差异比较：以 equals 判断同一性与内容。
+     * 对 data class / 已实现 equals 的实体能获得增量刷新动画；未实现 equals 时退化为替换，结果仍正确。
+     */
+    private val defaultItemCallback = object : DiffUtil.ItemCallback<ITEM>() {
+        override fun areItemsTheSame(oldItem: ITEM & Any, newItem: ITEM & Any): Boolean = oldItem == newItem
+        override fun areContentsTheSame(oldItem: ITEM & Any, newItem: ITEM & Any): Boolean = oldItem == newItem
+    }
+
     @SuppressLint("NotifyDataSetChanged")
     @Synchronized
-    fun setItems(items: List<ITEM>?) {
+    private fun setItemsImmediate(items: List<ITEM>?) {
         kotlin.runCatching {
             if (this.items.isNotEmpty()) {
                 this.items.clear()
@@ -109,6 +120,22 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
         }
     }
 
+    /**
+     * 刷新列表：列表已附着且旧数据非空时自动走 DiffUtil 增量刷新，
+     * 避免长列表整表重绘造成的闪烁与掉帧；首次加载/未附着时保持全量绑定。
+     */
+    @Synchronized
+    fun setItems(items: List<ITEM>?) {
+        if (!isResumed || this.items.isEmpty() || items.isNullOrEmpty()) {
+            listVersion++
+            diffJob?.cancel()
+            diffJob = null
+            setItemsImmediate(items)
+            return
+        }
+        setItems(items, defaultItemCallback, skipDiff = true)
+    }
+
     @Synchronized
     fun setItems(
         items: List<ITEM>?,
@@ -117,16 +144,20 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     ) {
         kotlin.runCatching {
             if (!isResumed) { //全量标记更新
-                setItems(items)
+                listVersion++
+                diffJob?.cancel()
+                setItemsImmediate(items)
                 return@runCatching
             }
+            val version = ++listVersion
             val oldItems = this.items.toList()
-            val itemsSize = items?.size ?: 0
+            val newItems = items?.toList() ?: emptyList()
+            val itemsSize = newItems.size
             val headerCount = getHeaderCount()
             val footerCount = getFooterCount()
             val callback = object : DiffUtil.Callback() {
                 override fun getOldListSize(): Int {
-                    return itemCount
+                    return oldItems.size + headerCount + footerCount
                 }
 
                 override fun getNewListSize(): Int {
@@ -135,9 +166,9 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
 
                 override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
                     val oldItem = oldItems.getOrNull(oldItemPosition - headerCount)
-                        ?: return true
-                    val newItem = items?.getOrNull(newItemPosition - headerCount)
-                        ?: return true
+                        ?: return oldItemPosition == newItemPosition
+                    val newItem = newItems.getOrNull(newItemPosition - headerCount)
+                        ?: return oldItemPosition == newItemPosition
                     return itemCallback.areItemsTheSame(oldItem, newItem)
                 }
 
@@ -147,7 +178,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
                 ): Boolean {
                     val oldItem = oldItems.getOrNull(oldItemPosition - headerCount)
                         ?: return true
-                    val newItem = items?.getOrNull(newItemPosition - headerCount)
+                    val newItem = newItems.getOrNull(newItemPosition - headerCount)
                         ?: return true
                     return itemCallback.areContentsTheSame(oldItem, newItem)
                 }
@@ -155,14 +186,10 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
                 override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int): Any? {
                     val oldItem = oldItems.getOrNull(oldItemPosition - headerCount)
                         ?: return null
-                    val newItem = items?.getOrNull(newItemPosition - headerCount)
+                    val newItem = newItems.getOrNull(newItemPosition - headerCount)
                         ?: return null
                     return itemCallback.getChangePayload(oldItem, newItem)
                 }
-            }
-            if (!isResumed) {
-                setItems(items)
-                return@runCatching
             }
             diffJob?.cancel()
             diffJob = Coroutine.async {
@@ -173,20 +200,16 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
                 }
                 ensureActive()
                 handler.post {
-                    if (isResumed || diffResult == null) {
-                        setItems(items)
+                    // 期间若有新的 setItems 调用，丢弃本次过期结果
+                    if (version != listVersion) return@post
+                    if (diffResult == null) {
+                        setItemsImmediate(items)
                         return@post
                     }
                     if (this@RecyclerAdapter.items.isNotEmpty()) {
                         this@RecyclerAdapter.items.clear()
                     }
-                    if (items != null) {
-                        this@RecyclerAdapter.items.addAll(items)
-                    }
-                    if (!isResumed) {
-                        return@post
-                    }
-                    ensureActive()
+                    this@RecyclerAdapter.items.addAll(newItems)
                     diffResult.dispatchUpdatesTo(this@RecyclerAdapter)
                     onCurrentListChanged()
                 }
@@ -328,6 +351,9 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     @Synchronized
     fun clearItems() {
         kotlin.runCatching {
+            listVersion++
+            diffJob?.cancel()
+            diffJob = null
             this.items.clear()
             notifyDataSetChanged()
             onCurrentListChanged()

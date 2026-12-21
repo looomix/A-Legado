@@ -13,16 +13,21 @@
         android:layout_weight="1"
         tools:ignore="SpeakableTextPresentCheck" />
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
     <com.alegado.reader.lib.theme.view.ThemeBottomNavigationVIew
         android:id="@+id/bottom_navigation_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/background"
-        android:minHeight="58dp"
-        android:paddingTop="4dp"
+        android:minHeight="60dp"
+        android:paddingTop="6dp"
         android:paddingBottom="4dp"
         app:itemActiveIndicatorStyle="@color/transparent"
-        app:itemIconSize="22dp"
+        app:itemIconSize="24dp"
         app:itemTextAppearanceActive="@style/BottomNavText.Active"
         app:itemTextAppearanceInactive="@style/BottomNavText"
         app:labelVisibilityMode="labeled"

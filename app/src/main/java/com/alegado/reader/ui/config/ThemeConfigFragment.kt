@@ -145,7 +145,7 @@ class ThemeConfigFragment : PreferenceFragment(),
             }
 
             R.id.menu_theme_export -> {
-                lifecycleScope.launch {
+                viewLifecycleOwner.lifecycleScope.launch {
                     val file = withContext(kotlinx.coroutines.Dispatchers.IO) {
                         ThemeConfig.exportThemePack(requireContext())
                     }
@@ -250,7 +250,7 @@ class ThemeConfigFragment : PreferenceFragment(),
     }
 
     private fun importThemePack(uri: Uri) {
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             val json = runCatching {
                 withContext(kotlinx.coroutines.Dispatchers.IO) {
                     requireContext().contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
@@ -391,7 +391,7 @@ class ThemeConfigFragment : PreferenceFragment(),
 
     private fun setBgFromUri(uri: Uri, preferenceKey: String, success: () -> Unit) {
         if (uri.scheme?.lowercase() in listOf("http", "https")) {
-            lifecycleScope.launch {
+            viewLifecycleOwner.lifecycleScope.launch {
                 kotlin.runCatching {
                     appCtx.toastOnUi("下载背景图片中...")
                     val analyzeUrl = AnalyzeUrl(uri.toString())

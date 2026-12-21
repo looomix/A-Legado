@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="palette_ff595757">#FFB8B0A5</color>
+    <color name="palette_ff4a4b4a">#FFCFC7BB</color>
+    <color name="palette_ff39393a">#FFD5CEC3</color>
+    <color name="palette_ff333333">#FFDDD6CC</color>
+    <color name="palette_ff424242">#FFDDD6CC</color>
+    <color name="palette_ff777777">#FFA79F94</color>
+    <color name="palette_ff555555">#FFB5AEA3</color>
+    <color name="palette_ff707070">#FFA79F94</color>
+    <color name="palette_ffc0c0c0">#FF5A5852</color>
+    <color name="palette_ffcccccc">#FF4A4843</color>
+    <color name="palette_ff2f45a6">#FFC8A46A</color>
+</resources>

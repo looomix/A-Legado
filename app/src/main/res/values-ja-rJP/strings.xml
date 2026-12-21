@@ -5,7 +5,7 @@
     <string name="app_name_s" translatable="false">A-Legado</string>
     <string name="receiving_shared_label">A-Legado·search</string>
     <string name="tip_perm_request_storage">A-Legadoは本を見つけ,読むためにストレージアクセスが必要です. \"ストレージ許可\"を許可するには\"アプリ設定\"に移動してください.</string>
-    <string name="menu_backup">家庭</string>
+    <string name="menu_backup">バックアップ</string>
     <string name="menu_restore">復元</string>
     <string name="menu_import_old">A-Legadoデータを輸入する</string>
     <string name="webdav_cache_backup">オフラインキャッシュブックバックアップ</string>
@@ -561,7 +561,7 @@
     <string name="my">マイ</string>
     <string name="reading">読む</string>
     <string name="battery_show">%d%%</string>
-    <string name="timer_m">%d min</string>
+    <string name="timer_m">%d分</string>
     <string name="brightness_auto">自動明るさ %s</string>
     <string name="read_aloud_by_page">ページごとに話す</string>
     <string name="speak_engine">スピーク・エンジン</string>
@@ -655,7 +655,7 @@
     <string name="browser">ブラウザ</string>
     <string name="import_default_rule">輸入デフォルト規則</string>
     <string name="name">名前</string>
-    <string name="regex">Regex</string>
+    <string name="regex">正規表現</string>
     <string name="example">例</string>
     <string name="more_menu">もっとメニュー</string>
     <string name="reduce">マイナス</string>
@@ -1189,7 +1189,7 @@
     <string name="official_version">安定した</string>
     <string name="beta_release_version">ベータ</string>
     <string name="beta_releaseA_version">共存する</string>
-    <string name="beta_releaseS_version" translatable="false">Stable</string>
+    <string name="beta_releaseS_version">安定版</string>
     <string name="stream_read_aloud_audio">オーディオストリーム</string>
     <string name="stream_read_aloud_audio_summary">ダウンロード中に再生する. 悪いネットワークでは再生が苦手になる可能性があります. TTS ソースのみで動作します.</string>
     <string name="pause_read_aloud_while_phone_calls_title">呼び出し中に声読を停止する</string>
@@ -1398,4 +1398,31 @@
     <string name="check_report_select_first">ソースを最初に選択する</string>
     <string name="check_report_nothing_processed">処理するものは無い</string>
     <string name="check_report_export">輸出報告</string>
+    <string name="crash_dialog_message">前回、アプリが予期せず終了しました。クラッシュログを確認したり共有したりして、問題の特定と修正にご協力ください。</string>
+    <string name="crash_dialog_share">ログを共有</string>
+    <string name="reload">再読み込み</string>
+    <string name="debug_search_hint">デバッグ検索>>キーワードを入力（例：）</string>
+    <string name="debug_find_hint">デバッグ探索>>探索URLを入力（例：）</string>
+    <string name="debug_info_hint">デバッグ詳細ページ>>詳細ページURLを入力（例：）</string>
+    <string name="debug_toc_hint">デバッグ目次ページ>>目次ページURLを入力（例：）</string>
+    <string name="debug_content_hint">デバッグ本文ページ>>本文ページURLを入力（例：）</string>
+    <string name="debug_category_hint">デバッグ分類>>分類URLを入力（例：）</string>
+    <string name="debug_url_example">システム::http://xxx</string>
+    <string name="debug_group_my">マイ</string>
+    <string name="debug_group_system">システム</string>
+    <string name="welcome_tagline">静かに読む・愉しむ</string>
+    <string name="welcome_subtitle">一ページ一ページを、自分だけの時間に</string>
+    <string name="audio_skip_intro">オープニング</string>
+    <string name="audio_skip_outro">エンディング</string>
+    <string name="open_url_confirm">遷移の確認</string>
+    <string name="switching_wait">切り替え中です。しばらくお待ちください</string>
+    <string name="select_episode">話数選択</string>
+    <string name="danmaku_off">コメントオフ</string>
+    <string name="speed">再生速度</string>
+    <string name="search_results_short">結果</string>
+    <string name="cd_prev_result">前の結果</string>
+    <string name="cd_next_result">次の結果</string>
+    <string name="donate_subtitle">皆様のご支援が更新の励みになります</string>
+    <string name="lock_screen">画面をロック</string>
+    <string name="unlock_screen">ロック解除</string>
 </resources>

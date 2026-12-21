@@ -17,6 +17,9 @@ import kotlin.math.*
 @Suppress("WeakerAccess", "MemberVisibilityCanBePrivate")
 object BitmapUtils {
 
+    /** 单张图片解码上限（像素数），超过则视为异常图片，防止 OOM */
+    private const val MAX_DECODE_PIXELS = 64L * 1024 * 1024
+
     /**
      * 从path中获取图片信息,在通过BitmapFactory.decodeFile(String path)方法将突破转成Bitmap时，
      * 遇到大一些的图片，我们经常会遇到OOM(Out Of Memory)的问题。所以用到了我们上面提到的BitmapFactory.Options这个类。
@@ -34,6 +37,9 @@ object BitmapUtils {
             // inJustDecodeBounds如果设置为true,仅仅返回图片实际的宽和高,宽和高是赋值给opts.outWidth,opts.outHeight;
             op.inJustDecodeBounds = true
             BitmapFactory.decodeFileDescriptor(fis.fd, null, op)
+            // 防御超大图/异常尺寸，避免解码时直接 OOM
+            val pixels = op.outWidth.toLong() * op.outHeight.toLong()
+            if (op.outWidth <= 0 || op.outHeight <= 0 || pixels > MAX_DECODE_PIXELS) return null
             op.inSampleSize = calculateInSampleSize(op, width, height)
             op.inJustDecodeBounds = false
             BitmapFactory.decodeFileDescriptor(fis.fd, null, op)

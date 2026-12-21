@@ -122,6 +122,7 @@ class TextChapterLayout(
     private var floatArray = FloatArray(128)
 
     private var isCompleted = false
+    private var overflowNotified = false
     private val job: Coroutine<*>
 
     var exception: Throwable? = null
@@ -157,6 +158,17 @@ class TextChapterLayout(
     }
 
     private fun onPageCompleted() {
+        // 单章分页数量上限保护：极端超长章节/异常内容不再无限膨胀，避免 OOM 与长时间占用 CPU
+        if (textPages.size >= MAX_PAGES_PER_CHAPTER) {
+            if (!overflowNotified) {
+                overflowNotified = true
+                AppLog.put("章节排版超过 $MAX_PAGES_PER_CHAPTER 页上限，已截断\n$displayTitle")
+                // 先通知上层排版完成，再取消当前协程，避免上层一直等待加载结束
+                onCompleted()
+                cancel()
+            }
+            return
+        }
         val textPage = pendingTextPage
         textPage.index = textPages.size
         textPage.chapterIndex = bookChapter.index
@@ -1330,4 +1342,9 @@ class TextChapterLayout(
         return code == 8203 || code == 8204 || code == 8205 || code == 8288
     }
 
+
+    companion object {
+        /** 单章最多排版的页数，超出视为异常章节并截断，防止内存与计算量失控 */
+        const val MAX_PAGES_PER_CHAPTER = 5000
+    }
 }

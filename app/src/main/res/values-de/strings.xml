@@ -5,7 +5,7 @@
     <string name="app_name_s" translatable="false">A-Legado</string>
     <string name="receiving_shared_label">A-Legado ·Suche</string>
     <string name="tip_perm_request_storage">A-Legado benötigt Speicherzugriff, um Bücher zu finden und zu lesen. Bitte gehen Sie in \"App-Einstellungen\" um \"Speicherberechtigung\" zu ermöglichen.</string>
-    <string name="menu_backup">Zuhause</string>
+    <string name="menu_backup">Sicherung</string>
     <string name="menu_restore">Wiederherstellen</string>
     <string name="menu_import_old">Import von A-Legado-Daten</string>
     <string name="webdav_cache_backup">Offline Cachebuch-Backup</string>
@@ -731,7 +731,7 @@
     <string name="already_in_download">Dieses Buch ist bereits in der Download-Liste</string>
     <string name="click_to_open">Klicken Sie auf Öffnen</string>
     <string name="follow_public_account_summary">Startseite des Projekts A-Legado</string>
-    <string name="weChat_appreciation_code">WeChat Tipping Code</string>
+    <string name="weChat_appreciation_code">WeChat-Trinkgeldcode</string>
     <string name="alipay">AliPay</string>
     <string name="alipay_red_envelope_search_code">Red Envelope-Suchencode von AliPay</string>
     <string name="alipay_red_envelope_copy">537954522 Klicken Sie auf Kopieren</string>
@@ -862,7 +862,7 @@
     <string name="group_style">Gruppenstil</string>
     <string name="export_file_name">Name der Exportdatei</string>
     <string name="reset">Zurücksetzen</string>
-    <string name="null_url">Null url</string>
+    <string name="null_url">Leere URL</string>
     <string name="dict">der</string>
     <string name="unknown_error">Unbekannter Fehler</string>
     <string name="export_no_chapter_name">Keine Exportkapitellennamen</string>
@@ -1185,7 +1185,7 @@
     <string name="official_version">Stabil</string>
     <string name="beta_release_version">Beta</string>
     <string name="beta_releaseA_version">Zusammenleben</string>
-    <string name="beta_releaseS_version" translatable="false">Stable</string>
+    <string name="beta_releaseS_version">Stabil</string>
     <string name="stream_read_aloud_audio">Streaming-Audio</string>
     <string name="stream_read_aloud_audio_summary">Spielen Sie beim Herunterladen. Wiedergabe kann in schlechten Netzwerken stottern. Nur mit TTS-Quellen funktioniert.</string>
     <string name="pause_read_aloud_while_phone_calls_title">Unterbrechung der Laute während der Anrufe</string>
@@ -1394,4 +1394,31 @@
     <string name="check_report_select_first">Wählen Sie zuerst die Quellen aus</string>
     <string name="check_report_nothing_processed">Nichts zu verarbeiten.</string>
     <string name="check_report_export">Ausfuhrbericht</string>
+    <string name="crash_dialog_message">Die App wurde letztes Mal unerwartet beendet. Sie können das Absturzprotokoll ansehen oder teilen, damit wir das Problem finden und beheben können.</string>
+    <string name="crash_dialog_share">Protokoll teilen</string>
+    <string name="reload">Neu laden</string>
+    <string name="debug_search_hint">Debug-Suche >> Stichwort eingeben, z. B.:</string>
+    <string name="debug_find_hint">Debug-Entdecken >> Entdeckungs-URL eingeben, z. B.:</string>
+    <string name="debug_info_hint">Debug-Detailseite >> URL der Detailseite eingeben, z. B.:</string>
+    <string name="debug_toc_hint">Debug-Inhaltsverzeichnis >> URL der Inhaltsseite eingeben, z. B.:</string>
+    <string name="debug_content_hint">Debug-Inhaltsseite >> URL der Inhaltsseite eingeben, z. B.:</string>
+    <string name="debug_category_hint">Debug-Kategorie >> Kategorie-URL eingeben, z. B.:</string>
+    <string name="debug_url_example">System::http://xxx</string>
+    <string name="debug_group_my">Meine</string>
+    <string name="debug_group_system">System</string>
+    <string name="welcome_tagline">In Ruhe lesen · Freude teilen</string>
+    <string name="welcome_subtitle">Machen Sie jede Seite zu Ihrem eigenen Moment</string>
+    <string name="audio_skip_intro">Vorspann</string>
+    <string name="audio_skip_outro">Abspann</string>
+    <string name="open_url_confirm">Weiterleitung bestätigen</string>
+    <string name="switching_wait">Wird umgeschaltet, bitte warten</string>
+    <string name="select_episode">Folgen</string>
+    <string name="danmaku_off">Danmaku aus</string>
+    <string name="speed">Geschwindigkeit</string>
+    <string name="search_results_short">Ergebnisse</string>
+    <string name="cd_prev_result">Vorheriges Ergebnis</string>
+    <string name="cd_next_result">Nächstes Ergebnis</string>
+    <string name="donate_subtitle">Ihre Unterstützung motiviert mich, weiter zu aktualisieren</string>
+    <string name="lock_screen">Bildschirm sperren</string>
+    <string name="unlock_screen">Bildschirm entsperren</string>
 </resources>

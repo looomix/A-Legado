@@ -13,7 +13,7 @@
         app:contentInsetStartWithNavigation="0dp"
         app:contentLayout="@layout/view_search"
         app:layout_constraintTop_toTopOf="parent"
-        app:title="搜索" />
+        app:title="@string/search" />
 
     <com.alegado.reader.ui.widget.anima.RefreshProgressBar
         android:id="@+id/refresh_progress_bar"

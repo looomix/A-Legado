@@ -35,8 +35,8 @@
     <color name="tv_btn_press_black">#565656</color>
 
     <color name="primaryText">#FFF3EFE7</color>
-    <color name="secondaryText">#B3C9C0B2</color>
-    <color name="tv_text_summary">#B3C9C0B2</color>
+    <color name="secondaryText">#CCC9C0B2</color>
+    <color name="tv_text_summary">#CCC9C0B2</color>
     <color name="menu_color_default">#B8C8BFB2</color>
 
     <color name="tv_text_button_nor">#303030</color>

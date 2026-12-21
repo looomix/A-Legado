@@ -81,11 +81,14 @@ class CrashHandler(val context: Context) : Thread.UncaughtExceptionHandler {
         if ((ex is OutOfMemoryError || ex.cause is OutOfMemoryError) && AppConfig.recordHeapDump) {
             doHeapDump()
         }
-        context.longToastOnUiLegacy(ex.stackTraceStr)
+        kotlin.runCatching { context.longToastOnUiLegacy(ex.stackTraceStr) }
         Thread.sleep(3000)
     }
 
     companion object {
+        /** 本地最多保留的崩溃日志份数 */
+        private const val MAX_CRASH_LOG_FILES = 20
+
         /**
          * 存储异常和参数信息
          */
@@ -156,11 +159,15 @@ class CrashHandler(val context: Context) : Thread.UncaughtExceptionHandler {
             kotlin.runCatching {
                 appCtx.externalCacheDir?.let { rootFile ->
                     val exceedTimeMillis = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(7)
-                    rootFile.getFile("crash").listFiles()?.forEach {
+                    val crashDir = rootFile.getFile("crash")
+                    crashDir.listFiles()?.forEach {
                         if (it.lastModified() < exceedTimeMillis) {
                             it.delete()
                         }
                     }
+                    // 只保留最近 MAX_CRASH_LOG_FILES 份崩溃日志，防止异常风暴把缓存目录写满
+                    crashDir.listFiles()?.sortedByDescending { it.lastModified() }
+                        ?.drop(MAX_CRASH_LOG_FILES)?.forEach { it.delete() }
                     FileUtils.createFileIfNotExist(rootFile, "crash", fileName)
                         .writeText(crashLog)
                 }

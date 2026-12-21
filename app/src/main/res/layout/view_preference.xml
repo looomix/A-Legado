@@ -33,7 +33,7 @@
         <TextView
             android:id="@+id/preference_title"
             android:singleLine="true"
-            android:textSize="16sp"
+            style="@style/Style.Text.PreferenceTitle"
             android:text="@string/title"
             android:textColor="@color/primaryText"
             android:layout_width="match_parent"
@@ -41,12 +41,12 @@
 
         <TextView
             android:id="@+id/preference_desc"
-            android:textSize="14sp"
+            style="@style/Style.Text.PreferenceSummary"
             android:textColor="@color/tv_text_summary"
             android:text="@string/default1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="4dp" />
 
     </LinearLayout>
 

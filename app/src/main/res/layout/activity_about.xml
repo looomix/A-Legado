@@ -21,12 +21,12 @@
             android:orientation="vertical"
             android:layout_marginStart="12dp"
             android:layout_marginEnd="12dp"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="14dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="2dp"
             android:paddingStart="18dp"
             android:paddingEnd="18dp"
-            android:paddingTop="18dp"
-            android:paddingBottom="16dp">
+            android:paddingTop="16dp"
+            android:paddingBottom="14dp">
 
             <LinearLayout
                 android:layout_width="match_parent"

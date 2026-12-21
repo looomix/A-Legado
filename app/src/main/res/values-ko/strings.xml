@@ -5,7 +5,7 @@
     <string name="app_name_s" translatable="false">A-Legado</string>
     <string name="receiving_shared_label">A-Legado ·검색</string>
     <string name="tip_perm_request_storage">A-Legado는 책을 찾아서 읽을 수 있는 스토리지 액세스가 필요합니다. \"스토리지 권한\"을 허용하려면 \"앱 설정을\"로 이동하시기 바랍니다.</string>
-    <string name="menu_backup">가정</string>
+    <string name="menu_backup">백업</string>
     <string name="menu_restore">복원</string>
     <string name="menu_import_old">A-Legado 데이터를 수입</string>
     <string name="webdav_cache_backup">오프라인 캐시 북 백업</string>
@@ -538,7 +538,7 @@
     <string name="qr_share">QR 코드 공유</string>
     <string name="str_share">문자열 공유</string>
     <string name="wifi_share">와이파이 공유</string>
-    <string name="please_grant_storage_permission">Please grant Storage Permission</string>
+    <string name="please_grant_storage_permission">저장소 권한을 허용해 주세요</string>
     <string name="fast_rewind">속도가 낮아</string>
     <string name="fast_forward">빨리!</string>
     <string name="skip_previous">사제</string>
@@ -557,7 +557,7 @@
     <string name="my">내 정보</string>
     <string name="reading">읽기</string>
     <string name="battery_show">%d%%</string>
-    <string name="timer_m">%d 분</string>
+    <string name="timer_m">%d분</string>
     <string name="brightness_auto">자동 밝기 %s</string>
     <string name="read_aloud_by_page">페이지에 따라 말하라</string>
     <string name="speak_engine">스피크 엔진</string>
@@ -651,7 +651,7 @@
     <string name="browser">브라우저</string>
     <string name="import_default_rule">수입 기본 규칙</string>
     <string name="name">이름</string>
-    <string name="regex">Regex</string>
+    <string name="regex">정규식</string>
     <string name="example">예제</string>
     <string name="more_menu">더 많은 메뉴</string>
     <string name="reduce">빼기</string>
@@ -1185,7 +1185,7 @@
     <string name="official_version">안정성</string>
     <string name="beta_release_version">베타</string>
     <string name="beta_releaseA_version">공존</string>
-    <string name="beta_releaseS_version" translatable="false">Stable</string>
+    <string name="beta_releaseS_version">안정판</string>
     <string name="stream_read_aloud_audio">오디오 스트리밍</string>
     <string name="stream_read_aloud_audio_summary">다운로드 하는 동안 재생 합니다. 나쁜 네트워크에서 재생 할 수 있습니다. 단지 TTS 소스를 작동 합니다.</string>
     <string name="pause_read_aloud_while_phone_calls_title">통화 중에 소리 높게 읽기를 멈추기</string>
@@ -1394,4 +1394,31 @@
     <string name="check_report_select_first">먼저 소스를 선택하세요</string>
     <string name="check_report_nothing_processed">처리할 게 없어</string>
     <string name="check_report_export">수출 보고</string>
+    <string name="crash_dialog_message">지난번에 앱이 예기치 않게 종료되었습니다. 오류 로그를 확인하거나 공유하여 문제를 찾아 수정할 수 있도록 도와주세요.</string>
+    <string name="crash_dialog_share">로그 공유</string>
+    <string name="reload">다시 불러오기</string>
+    <string name="debug_search_hint">디버그 검색>>키워드를 입력하세요, 예:</string>
+    <string name="debug_find_hint">디버그 탐색>>탐색 URL을 입력하세요, 예:</string>
+    <string name="debug_info_hint">디버그 상세 페이지>>상세 페이지 URL을 입력하세요, 예:</string>
+    <string name="debug_toc_hint">디버그 목차 페이지>>목차 페이지 URL을 입력하세요, 예:</string>
+    <string name="debug_content_hint">디버그 본문 페이지>>본문 페이지 URL을 입력하세요, 예:</string>
+    <string name="debug_category_hint">디버그 카테고리>>카테고리 URL을 입력하세요, 예:</string>
+    <string name="debug_url_example">시스템::http://xxx</string>
+    <string name="debug_group_my">내 항목</string>
+    <string name="debug_group_system">시스템</string>
+    <string name="welcome_tagline">조용한 독서 · 즐거운 공유</string>
+    <string name="welcome_subtitle">한 페이지 한 페이지를 나만의 시간으로</string>
+    <string name="audio_skip_intro">인트로</string>
+    <string name="audio_skip_outro">아웃트로</string>
+    <string name="open_url_confirm">이동 확인</string>
+    <string name="switching_wait">전환 중입니다. 잠시만 기다려 주세요</string>
+    <string name="select_episode">에피소드</string>
+    <string name="danmaku_off">탄막 끄기</string>
+    <string name="speed">재생 속도</string>
+    <string name="search_results_short">결과</string>
+    <string name="cd_prev_result">이전 결과</string>
+    <string name="cd_next_result">다음 결과</string>
+    <string name="donate_subtitle">여러분의 응원이 계속 업데이트하는 원동력입니다</string>
+    <string name="lock_screen">화면 잠금</string>
+    <string name="unlock_screen">화면 잠금 해제</string>
 </resources>

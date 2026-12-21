@@ -23,7 +23,7 @@
         android:layout_height="100dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
         android:scaleType="fitCenter"
-        tools:ignore="UnusedAttribute" />
+        tools:ignore="UnusedAttribute" android:importantForAccessibility="no" />
 
     <com.alegado.reader.ui.widget.text.TextInputLayout
         android:layout_width="match_parent"

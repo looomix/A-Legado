@@ -50,6 +50,7 @@ import com.alegado.reader.utils.isCreated
 import com.alegado.reader.utils.navigationBarHeight
 import com.alegado.reader.utils.observeEvent
 import com.alegado.reader.utils.setEdgeEffectColor
+import com.alegado.reader.utils.share
 import com.alegado.reader.utils.setOnApplyWindowInsetsListenerCompat
 import com.alegado.reader.utils.showDialogFragment
 import com.alegado.reader.utils.toastOnUi
@@ -142,6 +143,10 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
             //设置回调
             viewModel.setActivityCallback(this@MainActivity)
             //自动更新书源
+            // 首屏显示后再执行非关键初始化（字体解包、缓存清理、预下载等），缩短冷启动
+            binding.viewPagerMain.postDelayed(800) {
+                (application as? com.alegado.reader.App)?.runDeferredInit()
+            }
             binding.viewPagerMain.postDelayed(1000) {
                 viewModel.ruleSubsUp()
             }
@@ -305,9 +310,19 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
             return
         }
         LocalConfig.appCrash = false
-        alert(getString(R.string.draw), "检测到阅读发生了崩溃，是否打开崩溃日志以便报告问题？") {
+        alert(getString(R.string.crash_log), getString(R.string.crash_dialog_message)) {
             yesButton {
                 showDialogFragment<CrashLogsDialog>()
+            }
+            neutralButton(R.string.crash_dialog_share) {
+                lifecycleScope.launch {
+                    val file = com.alegado.reader.help.DiagnosticsExport.export(this@MainActivity)
+                    if (file == null) {
+                        toastOnUi(R.string.export_diagnostics_failed)
+                    } else {
+                        this@MainActivity.share(file, "application/zip")
+                    }
+                }
             }
             noButton()
         }
@@ -355,11 +370,14 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
     /**
      * 如果重启太快fragment不会重建,这里更新一下书架的排序
      */
+    @Suppress("DEPRECATION")
     override fun recreate() {
         (fragmentMap[getFragmentId(0)] as? BaseBookshelfFragment)?.run {
             upSort()
         }
         super.recreate()
+        // 主题/语言切换重建时使用淡入淡出过渡，避免生硬闪切
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
     }
 
     override fun observeLiveBus() {

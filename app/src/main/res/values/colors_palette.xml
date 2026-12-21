@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由布局/drawable 中的硬编码色值统一抽取的颜色 token -->
+<resources>
+    <color name="palette_00000000">#00000000</color>
+    <color name="palette_00ffffff">#00FFFFFF</color>
+    <color name="palette_17000000">#17000000</color>
+    <color name="palette_17303030">#17303030</color>
+    <color name="palette_17ffffff">#17FFFFFF</color>
+    <color name="palette_50000000">#50000000</color>
+    <color name="palette_60000000">#60000000</color>
+    <color name="palette_60666666">#60666666</color>
+    <color name="palette_80000000">#80000000</color>
+    <color name="palette_80121212">#80121212</color>
+    <color name="palette_88ffffff">#88FFFFFF</color>
+    <color name="palette_90000000">#90000000</color>
+    <color name="palette_99000000">#99000000</color>
+    <color name="palette_a0000000">#A0000000</color>
+    <color name="palette_cc000000">#CC000000</color>
+    <color name="palette_cc2b2b2b">#CC2B2B2B</color>
+    <color name="palette_ff000000">#FF000000</color>
+    <color name="palette_ff181818">#FF181818</color>
+    <color name="palette_ff202020">#FF202020</color>
+    <color name="palette_ff2c2c2c">#FF2C2C2C</color>
+    <color name="palette_ff2f45a6">#FFB98A45</color>
+    <color name="palette_ff333333">#FF333333</color>
+    <color name="palette_ff39393a">#FF39393A</color>
+    <color name="palette_ff3b96fc">#FF3B96FC</color>
+    <color name="palette_ff424242">#FF424242</color>
+    <color name="palette_ff4a4b4a">#FF4A4B4A</color>
+    <color name="palette_ff555555">#FF555555</color>
+    <color name="palette_ff595757">#FF595757</color>
+    <color name="palette_ff707070">#FF707070</color>
+    <color name="palette_ff777777">#FF777777</color>
+    <color name="palette_ffc0c0c0">#FFC0C0C0</color>
+    <color name="palette_ffcccccc">#FFCCCCCC</color>
+    <color name="palette_ffffffff">#FFFFFFFF</color>
+</resources>

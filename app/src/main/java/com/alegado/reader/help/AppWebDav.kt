@@ -53,8 +53,14 @@ object AppWebDav {
     val isJianGuoYun get() = rootWebDavUrl.startsWith(defaultWebDavUrl, true)
 
     init {
-        runBlocking {
-            upConfig()
+        // upConfig 会发起网络请求，严禁在主线程阻塞等待（否则可能 ANR）；
+        // 主线程首次访问时改为后台异步初始化，非主线程保持同步语义。
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+            com.alegado.reader.help.coroutine.Coroutine.async { upConfig() }
+        } else {
+            runBlocking {
+                upConfig()
+            }
         }
     }
 
