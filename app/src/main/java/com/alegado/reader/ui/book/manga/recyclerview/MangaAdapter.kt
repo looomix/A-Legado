@@ -3,12 +3,10 @@ package com.alegado.reader.ui.book.manga.recyclerview
 import android.content.Context
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
-import android.util.SparseArray
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import androidx.annotation.IntRange
-import androidx.core.util.size
 import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.DiffUtil
@@ -147,7 +145,7 @@ class MangaAdapter(private val context: Context) :
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return when {
             viewType >= TYPE_FOOTER_VIEW -> {
-                ItemViewHolder(footerItems.get(viewType).invoke(parent))
+                ItemViewHolder(footerItems[viewType - TYPE_FOOTER_VIEW].invoke(parent))
             }
 
             viewType == LOADING_VIEW -> {
@@ -200,13 +198,13 @@ class MangaAdapter(private val context: Context) :
     }
 
 
-    private val footerItems: SparseArray<(parent: ViewGroup) -> ViewBinding> by lazy { SparseArray() }
+    private val footerItems: MutableList<(parent: ViewGroup) -> ViewBinding> = mutableListOf()
 
     @Synchronized
     fun addFooterView(footer: ((parent: ViewGroup) -> ViewBinding)) {
         kotlin.runCatching {
             val index = getActualItemCount() + footerItems.size
-            footerItems.put(TYPE_FOOTER_VIEW + footerItems.size, footer)
+            footerItems.add(footer)
             notifyItemInserted(index)
         }
     }
@@ -215,17 +213,6 @@ class MangaAdapter(private val context: Context) :
      * 除去header和footer
      */
     fun getActualItemCount() = getItems().size
-
-    @Synchronized
-    fun removeFooterView(footer: ((parent: ViewGroup) -> ViewBinding)) {
-        kotlin.runCatching {
-            val index = footerItems.indexOfValue(footer)
-            if (index >= 0) {
-                footerItems.remove(index)
-                notifyItemRemoved(getActualItemCount() + index - 2)
-            }
-        }
-    }
 
     override fun getPreloadItems(position: Int): List<Any> {
         if (isEmpty() || position >= getItems().size) {

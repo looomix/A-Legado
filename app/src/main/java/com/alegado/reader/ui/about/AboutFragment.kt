@@ -1,6 +1,5 @@
 package com.alegado.reader.ui.about
 
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -18,6 +17,7 @@ import com.alegado.reader.help.update.AppUpdate
 import com.alegado.reader.ui.widget.dialog.TextDialog
 import com.alegado.reader.ui.widget.dialog.WaitDialog
 import com.alegado.reader.utils.FileDoc
+import com.alegado.reader.utils.toastOnUi
 import com.alegado.reader.utils.compress.ZipUtils
 import com.alegado.reader.utils.createFileIfNotExist
 import com.alegado.reader.utils.createFolderIfNotExist
@@ -31,7 +31,6 @@ import com.alegado.reader.utils.openUrl
 import com.alegado.reader.utils.sendMail
 import com.alegado.reader.utils.sendToClip
 import com.alegado.reader.utils.showDialogFragment
-import com.alegado.reader.utils.toastOnUi
 import kotlinx.coroutines.delay
 import splitties.init.appCtx
 import java.io.File
@@ -112,24 +111,6 @@ class AboutFragment : PreferenceFragmentCompat() {
         }
     }
 
-
-    /**
-     * 加入qq群
-     */
-    private fun joinQQGroup(key: String): Boolean {
-        val intent = Intent()
-        intent.data =
-            Uri.parse("mqqopensdkapi://bizAgent/qm/qr?url=http%3A%2F%2Fqm.qq.com%2Fcgi-bin%2Fqm%2Fqr%3Ffrom%3Dapp%26p%3Dandroid%26k%3D$key")
-        // 此Flag可根据具体产品需要自定义，如设置，则在加群界面按返回，返回手Q主界面，不设置，按返回会返回到呼起产品界面
-        // intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        kotlin.runCatching {
-            startActivity(intent)
-            return true
-        }.onFailure {
-            toastOnUi("添加失败,请手动添加")
-        }
-        return false
-    }
 
     private fun saveLog() {
         Coroutine.async {

@@ -90,7 +90,7 @@ object Backup {
     }
 
     private fun getNowZipFileName(): String {
-        val backupDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val backupDate = SimpleDateFormat("yyyy-MM-dd", Locale.US)
             .format(Date(System.currentTimeMillis()))
         val deviceName = AppConfig.webDavDeviceName
         return if (deviceName?.isNotBlank() == true) {

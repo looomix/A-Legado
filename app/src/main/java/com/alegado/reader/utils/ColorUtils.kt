@@ -9,6 +9,7 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
+import java.util.Locale
 
 @Suppress("unused", "MemberVisibilityCanBePrivate")
 object ColorUtils {
@@ -18,7 +19,7 @@ object ColorUtils {
     }
 
     fun intToString(intColor: Int): String {
-        return String.format("#%06X", 0xFFFFFF and intColor)
+        return String.format(Locale.ROOT, "#%06X", 0xFFFFFF and intColor)
     }
 
     fun stripAlpha(@ColorInt color: Int): Int {

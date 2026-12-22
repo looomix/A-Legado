@@ -1,6 +1,5 @@
 package com.alegado.reader.data.entities
 
-import android.annotation.SuppressLint
 import android.os.Parcelable
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -25,6 +24,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import splitties.init.appCtx
+import java.util.Locale
 
 @Parcelize
 @Entity(
@@ -187,18 +187,17 @@ data class BookChapter(
         }
     }
 
-    @SuppressLint("DefaultLocale")
     @Suppress("unused")
     fun getFileName(suffix: String = "nb"): String {
         ensureTitleMD5Init()
-        return String.format("%05d-%s.%s", index, titleMD5, suffix)
+        // 固定 Locale.ROOT，保证切换应用语言后缓存文件名保持稳定
+        return String.format(Locale.ROOT, "%05d-%s.%s", index, titleMD5, suffix)
     }
 
-    @SuppressLint("DefaultLocale")
     @Suppress("unused")
     fun getFontName(): String {
         ensureTitleMD5Init()
-        return String.format("%05d-%s.ttf", index, titleMD5)
+        return String.format(Locale.ROOT, "%05d-%s.ttf", index, titleMD5)
     }
 }
 

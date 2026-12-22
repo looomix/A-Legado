@@ -26,6 +26,7 @@ import java.math.BigInteger
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import java.util.Locale
 import java.util.Objects
 
 @Suppress("ConstPropertyName")
@@ -355,7 +356,7 @@ object CronetLoader : CronetEngine.Builder.LibraryLoader(), Cronet.LoaderInterfa
             while (fileInputStream.read(buffer).also { numRead = it } > 0) {
                 md5.update(buffer, 0, numRead)
             }
-            return String.format("%032x", BigInteger(1, md5.digest())).lowercase()
+            return String.format(Locale.ROOT, "%032x", BigInteger(1, md5.digest())).lowercase()
         } catch (e: Exception) {
             e.printOnDebug()
         } catch (e: OutOfMemoryError) {

@@ -1,6 +1,5 @@
 package com.alegado.reader.help
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
 import android.os.Build
@@ -27,6 +26,7 @@ import java.io.PrintWriter
 import java.io.StringWriter
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /**
@@ -118,12 +118,6 @@ class CrashHandler(val context: Context) : Thread.UncaughtExceptionHandler {
         }
 
         /**
-         * 格式化时间
-         */
-        @SuppressLint("SimpleDateFormat")
-        private val format = SimpleDateFormat("yyyy-MM-dd-HH-mm-ss")
-
-        /**
          * 保存错误信息到文件中
          */
         fun saveCrashInfo2File(ex: Throwable) {
@@ -145,7 +139,8 @@ class CrashHandler(val context: Context) : Thread.UncaughtExceptionHandler {
             sb.append(result)
             val crashLog = sb.toString()
             val timestamp = System.currentTimeMillis()
-            val time = format.format(Date())
+            // 局部创建，避免多线程同时崩溃时共享 SimpleDateFormat 产生竞态
+            val time = SimpleDateFormat("yyyy-MM-dd-HH-mm-ss", Locale.US).format(Date(timestamp))
             val fileName = "crash-$time-$timestamp.log"
             try {
                 val backupPath = AppConfig.backupPath

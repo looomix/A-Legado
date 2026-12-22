@@ -2,7 +2,6 @@ package com.alegado.reader.base.adapter
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.util.SparseArray
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -15,21 +14,24 @@ import com.alegado.reader.utils.withTimeoutOrNullAsync
 import kotlinx.coroutines.ensureActive
 import splitties.views.onLongClick
 import java.util.Collections
-import androidx.core.util.size
 
 /**
  * Created by Invincible on 2017/11/24.
  *
  * 通用的adapter 可添加header，footer，以及不同类型item
  */
+@SuppressLint("DiffUtilEquals")
 @Suppress("unused", "MemberVisibilityCanBePrivate")
 abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Context) :
     RecyclerView.Adapter<ItemViewHolder>() {
 
     val inflater: LayoutInflater = LayoutInflater.from(context)
 
-    private val headerItems: SparseArray<(parent: ViewGroup) -> ViewBinding> by lazy { SparseArray() }
-    private val footerItems: SparseArray<(parent: ViewGroup) -> ViewBinding> by lazy { SparseArray() }
+    private val headerItems: MutableList<(parent: ViewGroup) -> ViewBinding> = mutableListOf()
+    private val footerItems: MutableList<(parent: ViewGroup) -> ViewBinding> = mutableListOf()
+
+    // 每个 Adapter 实例独占自己的 Handler，避免多个列表共用静态 Handler 时互相清除回调
+    private val handler = buildMainHandler()
 
     private val items: MutableList<ITEM> = mutableListOf()
 
@@ -58,7 +60,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     fun addHeaderView(header: ((parent: ViewGroup) -> ViewBinding)) {
         kotlin.runCatching {
             val index = headerItems.size
-            headerItems.put(TYPE_HEADER_VIEW + headerItems.size, header)
+            headerItems.add(header)
             notifyItemInserted(index)
         }
     }
@@ -66,30 +68,33 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     @Synchronized
     fun addFooterView(footer: ((parent: ViewGroup) -> ViewBinding)) {
         kotlin.runCatching {
-            val index = getActualItemCount() + footerItems.size
-            footerItems.put(TYPE_FOOTER_VIEW + footerItems.size, footer)
+            val index = getHeaderCount() + getActualItemCount() + footerItems.size
+            footerItems.add(footer)
             notifyItemInserted(index)
         }
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     @Synchronized
     fun removeHeaderView(header: ((parent: ViewGroup) -> ViewBinding)) {
         kotlin.runCatching {
-            val index = headerItems.indexOfValue(header)
+            val index = headerItems.indexOf(header)
             if (index >= 0) {
-                headerItems.remove(index)
-                notifyItemRemoved(index)
+                headerItems.removeAt(index)
+                // header 的 viewType 基于位置计算，移除后需要整体刷新以重建 viewType
+                notifyDataSetChanged()
             }
         }
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     @Synchronized
     fun removeFooterView(footer: ((parent: ViewGroup) -> ViewBinding)) {
         kotlin.runCatching {
-            val index = footerItems.indexOfValue(footer)
+            val index = footerItems.indexOf(footer)
             if (index >= 0) {
-                footerItems.remove(index)
-                notifyItemRemoved(getActualItemCount() + index - 2)
+                footerItems.removeAt(index)
+                notifyDataSetChanged()
             }
         }
     }
@@ -97,12 +102,25 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     private var listVersion = 0L
 
     /**
+     * 使尚未完成的异步 diff 结果失效，防止旧结果覆盖之后同步修改的数据。
+     */
+    private fun invalidatePendingDiff() {
+        listVersion++
+        diffJob?.cancel()
+        diffJob = null
+    }
+
+    /**
      * 默认的差异比较：以 equals 判断同一性与内容。
      * 对 data class / 已实现 equals 的实体能获得增量刷新动画；未实现 equals 时退化为替换，结果仍正确。
      */
     private val defaultItemCallback = object : DiffUtil.ItemCallback<ITEM>() {
         override fun areItemsTheSame(oldItem: ITEM & Any, newItem: ITEM & Any): Boolean = oldItem == newItem
-        override fun areContentsTheSame(oldItem: ITEM & Any, newItem: ITEM & Any): Boolean = oldItem == newItem
+        override fun areContentsTheSame(oldItem: ITEM & Any, newItem: ITEM & Any): Boolean {
+            // 同一实例可能被调用方原地修改，强制视为内容变化以触发重绑
+            if (oldItem === newItem) return false
+            return oldItem == newItem
+        }
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -127,9 +145,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     @Synchronized
     fun setItems(items: List<ITEM>?) {
         if (!isResumed || this.items.isEmpty() || items.isNullOrEmpty()) {
-            listVersion++
-            diffJob?.cancel()
-            diffJob = null
+            invalidatePendingDiff()
             setItemsImmediate(items)
             return
         }
@@ -144,12 +160,12 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     ) {
         kotlin.runCatching {
             if (!isResumed) { //全量标记更新
-                listVersion++
-                diffJob?.cancel()
+                invalidatePendingDiff()
                 setItemsImmediate(items)
                 return@runCatching
             }
             val version = ++listVersion
+            diffJob?.cancel()
             val oldItems = this.items.toList()
             val newItems = items?.toList() ?: emptyList()
             val itemsSize = newItems.size
@@ -191,7 +207,6 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
                     return itemCallback.getChangePayload(oldItem, newItem)
                 }
             }
-            diffJob?.cancel()
             diffJob = Coroutine.async {
                 val diffResult = if (skipDiff) withTimeoutOrNullAsync(500L) {
                     DiffUtil.calculateDiff(callback, itemsSize < 2000)
@@ -203,7 +218,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
                     // 期间若有新的 setItems 调用，丢弃本次过期结果
                     if (version != listVersion) return@post
                     if (diffResult == null) {
-                        setItemsImmediate(items)
+                        setItemsImmediate(newItems)
                         return@post
                     }
                     if (this@RecyclerAdapter.items.isNotEmpty()) {
@@ -222,6 +237,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
         kotlin.runCatching {
             val oldSize = getActualItemCount()
             if (position in 0 until oldSize) {
+                invalidatePendingDiff()
                 this.items[position] = item
                 notifyItemChanged(position + getHeaderCount())
             }
@@ -233,6 +249,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     fun addItem(item: ITEM) {
         kotlin.runCatching {
             val oldSize = getActualItemCount()
+            invalidatePendingDiff()
             if (this.items.add(item)) {
                 notifyItemInserted(oldSize + getHeaderCount())
             }
@@ -243,6 +260,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     @Synchronized
     fun addItems(position: Int, newItems: List<ITEM>) {
         kotlin.runCatching {
+            invalidatePendingDiff()
             if (this.items.addAll(position, newItems)) {
                 notifyItemRangeInserted(position + getHeaderCount(), newItems.size)
             }
@@ -255,6 +273,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     fun addItems(newItems: List<ITEM>) {
         kotlin.runCatching {
             val oldSize = getActualItemCount()
+            invalidatePendingDiff()
             if (this.items.addAll(newItems)) {
                 if (oldSize == 0 && getHeaderCount() == 0) {
                     notifyDataSetChanged()
@@ -269,7 +288,9 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     @Synchronized
     fun removeItem(position: Int) {
         kotlin.runCatching {
-            if (this.items.removeAt(position) != null) {
+            if (position in 0 until getActualItemCount()) {
+                invalidatePendingDiff()
+                this.items.removeAt(position)
                 notifyItemRemoved(position + getHeaderCount())
             }
             onCurrentListChanged()
@@ -279,8 +300,11 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     @Synchronized
     fun removeItem(item: ITEM) {
         kotlin.runCatching {
-            if (this.items.remove(item)) {
-                notifyItemRemoved(this.items.indexOf(item) + getHeaderCount())
+            val index = this.items.indexOf(item)
+            if (index >= 0) {
+                invalidatePendingDiff()
+                this.items.removeAt(index)
+                notifyItemRemoved(index + getHeaderCount())
             }
             onCurrentListChanged()
         }
@@ -290,10 +314,11 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     @Synchronized
     fun removeItems(items: List<ITEM>) {
         kotlin.runCatching {
-            if (this.items.removeAll(items)) {
+            invalidatePendingDiff()
+            if (this.items.removeAll(items.toSet())) {
                 notifyDataSetChanged()
+                onCurrentListChanged()
             }
-            onCurrentListChanged()
         }
     }
 
@@ -302,10 +327,9 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
         kotlin.runCatching {
             val size = getActualItemCount()
             if (oldPosition in 0 until size && newPosition in 0 until size) {
-                val srcPosition = oldPosition + getHeaderCount()
-                val targetPosition = newPosition + getHeaderCount()
-                Collections.swap(this.items, srcPosition, targetPosition)
-                notifyItemMoved(srcPosition, targetPosition)
+                invalidatePendingDiff()
+                Collections.swap(this.items, oldPosition, newPosition)
+                notifyItemMoved(oldPosition + getHeaderCount(), newPosition + getHeaderCount())
             }
             onCurrentListChanged()
         }
@@ -316,10 +340,11 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
         kotlin.runCatching {
             val index = this.items.indexOf(item)
             if (index >= 0) {
+                invalidatePendingDiff()
                 this.items[index] = item
-                notifyItemChanged(index)
+                notifyItemChanged(index + getHeaderCount())
+                onCurrentListChanged()
             }
-            onCurrentListChanged()
         }
     }
 
@@ -351,9 +376,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     @Synchronized
     fun clearItems() {
         kotlin.runCatching {
-            listVersion++
-            diffJob?.cancel()
-            diffJob = null
+            invalidatePendingDiff()
             this.items.clear()
             notifyDataSetChanged()
             onCurrentListChanged()
@@ -404,11 +427,11 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = when {
         viewType < TYPE_HEADER_VIEW + getHeaderCount() -> {
-            ItemViewHolder(headerItems.get(viewType).invoke(parent))
+            ItemViewHolder(headerItems[viewType - TYPE_HEADER_VIEW].invoke(parent))
         }
 
         viewType >= TYPE_FOOTER_VIEW -> {
-            ItemViewHolder(footerItems.get(viewType).invoke(parent))
+            ItemViewHolder(footerItems[viewType - TYPE_FOOTER_VIEW].invoke(parent))
         }
 
         else -> {
@@ -472,10 +495,9 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
         }
     }
 
-    fun upResumed(isResumed : Boolean) {
+    fun upResumed(isResumed: Boolean) {
         if (!isResumed) {
-            diffJob?.cancel()
-            diffJob = null
+            invalidatePendingDiff()
             handler.removeCallbacksAndMessages(null)
         }
         this.isResumed = isResumed
@@ -526,7 +548,6 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     companion object {
         private const val TYPE_HEADER_VIEW = Int.MIN_VALUE
         const val TYPE_FOOTER_VIEW = Int.MAX_VALUE - 999
-        private val handler by lazy { buildMainHandler() }
     }
 
 }

@@ -139,6 +139,8 @@ class App : Application() {
             kotlin.runCatching { SourceHelp.adjustSortNumber() }
             kotlin.runCatching { AppFreezeMonitor.init(this@App) }
             kotlin.runCatching { DispatchersMonitor.init() }
+            // 无条件预热 WebDAV 配置加载，避免未开启进度同步时首个调用方拿到未初始化的状态
+            kotlin.runCatching { AppWebDav.isOk }
             //同步阅读记录
             if (AppConfig.syncBookProgress) {
                 kotlin.runCatching { AppWebDav.downloadAllBookProgress() }

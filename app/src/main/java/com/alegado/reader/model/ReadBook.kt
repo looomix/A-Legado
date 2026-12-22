@@ -241,8 +241,15 @@ object ReadBook : CoroutineScope by MainScope() {
             runCatching { nextTextChapter?.cancelLayout() }
             nextTextChapter = null
         }
-        chapterLoadingJobs.values.forEach { runCatching { it.cancel() } }
-        chapterLoadingJobs.clear()
+        // 只取消非当前章节的加载/排版任务，避免频繁的内存回收通知打断当前章加载
+        val iterator = chapterLoadingJobs.iterator()
+        while (iterator.hasNext()) {
+            val (index, job) = iterator.next()
+            if (index != durChapterIndex) {
+                runCatching { job.cancel() }
+                iterator.remove()
+            }
+        }
     }
 
     fun clearSearchResult() {

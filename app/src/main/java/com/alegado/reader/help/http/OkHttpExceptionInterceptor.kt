@@ -42,12 +42,10 @@ object OkHttpRetryInterceptor : Interceptor {
         val request = chain.request()
         val canRetry = request.method == "GET" || request.method == "HEAD"
         var attempt = 0
-        var lastError: IOException? = null
         while (true) {
             try {
                 return chain.proceed(request)
             } catch (e: IOException) {
-                lastError = e
                 attempt++
                 if (!canRetry || attempt > MAX_RETRY) throw e
                 try {

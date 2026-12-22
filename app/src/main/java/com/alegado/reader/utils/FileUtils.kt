@@ -148,7 +148,7 @@ object FileUtils {
         startDirPath: String,
         excludeDirs: Array<String>? = null, @SortType sortType: Int = BY_NAME_ASC
     ): Array<File> {
-        var excludeDirs1 = excludeDirs
+        val excludeDirs1 = excludeDirs ?: emptyArray()
         val dirList = ArrayList<File>()
         val startDir = File(startDirPath)
         if (!startDir.isDirectory) {
@@ -160,12 +160,9 @@ object FileUtils {
             }
             f.isDirectory
         }) ?: return arrayOf()
-        if (excludeDirs1 == null) {
-            excludeDirs1 = arrayOf()
-        }
         for (dir in dirs) {
             val file = dir.absoluteFile
-            if (!excludeDirs1.contentDeepToString().contains(file.name)) {
+            if (!excludeDirs1.contains(file.name)) {
                 dirList.add(file)
             }
         }
@@ -274,9 +271,9 @@ object FileUtils {
         val file = File(startDirPath)
         return file.listFiles { _, name ->
             //返回当前目录所有以某些扩展名结尾的文件
+            if (allowExtensions == null) return@listFiles true
             val extension = getExtension(name)
-            allowExtensions?.contentDeepToString()?.contains(extension) == true
-                    || allowExtensions == null
+            allowExtensions.contains(extension)
         }
     }
 
@@ -285,7 +282,7 @@ object FileUtils {
      */
     fun listFiles(startDirPath: String, allowExtension: String?): Array<File>? {
         return if (allowExtension == null)
-            listFiles(startDirPath, allowExtension = null)
+            listFiles(startDirPath, filterPattern = null)
         else
             listFiles(startDirPath, arrayOf(allowExtension))
     }
@@ -303,26 +300,24 @@ object FileUtils {
      */
     @JvmOverloads
     fun delete(file: File, deleteRootDir: Boolean = false): Boolean {
-        var result = false
+        if (!file.exists()) return false
         if (file.isFile) {
-            //是文件
-            result = deleteResolveEBUSY(file)
-        } else {
-            //是目录
-            val files = file.listFiles() ?: return false
-            if (files.isEmpty()) {
-                result = deleteRootDir && deleteResolveEBUSY(file)
-            } else {
-                for (f in files) {
-                    delete(f, deleteRootDir)
-                    result = deleteResolveEBUSY(f)
-                }
-            }
-            if (deleteRootDir) {
-                result = deleteResolveEBUSY(file)
+            // 文件：始终删除
+            return deleteResolveEBUSY(file)
+        }
+        if (!file.isDirectory) return false
+        // 目录：先递归删除全部子项，再按需决定是否删除根目录本身
+        val children = file.listFiles() ?: return false
+        var allDeleted = true
+        for (child in children) {
+            if (!delete(child, deleteRootDir = true)) {
+                allDeleted = false
             }
         }
-        return result
+        if (deleteRootDir) {
+            return deleteResolveEBUSY(file) && allDeleted
+        }
+        return allDeleted
     }
 
     /**
@@ -333,8 +328,12 @@ object FileUtils {
         // Before you delete a Directory or File: rename it!
         val to = File(file.absolutePath + System.currentTimeMillis())
 
-        file.renameTo(to)
-        return to.delete()
+        return if (file.renameTo(to)) {
+            to.delete()
+        } else {
+            // rename 失败时直接删除原文件，避免原文件残留
+            file.delete()
+        }
     }
 
     /**

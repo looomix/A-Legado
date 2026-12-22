@@ -59,7 +59,7 @@ object DiagnosticsExport {
     }
 
     private val headerPattern = Regex(
-        "(?i)((?:set-)?cookie|authorization|proxy-authorization|x-auth(?:[a-z-]*)?|token|access[_-]?token|refresh[_-]?token)\\s*[:=]\\s*([^\\r\\n]+)"
+        "(?i)(?<![A-Za-z0-9_-])((?:set-)?cookie|authorization|proxy-authorization|x-auth(?:[a-z-]*)?|token|access[_-]?token|refresh[_-]?token)\\s*:\\s*([^\\r\\n]+)"
     )
     private val paramPattern = Regex(
         "(?i)\\b(password|passwd|pwd|secret|token|access[_-]?key|api[_-]?key|sign)\\s*=\\s*([^&\\s\"']+)"
