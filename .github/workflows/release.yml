@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: '要发布的 tag（如 v3.6.2，需与 version.properties 的 versionName 一致且已存在）'
+        description: '要发布的 tag（如 v3.6.3，需与 version.properties 的 versionName 一致且已存在）'
         required: true
 
 permissions:
