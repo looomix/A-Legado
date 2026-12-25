@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: '要发布的 tag（如 v3.4.1，需已存在）'
+        description: '要发布的 tag（如 v3.6.2，需与 version.properties 的 versionName 一致且已存在）'
         required: true
 
 permissions:
@@ -90,6 +90,17 @@ jobs:
         run: |
           VERSION_NAME=$(grep '^versionName=' version.properties | cut -d= -f2)
           echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: 校验 tag 与 version.properties 一致
+        if: steps.check.outputs.skip == 'false'
+        env:
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          VERSION_NAME: ${{ steps.ver.outputs.name }}
+        run: |
+          if [ "$RELEASE_TAG" != "v$VERSION_NAME" ]; then
+            echo "::error::发布 tag ($RELEASE_TAG) 与 version.properties 的版本 (v$VERSION_NAME) 不一致，请先同步 version.properties 再发版"
+            exit 1
+          fi
 
       - name: 创建 Release 并上传资产
         if: steps.check.outputs.skip == 'false'
