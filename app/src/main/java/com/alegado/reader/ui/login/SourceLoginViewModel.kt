@@ -1,5 +1,7 @@
 package com.alegado.reader.ui.login
 
+import com.alegado.reader.R
+
 import android.app.Application
 import android.content.Intent
 import com.script.rhino.runScriptWithContext
@@ -73,7 +75,7 @@ class SourceLoginViewModel(application: Application) : BaseViewModel(application
             if (it != null) {
                 success.invoke(it)
             } else {
-                context.toastOnUi("未找到书源")
+                context.toastOnUi(R.string.hc_book_source_not_found)
             }
         }.onError {
             error.invoke()

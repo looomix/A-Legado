@@ -21,12 +21,24 @@ static def releaseTime() {
 // 版本号唯一来源：根目录 version.properties
 def versionProps = new Properties()
 def versionPropsFile = rootProject.file('version.properties')
-if (versionPropsFile.exists()) {
-    versionPropsFile.withInputStream { versionProps.load(it) }
+if (!versionPropsFile.exists()) {
+    throw new GradleException("缺少 version.properties，无法确定应用版本号")
 }
-def name = versionProps.getProperty('appName', 'A-Legado')
-def version = versionProps.getProperty('versionName', '3.3')
-def appVersionCode = versionProps.getProperty('versionCode', '1').toInteger()
+versionPropsFile.withInputStream { versionProps.load(it) }
+def name = versionProps.getProperty('appName')?.trim()
+def version = versionProps.getProperty('versionName')?.trim()
+if (!name || !version || !(version ==~ /\d+\.\d+\.\d+/)) {
+    throw new GradleException("version.properties 中 appName/versionName 缺失或格式不正确: versionName=$version")
+}
+def versionParts = version.split('\\.').collect { it as int }
+def appVersionCode = versionProps.getProperty('versionCode')?.trim()?.toInteger()
+if (appVersionCode == null || appVersionCode <= 0) {
+    throw new GradleException("version.properties 中 versionCode 缺失或非法")
+}
+def expectedVersionCode = versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
+if (appVersionCode != expectedVersionCode) {
+    throw new GradleException("version.properties 中 versionCode=$appVersionCode 与 versionName=$version 不匹配（应为 $expectedVersionCode）")
+}
 
 static def gitCommitCount() {
     try {
@@ -114,9 +126,7 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro', 'cronet-proguard-rules.pro'
         }
         debug {
-            if (hasSigning) {
-                signingConfig signingConfigs.myConfig
-            }
+            //debug 始终使用系统调试签名，避免与正式签名混用导致覆盖安装冲突
             manifestPlaceholders.put("app_name", "@string/app_name")
 
             applicationIdSuffix '.debug'

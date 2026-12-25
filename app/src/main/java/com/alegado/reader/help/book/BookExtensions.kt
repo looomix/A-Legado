@@ -2,6 +2,8 @@
 
 package com.alegado.reader.help.book
 
+import com.alegado.reader.R
+
 import android.net.Uri
 import androidx.core.net.toUri
 import com.script.buildScriptBindings
@@ -137,7 +139,7 @@ fun Book.getLocalUri(): Uri {
         val treeUri = defaultBookDir.toUri()
         val treeFileDoc = FileDoc.fromUri(treeUri, true)
         if (!treeFileDoc.exists()) {
-            appCtx.toastOnUi("书籍保存目录失效，请重新设置！")
+            appCtx.toastOnUi(R.string.hc_book_dir_invalid)
         } else {
             val fileDoc = treeFileDoc.find(originName, 5, 100)
             if (fileDoc != null) {

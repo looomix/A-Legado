@@ -47,11 +47,29 @@ abstract class BaseService : LifecycleService() {
         LogUtils.d(simpleName) {
             "onStartCommand $intent ${intent?.toUri(0)}"
         }
+        //系统重建服务时 intent 为空，直接结束，避免空指针和无效常驻
+        if (intent == null) {
+            //服务此前可能由 startForegroundService 拉起，先用最小通知进入前台再停止，避免前台服务超时异常
+            if (!isForeground) {
+                val notification = androidx.core.app.NotificationCompat.Builder(
+                    this,
+                    com.alegado.reader.constant.AppConst.channelIdDownload
+                )
+                    .setSmallIcon(R.drawable.ic_download)
+                    .setContentTitle(getString(R.string.app_name))
+                    .setOngoing(true)
+                    .build()
+                startForeground(com.alegado.reader.constant.NotificationId.BaseServiceGuard, notification)
+                isForeground = true
+            }
+            stopSelf()
+            return START_NOT_STICKY
+        }
         if (!isForeground) {
             startForegroundNotification()
             isForeground = true
         }
-        return super.onStartCommand(intent, flags, startId)
+        return START_NOT_STICKY
     }
 
     @CallSuper
@@ -90,6 +108,9 @@ abstract class BaseService : LifecycleService() {
      * 检测通知权限和后台权限
      */
     private fun checkPermission() {
+        //每次进程内只在首个服务创建时请求一次，避免多个服务重复弹权限框
+        if (permissionRequested) return
+        permissionRequested = true
         PermissionsCompat.Builder()
             .addPermissions(Permissions.POST_NOTIFICATIONS)
             .rationale(R.string.notification_permission_rationale)
@@ -114,5 +135,10 @@ abstract class BaseService : LifecycleService() {
             .addPermissions(Permissions.SYSTEM_ALERT_WINDOW)
             .rationale(R.string.float_permission_rationale)
             .request()
+    }
+
+    companion object {
+        @Volatile
+        private var permissionRequested = false
     }
 }

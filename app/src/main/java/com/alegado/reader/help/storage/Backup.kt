@@ -46,7 +46,7 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 import androidx.core.content.edit
 import com.alegado.reader.model.VideoPlay.VIDEO_PREF_NAME
-import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.CancellationException
 
 /**
  * 备份
@@ -72,6 +72,8 @@ object Backup {
             "rssStar.json",
             "replaceRule.json",
             "readRecord.json",
+            "readDailyRecord.json",
+            "readNote.json",
             "searchHistory.json",
             "sourceSub.json",
             "txtTocRule.json",
@@ -119,7 +121,9 @@ object Backup {
                     }
                 }
             }.onError {
+                if (it is CancellationException) return@onError
                 AppLog.put("自动备份失败\n${it.localizedMessage}")
+                LocalConfig.markBackupFailed(it.localizedMessage ?: it.javaClass.simpleName)
             }
         }
     }
@@ -127,14 +131,21 @@ object Backup {
     suspend fun backupLocked(context: Context, path: String?) {
         mutex.withLock {
             withContext(IO) {
-                backup(context, path)
+                try {
+                    backup(context, path)
+                } catch (e: CancellationException) {
+                    //用户主动取消不算备份失败
+                    throw e
+                } catch (e: Throwable) {
+                    LocalConfig.markBackupFailed(e.localizedMessage ?: e.javaClass.simpleName)
+                    throw e
+                }
             }
         }
     }
 
     private suspend fun backup(context: Context, path: String?) {
         LogUtils.d(TAG, "开始备份 path:$path")
-        LocalConfig.lastBackup = System.currentTimeMillis()
         val aes = BackupAES()
         FileUtils.delete(backupPath)
         writeListToJson(appDb.bookDao.all, "bookshelf.json", backupPath)
@@ -222,10 +233,10 @@ object Backup {
         }
         currentCoroutineContext().ensureActive()
         val zipFileName = getNowZipFileName()
-        val paths = arrayListOf(*backupFileNames)
-        for (i in 0 until paths.size) {
-            paths[i] = backupPath + File.separator + paths[i]
-        }
+        // 空列表不会写入文件，仅打包实际存在的文件，避免 zip 因缺少条目失败
+        val paths = backupFileNames
+            .map { backupPath + File.separator + it }
+            .filter { File(it).exists() }
         FileUtils.delete(zipFilePath)
         FileUtils.delete(zipFilePath.replace("tmp_", ""))
         val backupFileName = if (AppConfig.onlyLatestBackup) {
@@ -236,33 +247,44 @@ object Backup {
         // 原子写入：先写临时文件，校验成功后再重命名为正式备份包，避免中途失败留下损坏的 zip
         val tmpZipPath = "$zipFilePath.tmp"
         FileUtils.delete(tmpZipPath)
-        if (ZipUtils.zipFiles(paths, tmpZipPath) && File(tmpZipPath).let { it.exists() && it.length() > 0 }) {
-            FileUtils.delete(zipFilePath)
-            if (!File(tmpZipPath).renameTo(File(zipFilePath))) {
-                FileUtils.delete(zipFilePath)
-                FileInputStream(tmpZipPath).use { input ->
-                    FileOutputStream(zipFilePath).use { output -> input.copyTo(output) }
-                }
-            }
+        val zipSuccess = ZipUtils.zipFiles(paths, tmpZipPath) &&
+            File(tmpZipPath).let { it.exists() && it.length() > 0 }
+        if (!zipSuccess) {
             FileUtils.delete(tmpZipPath)
-            when {
-                path.isNullOrBlank() -> {
-                    copyBackup(context.getExternalFilesDir(null)!!, backupFileName)
-                }
-
-                path.isContentScheme() -> {
-                    copyBackup(context, path.toUri(), backupFileName)
-                }
-
-                else -> {
-                    copyBackup(File(path), backupFileName)
-                }
+            FileUtils.delete(backupPath)
+            throw NoStackTraceException("打包备份文件失败")
+        }
+        FileUtils.delete(zipFilePath)
+        if (!File(tmpZipPath).renameTo(File(zipFilePath))) {
+            FileUtils.delete(zipFilePath)
+            FileInputStream(tmpZipPath).use { input ->
+                FileOutputStream(zipFilePath).use { output -> input.copyTo(output) }
             }
-            try {
-                AppWebDav.backUpWebDav(zipFileName)
-            } catch (e: Exception) {
-                AppLog.put("上传备份至webdav失败\n$e", e)
+        }
+        FileUtils.delete(tmpZipPath)
+        when {
+            path.isNullOrBlank() -> {
+                copyBackup(context.getExternalFilesDir(null)!!, backupFileName)
             }
+
+            path.isContentScheme() -> {
+                copyBackup(context, path.toUri(), backupFileName)
+            }
+
+            else -> {
+                copyBackup(File(path), backupFileName)
+            }
+        }
+        try {
+            AppWebDav.backUpWebDav(zipFileName)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            //WebDAV 上传失败必须让本次备份判定为失败，不能静默记为成功
+            AppLog.put("上传备份至webdav失败\n$e", e)
+            FileUtils.delete(backupPath)
+            FileUtils.delete(zipFilePath)
+            throw e
         }
         FileUtils.delete(tmpZipPath)
         FileUtils.delete(backupPath)
@@ -277,6 +299,7 @@ object Backup {
         }.let {
             AppWebDav.upBgs(it.toTypedArray())
         }
+        LocalConfig.markBackupSuccess()
     }
 
     private suspend fun writeListToJson(list: List<Any>, fileName: String, path: String) {

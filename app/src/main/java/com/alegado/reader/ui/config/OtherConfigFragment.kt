@@ -116,7 +116,7 @@ class OtherConfigFragment : PreferenceFragment(),
 
             PreferKey.threadCount -> NumberPickerDialog(requireContext())
                 .setTitle(getString(R.string.threads_num_title))
-                .setMaxValue(999)
+                .setMaxValue(com.alegado.reader.constant.AppConst.MAX_THREAD)
                 .setMinValue(1)
                 .setValue(AppConfig.threadCount)
                 .show {
@@ -186,6 +186,14 @@ class OtherConfigFragment : PreferenceFragment(),
 
             PreferKey.webPort -> {
                 upPreferenceSummary(key, AppConfig.webPort.toString())
+                if (WebService.isRun) {
+                    WebService.stop(requireContext())
+                    WebService.start(requireContext())
+                }
+            }
+
+            PreferKey.webAllowLan -> {
+                //监听地址变化需要重启 Web 服务才能生效
                 if (WebService.isRun) {
                     WebService.stop(requireContext())
                     WebService.start(requireContext())

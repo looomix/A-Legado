@@ -274,7 +274,7 @@ class ReadBookViewModel(application: Application) : BaseViewModel(application) {
             } else if (progress.durChapterIndex < book.simulatedTotalChapterNum()) {
                 ReadBook.setProgress(progress)
                 AppLog.put("自动同步阅读进度成功《${book.name}》 ${progress.durChapterTitle}")
-                context.toastOnUi("已同步最新阅读进度")
+                context.toastOnUi(R.string.hc_read_progress_synced)
             }
         }
     }
@@ -344,7 +344,7 @@ class ReadBookViewModel(application: Application) : BaseViewModel(application) {
                 ReadBook.upMsg(null)
             }.catch {
                 AppLog.put("自动换源失败\n${it.localizedMessage}", it)
-                context.toastOnUi("自动换源失败\n${it.localizedMessage}")
+                context.toastOnUi(context.getString(R.string.hc_auto_change_source_failed, it.localizedMessage.orEmpty()))
             }.collect()
         }
     }
@@ -558,7 +558,7 @@ class ReadBookViewModel(application: Application) : BaseViewModel(application) {
             }
         }.onError {
             AppLog.put("保存图片出错\n${it.localizedMessage}", it)
-            context.toastOnUi("保存图片出错\n${it.localizedMessage}")
+            context.toastOnUi(context.getString(R.string.hc_save_picture_failed, it.localizedMessage.orEmpty()))
         }
     }
 

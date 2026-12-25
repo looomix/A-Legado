@@ -521,7 +521,7 @@ class ReadMenu @JvmOverloads constructor(
                         if (confirmSkipToChapter) {
                             callBack.skipToChapter(seekBar.progress)
                         } else {
-                            context.alert("章节跳转确认", "确定要跳转章节吗？") {
+                            context.alert(context.getString(R.string.hc_jump_chapter_title), context.getString(R.string.hc_jump_chapter_message)) {
                                 yesButton {
                                     confirmSkipToChapter = true
                                     callBack.skipToChapter(seekBar.progress)

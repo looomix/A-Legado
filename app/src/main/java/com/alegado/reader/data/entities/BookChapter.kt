@@ -1,5 +1,7 @@
 package com.alegado.reader.data.entities
 
+import com.alegado.reader.R
+
 import android.os.Parcelable
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -160,7 +162,7 @@ data class BookChapter(
                         return@run
                     } catch (e: Exception) {
                         AppLog.put("${item.name}替换出错\n替换内容\n${displayTitle}", e)
-                        appCtx.toastOnUi("${item.name}替换出错")
+                        appCtx.toastOnUi(appCtx.getString(R.string.hc_replace_failed, item.name))
                     }
                 }
             }

@@ -587,9 +587,9 @@ class BottomWebViewDialog() : BottomSheetDialogFragment(R.layout.dialog_web_view
             uri.writeBytes(requireContext(), fileName, byteArray)
         }.onError {
             ACache.get().remove(imagePathKey)
-            context?.toastOnUi("保存图片失败:${it.localizedMessage}")
+            context?.toastOnUi(getString(R.string.hc_save_image_failed, it.localizedMessage.orEmpty()))
         }.onSuccess {
-            context?.toastOnUi("保存成功")
+            context?.toastOnUi(R.string.hc_save_success)
         }
     }
 

@@ -1,5 +1,7 @@
 package com.alegado.reader.ui.code
 
+import com.alegado.reader.R
+
 import android.app.Application
 import android.content.Intent
 import io.github.rosemoe.sora.langs.textmate.TextMateLanguage
@@ -105,7 +107,7 @@ class CodeEditViewModel(application: Application) : BaseViewModel(application) {
         execute {
             val text = editor.text.toString()
             if (languageName.contains("markdown")) {
-                context.toastOnUi("markdown不需要格式化")
+                context.toastOnUi(R.string.hc_markdown_no_format)
                 return@execute text
             }
             val isHtml = languageName.contains("html")

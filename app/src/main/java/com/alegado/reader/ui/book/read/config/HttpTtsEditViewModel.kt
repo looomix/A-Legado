@@ -1,5 +1,7 @@
 package com.alegado.reader.ui.book.read.config
 
+import com.alegado.reader.R
+
 import android.app.Application
 import android.os.Bundle
 import com.alegado.reader.base.BaseViewModel
@@ -52,7 +54,7 @@ class HttpTtsEditViewModel(app: Application) : BaseViewModel(app) {
     fun importFromClip(onSuccess: (httpTTS: HttpTTS) -> Unit) {
         val text = context.getClipText()
         if (text.isNullOrBlank()) {
-            context.toastOnUi("剪贴板为空")
+            context.toastOnUi(R.string.hc_clipboard_empty)
         } else {
             importSource(text, onSuccess)
         }

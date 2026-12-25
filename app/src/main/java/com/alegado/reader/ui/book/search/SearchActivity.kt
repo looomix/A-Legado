@@ -437,11 +437,11 @@ class SearchActivity : VMBaseActivity<ActivityBookSearchBinding, SearchViewModel
         }
         viewModel.searchFinishLiveData.observe(this) { isEmpty ->
             if (!isEmpty || viewModel.searchScope.isAll()) return@observe
-            alert("搜索结果为空") {
+            alert(getString(R.string.hc_search_empty_title)) {
                 val precisionSearch = appCtx.getPrefBoolean(PreferKey.precisionSearch)
                 val displayScope = viewModel.searchScope.display
                 if (precisionSearch) {
-                    setMessage("${displayScope}分组搜索结果为空，是否关闭精准搜索？")
+                    setMessage(getString(R.string.hc_group_search_empty_accurate, displayScope))
                     yesButton {
                         appCtx.putPrefBoolean(PreferKey.precisionSearch, false)
                         precisionSearchMenuItem?.isChecked = false
@@ -449,7 +449,7 @@ class SearchActivity : VMBaseActivity<ActivityBookSearchBinding, SearchViewModel
                         viewModel.search(searchView.query.toString())
                     }
                 } else {
-                    setMessage("${displayScope}分组搜索结果为空，是否切换到全部分组？")
+                    setMessage(getString(R.string.hc_group_search_empty_switch, displayScope))
                     yesButton {
                         viewModel.searchScope.update("")
                     }

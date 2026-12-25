@@ -8,8 +8,8 @@
 
 ### Web
 
-以下说明假设您的操作在本机进行，且开放端口为1234。  
-如果您要从远程计算机访问[阅读]()，请将`127.0.0.1`替换成手机IP。
+Web 服务默认只监听本机回环地址 `127.0.0.1`，HTTP 端口默认 1122，WebSocket 端口为 HTTP 端口 + 1（默认 1123），可在「其他设置 - 端口」中修改。  
+如需从局域网内其他设备访问，请先在「其他设置」中打开「允许局域网访问」，再将 `127.0.0.1` 替换成手机 IP。
 
 #### 插入单个书源
 
@@ -17,7 +17,7 @@
 格式参考[这个文件](/app/src/main/java/com/alegado/reader/data/entities/BookSource.kt)
 
 ```
-URL = http://127.0.0.1:1234/saveBookSource
+URL = http://127.0.0.1:1122/saveBookSource
 Method = POST
 ```
 
@@ -27,24 +27,24 @@ Method = POST
 格式参考[这个文件](/app/src/main/java/com/alegado/reader/data/entities/BookSource.kt)，**为数组格式**。
 
 ```
-URL = http://127.0.0.1:1234/saveBookSources
-URL = http://127.0.0.1:1234/saveRssSources
+URL = http://127.0.0.1:1122/saveBookSources
+URL = http://127.0.0.1:1122/saveRssSources
 Method = POST
 ```
 
 #### 获取书源
 
 ```
-URL = http://127.0.0.1:1234/getBookSource?url=xxx
-URL = http://127.0.0.1:1234/getRssSource?url=xxx
+URL = http://127.0.0.1:1122/getBookSource?url=xxx
+URL = http://127.0.0.1:1122/getRssSource?url=xxx
 Method = GET
 ``` 
 
 #### 获取所有书源or订阅源
 
 ```
-URL = http://127.0.0.1:1234/getBookSources
-URL = http://127.0.0.1:1234/getRssSources
+URL = http://127.0.0.1:1122/getBookSources
+URL = http://127.0.0.1:1122/getRssSources
 Method = GET
 ```
 
@@ -54,8 +54,8 @@ Method = GET
 格式参考[这个文件](/app/src/main/java/com/alegado/reader/data/entities/BookSource.kt)，**为数组格式**。
 
 ```
-URL = http://127.0.0.1:1234/deleteBookSources
-URL = http://127.0.0.1:1234/deleteRssSources
+URL = http://127.0.0.1:1122/deleteBookSources
+URL = http://127.0.0.1:1122/deleteRssSources
 Method = POST
 ```
 
@@ -64,15 +64,15 @@ Method = POST
 key为书源搜索关键词，tag为源链接
 
 ```
-URL = ws://127.0.0.1:1235/bookSourceDebug
-URL = ws://127.0.0.1:1235/rssSourceDebug
+URL = ws://127.0.0.1:1123/bookSourceDebug
+URL = ws://127.0.0.1:1123/rssSourceDebug
 Message = { key: [String], tag: [String] }
 ```
 
 #### 获取替换规则
 
 ```
-URL = http://127.0.0.1:1234/getReplaceRules
+URL = http://127.0.0.1:1122/getReplaceRules
 Method = GET
 ```
 
@@ -84,14 +84,14 @@ Method = GET
 ##### 删除
 
 ```
-URL = http://127.0.0.1:1234/deleteReplaceRule
+URL = http://127.0.0.1:1122/deleteReplaceRule
 Method = POST
 Body = [ReplaceRule]
 ```
 ##### 插入
 
 ```
-URL = http://127.0.0.1:1234/saveReplaceRule
+URL = http://127.0.0.1:1122/saveReplaceRule
 Method = POST
 Body = [ReplaceRule]
 ```
@@ -101,7 +101,7 @@ Body = [ReplaceRule]
 返回测试文本text替换结果
 
 ```
-URL = http://127.0.0.1:1234/testReplaceRule
+URL = http://127.0.0.1:1122/testReplaceRule
 Method = POST
 Body = { rule: [ReplaceRule], text: [String] }
 ```
@@ -111,7 +111,7 @@ Body = { rule: [ReplaceRule], text: [String] }
 若想获取对应的书籍的目录正文 请先**插入书籍**以启用缓存，如果试读后决定不添加到书籍，请**删除书籍**
 
 ```
-URL = ws://127.0.0.1:1235/searchBook
+URL = ws://127.0.0.1:1123/searchBook
 Message = { key: [String] }
 ```
 
@@ -121,21 +121,21 @@ Message = { key: [String] }
 格式参考[这个文件](/app/src/main/java/com/alegado/reader/data/entities/Book.kt)。
 
 ```
-URL = http://127.0.0.1:1234/saveBook
+URL = http://127.0.0.1:1122/saveBook
 Method = POST
 ```
 
 #### 删除书籍
 
 ```
-URL = http://127.0.0.1:1234/deleteBook
+URL = http://127.0.0.1:1122/deleteBook
 Method = POST
 ```
 
 #### 获取所有书籍
 
 ```
-URL = http://127.0.0.1:1234/getBookshelf
+URL = http://127.0.0.1:1122/getBookshelf
 Method = GET
 ```
 
@@ -144,7 +144,7 @@ Method = GET
 #### 获取书籍章节列表
 
 ```
-URL = http://127.0.0.1:1234/getChapterList?url=xxx
+URL = http://127.0.0.1:1122/getChapterList?url=xxx
 Method = GET
 ```
 
@@ -153,7 +153,7 @@ Method = GET
 #### 获取书籍内容
 
 ```
-URL = http://127.0.0.1:1234/getBookContent?url=xxx&index=1
+URL = http://127.0.0.1:1122/getBookContent?url=xxx&index=1
 Method = GET
 ```
 
@@ -162,14 +162,14 @@ Method = GET
 #### 获取封面
 
 ```
-URL = http://127.0.0.1:1234/cover?path=xxxxx
+URL = http://127.0.0.1:1122/cover?path=xxxxx
 Method = GET
 ```
 
 #### 获取正文图片
 
 ```
-URL = http://127.0.0.1:1234/image?url=${bookUrl}&path=${picUrl}&width=${width}
+URL = http://127.0.0.1:1122/image?url=${bookUrl}&path=${picUrl}&width=${width}
 Method = GET
 ```
 
@@ -179,15 +179,15 @@ Method = GET
 格式参考[这个文件](/app/src/main/java/com/alegado/reader/data/entities/BookProgress.kt)。
 
 ```
-URL = http://127.0.0.1:1234/saveBookProgress
+URL = http://127.0.0.1:1122/saveBookProgress
 Method = POST
 ```
 
 ### [Content Provider](/app/src/main/java/com/alegado/reader/api/ReaderProvider.kt)
 
 
-* 需声明`com.alegado.reader.READ_WRITE`权限
-* `providerHost`为`包名.readerProvider`, 如`com.alegado.reader.release.readerProvider`,不同包的地址不同,防止冲突安装失败
+* 访问方需在 AndroidManifest 中声明 `<uses-permission android:name="com.alegado.reader.READ_WRITE" />`（随 applicationId 变化：正式包为 `com.alegado.reader.READ_WRITE`，调试包为 `com.alegado.reader.debug.READ_WRITE`）；该权限为 `signature` 级别，仅同签名应用可访问
+* `providerHost`为`applicationId.readerProvider`，正式包为 `com.alegado.reader.readerProvider`，调试包为 `com.alegado.reader.debug.readerProvider`
 * 以下出现的`providerHost`请自行替换
 
 #### 插入单个书源or订阅源

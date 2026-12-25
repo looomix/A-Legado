@@ -393,7 +393,7 @@ class ThemeConfigFragment : PreferenceFragment(),
         if (uri.scheme?.lowercase() in listOf("http", "https")) {
             viewLifecycleOwner.lifecycleScope.launch {
                 kotlin.runCatching {
-                    appCtx.toastOnUi("下载背景图片中...")
+                    appCtx.toastOnUi(R.string.hc_downloading_bg)
                     val analyzeUrl = AnalyzeUrl(uri.toString())
                     val url = analyzeUrl.urlNoQuery
                     var file = requireContext().externalFiles
@@ -425,7 +425,7 @@ class ThemeConfigFragment : PreferenceFragment(),
                         success()
                     }
                 }.onSuccess {
-                    appCtx.toastOnUi("设定成功")
+                    appCtx.toastOnUi(R.string.hc_set_success)
                 }.onFailure {
                     appCtx.toastOnUi(it.localizedMessage)
                 }

@@ -344,11 +344,15 @@ fun FileDoc.writeFile(file: File) {
     }
 }
 
-fun FileDoc.delete() {
-    asFile()?.let {
-        FileUtils.delete(it, true)
+/**
+ * 删除文件/目录，返回是否删除成功（本地文件与 SAF 文档都覆盖）
+ */
+fun FileDoc.delete(): Boolean {
+    val file = asFile()
+    if (file != null) {
+        return FileUtils.delete(file, true)
     }
-    asDocumentFile()?.delete()
+    return asDocumentFile()?.delete() ?: false
 }
 
 fun FileDoc.checkWrite(): Boolean {

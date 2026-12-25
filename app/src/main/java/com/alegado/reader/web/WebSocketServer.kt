@@ -4,7 +4,7 @@ import fi.iki.elonen.NanoWSD
 import com.alegado.reader.service.WebService
 import com.alegado.reader.web.socket.*
 
-class WebSocketServer(port: Int) : NanoWSD(port) {
+class WebSocketServer(hostname: String, port: Int) : NanoWSD(hostname, port) {
 
     override fun openWebSocket(handshake: IHTTPSession): WebSocket? {
         WebService.serve()

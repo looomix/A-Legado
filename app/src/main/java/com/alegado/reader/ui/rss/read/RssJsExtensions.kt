@@ -1,5 +1,7 @@
 package com.alegado.reader.ui.rss.read
 
+import com.alegado.reader.R
+
 import android.webkit.JavascriptInterface
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -101,14 +103,14 @@ open class RssJsExtensions(
             when (name) {
                 "login" -> {
                     if (activity is SourceLoginActivity) {
-                        activity.toastOnUi("已在登录界面")
+                        activity.toastOnUi(R.string.hc_already_login_page)
                         return@launch
                     }
                     val toSource = origin?.let { o ->
                         appDb.bookSourceDao.getBookSource(o)
                     } ?: source
                     if (toSource.loginUrl.isNullOrBlank()) {
-                        activity.toastOnUi("源未配置登录")
+                        activity.toastOnUi(R.string.hc_source_no_login)
                         return@launch
                     }
                     when (toSource) {

@@ -1,5 +1,7 @@
 package com.alegado.reader.ui.browser
 
+import com.alegado.reader.R
+
 import android.app.Application
 import android.content.Intent
 import android.util.Base64
@@ -96,9 +98,9 @@ class WebViewModel(application: Application) : BaseViewModel(application) {
             } ?: throw Throwable("NULL")
         }.onError {
             ACache.get().remove(imagePathKey)
-            context.toastOnUi("保存图片失败:${it.localizedMessage}")
+            context.toastOnUi(context.getString(R.string.hc_save_image_failed, it.localizedMessage.orEmpty()))
         }.onSuccess {
-            context.toastOnUi("保存成功")
+            context.toastOnUi(R.string.hc_save_success)
         }
     }
 

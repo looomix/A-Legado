@@ -289,6 +289,8 @@ class MainViewModel(application: Application) : BaseViewModel(application) {
     fun restoreWebDav(name: String) {
         execute {
             AppWebDav.restoreWebDav(name)
+        }.onError {
+            AppLog.put("启动时恢复WebDav备份失败\n${it.localizedMessage}", it)
         }
     }
 

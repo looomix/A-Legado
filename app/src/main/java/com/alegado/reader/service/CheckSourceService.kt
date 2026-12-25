@@ -68,8 +68,11 @@ class CheckSourceService : BaseService() {
     @Volatile
     private var failedResult: List<CheckSource.CheckFailedSource> = emptyList()
 
+    @Volatile
+    private var cancelled = false
+
     private val notificationBuilder by lazy {
-        NotificationCompat.Builder(this, AppConst.channelIdReadAloud)
+        NotificationCompat.Builder(this, AppConst.channelIdCheckSource)
             .setSmallIcon(R.drawable.ic_network_check)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -92,7 +95,13 @@ class CheckSourceService : BaseService() {
             }
 
             IntentAction.resume -> upNotification()
-            IntentAction.stop -> stopSelf()
+            IntentAction.stop -> {
+                //主动取消:终止校验并标记结果无效,避免取消后仍弹失败列表/自动筛选
+                cancelled = true
+                checkJob?.cancel()
+                CheckSource.markCancelled()
+                stopSelf()
+            }
         }
         return super.onStartCommand(intent, flags, startId)
     }
@@ -102,6 +111,10 @@ class CheckSourceService : BaseService() {
         CheckSource.isChecking = false
         Debug.finishChecking()
         searchCoroutine.close()
+        if (cancelled) {
+            failedResult = emptyList()
+            CheckSource.markCancelled()
+        }
         //交给界面决定是否删除校验失败的书源
         CheckSource.putFailedSources(failedResult)
         postEvent(EventBus.CHECK_SOURCE_DONE, 0)
@@ -110,9 +123,11 @@ class CheckSourceService : BaseService() {
 
     private fun check(ids: List<String>) {
         if (checkJob?.isActive == true) {
-            toastOnUi("已有书源在校验,等完成后再试")
+            toastOnUi(R.string.check_source_running)
             return
         }
+        cancelled = false
+        CheckSource.clearCancelled()
         checkJob = lifecycleScope.launch(searchCoroutine) {
             flow {
                 for (origin in ids) {
@@ -154,7 +169,12 @@ class CheckSourceService : BaseService() {
                 }
             }.onCompletion {
                 CheckSource.isChecking = false
-                failedResult = failedSources.toList()
+                if (cancelled) {
+                    CheckSource.markCancelled()
+                    failedResult = emptyList()
+                } else {
+                    failedResult = failedSources.toList()
+                }
                 stopSelf()
             }.collect()
         }
@@ -188,7 +208,9 @@ class CheckSourceService : BaseService() {
         return kotlin.runCatching {
             withTimeout(2000) {
                 val url = URI(domain.substringBefore("#"))
-                val port = url.port.takeIf { it > 0 } ?: 80
+                //端口未显式指定时按协议选择默认端口,https 为 443,其余为 80
+                val port = url.port.takeIf { it > 0 }
+                    ?: if (url.scheme.equals("https", ignoreCase = true)) 443 else 80
                 Socket().use { socket ->
                     socket.connect(InetSocketAddress(url.host, port), 1600)
                     true

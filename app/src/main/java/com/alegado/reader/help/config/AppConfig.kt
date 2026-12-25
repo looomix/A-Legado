@@ -1,5 +1,7 @@
 package com.alegado.reader.help.config
 
+import com.alegado.reader.R
+
 import android.content.SharedPreferences
 import android.os.Build
 import com.alegado.reader.BuildConfig
@@ -315,9 +317,10 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
         }
 
     var threadCount: Int
-        get() = appCtx.getPrefInt(PreferKey.threadCount, 32)
+        get() = appCtx.getPrefInt(PreferKey.threadCount, com.alegado.reader.constant.AppConst.MAX_THREAD).coerceIn(1, com.alegado.reader.constant.AppConst.MAX_THREAD)
         set(value) {
-            appCtx.putPrefInt(PreferKey.threadCount, value)
+            //统一限制线程数在安全范围内,防止过大导致卡顿或过小无法工作
+            appCtx.putPrefInt(PreferKey.threadCount, value.coerceIn(1, com.alegado.reader.constant.AppConst.MAX_THREAD))
         }
 
     var remoteServerId: Long
@@ -578,7 +581,6 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
 
     val defaultHomePage get() = appCtx.getPrefString(PreferKey.defaultHomePage, "bookshelf")
 
-    val updateToVariant get() = appCtx.getPrefString(PreferKey.updateToVariant, "default_version")
 
     val streamReadAloudAudio get() = appCtx.getPrefBoolean(PreferKey.streamReadAloudAudio, false)
 
@@ -699,7 +701,7 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
             * clickActionBL * clickActionBC * clickActionBR != 0
         ) {
             appCtx.putPrefInt(PreferKey.clickActionMC, 0)
-            appCtx.toastOnUi("当前没有配置菜单区域,自动恢复中间区域为菜单.")
+            appCtx.toastOnUi(R.string.hc_menu_area_restore)
         }
     }
 

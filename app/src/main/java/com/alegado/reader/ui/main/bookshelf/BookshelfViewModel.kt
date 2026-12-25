@@ -112,7 +112,7 @@ class BookshelfViewModel(application: Application) : BaseViewModel(application) 
             if (successCount > 0) {
                 context.toastOnUi(R.string.success)
             } else {
-                context.toastOnUi("添加网址失败")
+                context.toastOnUi(R.string.hc_add_url_failed)
             }
         }.onError {
             AppLog.put("添加网址出错\n${it.localizedMessage}", it, true)
@@ -146,7 +146,7 @@ class BookshelfViewModel(application: Application) : BaseViewModel(application) 
         }.onSuccess {
             success(it)
         }.onError {
-            context.toastOnUi("导出书籍出错\n${it.localizedMessage}")
+            context.toastOnUi(context.getString(R.string.hc_export_books_failed, it.localizedMessage.orEmpty()))
         }
     }
 

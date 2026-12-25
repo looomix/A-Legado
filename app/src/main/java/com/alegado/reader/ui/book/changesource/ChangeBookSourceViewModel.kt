@@ -1,5 +1,7 @@
 package com.alegado.reader.ui.book.changesource
 
+import com.alegado.reader.R
+
 import android.app.Application
 import android.os.Bundle
 import androidx.annotation.CallSuper
@@ -549,7 +551,7 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
         }.onSuccess {
             onSuccess.invoke(it.first, it.second, it.third)
         }.onError {
-            context.toastOnUi("自动换源失败\n${it.localizedMessage}")
+            context.toastOnUi(context.getString(R.string.hc_auto_change_source_failed, it.localizedMessage.orEmpty()))
         }
     }
 

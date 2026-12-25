@@ -71,7 +71,8 @@ class AboutFragment : PreferenceFragmentCompat() {
             "license" -> showMdFile(getString(R.string.license), "LICENSE.md")
             "disclaimer" -> showMdFile(getString(R.string.disclaimer), "disclaimer.md")
             "privacyPolicy" -> showMdFile(getString(R.string.privacy_policy), "privacyPolicy.md")
-            "gzGzh" -> requireContext().sendToClip(getString(R.string.alegado_gzh))
+            // 复制项目发布页地址，避免复制占位文本
+            "gzGzh" -> requireContext().sendToClip(getString(R.string.official_releases_url))
             "crashLog" -> showDialogFragment<CrashLogsDialog>()
             "saveLog" -> saveLog()
             "createHeapDump" -> createHeapDump()
@@ -97,7 +98,7 @@ class AboutFragment : PreferenceFragmentCompat() {
      */
     private fun checkUpdate() {
         waitDialog.show()
-        AppUpdate.giteeUpdate.run {
+        AppUpdate.gitHubUpdate.run {
             check(viewLifecycleOwner.lifecycleScope)
                 .onSuccess {
                     showDialogFragment(
@@ -115,17 +116,17 @@ class AboutFragment : PreferenceFragmentCompat() {
     private fun saveLog() {
         Coroutine.async {
             val backupPath = AppConfig.backupPath ?: let {
-                appCtx.toastOnUi("未设置备份目录")
+                appCtx.toastOnUi(R.string.about_no_backup_dir)
                 return@async
             }
             if (!AppConfig.recordLog) {
-                appCtx.toastOnUi("未开启日志记录，请去其他设置里打开记录日志")
+                appCtx.toastOnUi(R.string.about_log_disabled)
                 delay(3000)
             }
             val doc = FileDoc.fromUri(Uri.parse(backupPath), true)
             copyLogs(doc)
             copyHeapDump(doc)
-            appCtx.toastOnUi("已保存至备份目录")
+            appCtx.toastOnUi(R.string.about_saved_to_backup)
         }.onError {
             AppLog.put("保存日志出错\n${it.localizedMessage}", it, true)
         }
@@ -134,21 +135,21 @@ class AboutFragment : PreferenceFragmentCompat() {
     private fun createHeapDump() {
         Coroutine.async {
             val backupPath = AppConfig.backupPath ?: let {
-                appCtx.toastOnUi("未设置备份目录")
+                appCtx.toastOnUi(R.string.about_no_backup_dir)
                 return@async
             }
             if (!AppConfig.recordHeapDump) {
-                appCtx.toastOnUi("未开启堆转储记录，请去其他设置里打开记录堆转储")
+                appCtx.toastOnUi(R.string.about_heap_disabled)
                 delay(3000)
             }
-            appCtx.toastOnUi("开始创建堆转储")
+            appCtx.toastOnUi(R.string.about_heap_start)
             System.gc()
             CrashHandler.doHeapDump(true)
             val doc = FileDoc.fromUri(Uri.parse(backupPath), true)
             if (!copyHeapDump(doc)) {
-                appCtx.toastOnUi("未找到堆转储文件")
+                appCtx.toastOnUi(R.string.about_heap_not_found)
             } else {
-                appCtx.toastOnUi("已保存至备份目录")
+                appCtx.toastOnUi(R.string.about_saved_to_backup)
             }
         }.onError {
             AppLog.put("保存堆转储失败\n${it.localizedMessage}", it)

@@ -133,11 +133,11 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
         lifecycleScope.launch {
             //隐私协议
             if (!privacyPolicy()) return@launch
-            //版本更新
-            upVersion()
-            //设置本地密码
-            setLocalPassword()
+            //版本更新日志、本地密码、崩溃提示互不阻塞，避免首次启动连续弹窗卡住后续初始化
+            launch { upVersion() }
+            launch { setLocalPassword() }
             notifyAppCrash()
+            notifyBackupFailure()
             //备份同步
             backupSync()
             //设置回调
@@ -246,7 +246,7 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
         if (LocalConfig.versionCode == appInfo.versionCode) {
             if (AppConfig.autoUpdateVariant) {
                 if (LocalConfig.lastCheckUpdate + 24.hours.inWholeMilliseconds < System.currentTimeMillis()) {
-                    AppUpdate.giteeUpdate.check(lifecycleScope)
+                    AppUpdate.gitHubUpdate.check(lifecycleScope)
                         .onSuccess {
                             showDialogFragment(
                                 UpdateDialog(it)
@@ -260,12 +260,7 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
         }
         LocalConfig.versionCode = appInfo.versionCode
         if (LocalConfig.isFirstOpenApp) {
-            val help = String(assets.open("web/help/md/appHelp.md").readBytes())
-            val dialog = TextDialog(getString(R.string.help), help, TextDialog.Mode.MD)
-            dialog.setOnDismissListener {
-                block.resume(null)
-            }
-            showDialogFragment(dialog)
+            block.resume(null)
         } else if (!BuildConfig.DEBUG) {
             val log = String(assets.open("updateLog.md").readBytes())
             val dialog = TextDialog(getString(R.string.update_log), log, TextDialog.Mode.MD)
@@ -294,6 +289,10 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
                 editTextBinding.root
             }
             onDismiss {
+                //直接关闭/返回键关闭时也视为本次不设置密码，避免下次启动重复弹窗
+                if (LocalConfig.password == null) {
+                    LocalConfig.password = ""
+                }
                 block.resume(null)
             }
             okButton {
@@ -302,6 +301,32 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
             cancelButton {
                 LocalConfig.password = ""
             }
+        }
+    }
+
+    /**
+     * 上次自动备份失败且尚未提醒时，启动弹一次提示
+     */
+    private fun notifyBackupFailure() {
+        if (LocalConfig.lastBackupSuccess || LocalConfig.lastBackupFailureNotified) {
+            return
+        }
+        LocalConfig.lastBackupFailureNotified = true
+        alert(
+            getString(R.string.backup_failed_title),
+            getString(R.string.backup_failed_startup_message, LocalConfig.lastBackupError.orEmpty())
+        ) {
+            positiveButton(R.string.backup) {
+                Coroutine.async {
+                    Backup.backupLocked(this@MainActivity, AppConfig.backupPath)
+                }.onSuccess {
+                    toastOnUi(R.string.backup_success)
+                }.onError { e ->
+                    if (e is kotlinx.coroutines.CancellationException) return@onError
+                    toastOnUi(getString(R.string.backup_fail, e.localizedMessage.orEmpty()))
+                }
+            }
+            negativeButton(R.string.ignore)
         }
     }
 
@@ -339,10 +364,11 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
             val lastBackupFile =
                 withContext(IO) { AppWebDav.lastBackUp().getOrNull() } ?: return@launch
             if (lastBackupFile.lastModify - LocalConfig.lastBackup > DateUtils.MINUTE_IN_MILLIS) {
-                LocalConfig.lastBackup = lastBackupFile.lastModify
                 alert(R.string.restore, R.string.webdav_after_local_restore_confirm) {
                     cancelButton()
                     okButton {
+                        //确认后再记录时间，取消时不更新，下次启动仍会提示
+                        LocalConfig.lastBackup = lastBackupFile.lastModify
                         viewModel.restoreWebDav(lastBackupFile.displayName)
                     }
                 }

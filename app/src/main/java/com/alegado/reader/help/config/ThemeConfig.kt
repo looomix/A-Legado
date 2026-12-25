@@ -116,7 +116,7 @@ object ThemeConfig {
             val fileRoot = context.externalFiles
             val filePath = FileUtils.getPath(fileRoot, preferenceKey, name)
             if (!FileUtils.exist(filePath)) {
-                appCtx.toastOnUi("未缓存在线背景图\n请重新应用主题")
+                appCtx.toastOnUi(R.string.hc_bg_not_cached)
                 return null
             }
             path = filePath
@@ -251,7 +251,7 @@ object ThemeConfig {
                 }
                 val fileImg = File(fileFold, name)
                 if (!fileImg.exists()) {
-                    appCtx.toastOnUi("下载背景图片中...")
+                    appCtx.toastOnUi(R.string.hc_downloading_bg)
                     Coroutine.async {
                         kotlin.runCatching {
                             val res = okHttpClient.newCallResponse(0) {
@@ -263,7 +263,7 @@ object ThemeConfig {
                                 }
                             }
                         }.onSuccess {
-                            appCtx.toastOnUi("背景图下载成功\n请重新应用主题")
+                            appCtx.toastOnUi(R.string.hc_bg_downloaded)
                         }.onFailure {
                             appCtx.toastOnUi(it.localizedMessage)
                         }

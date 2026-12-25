@@ -102,8 +102,21 @@ class ImportBookActivity : BaseImportBookActivity<ImportBookViewModel>(),
 
     override fun onMenuItemClick(item: MenuItem?): Boolean {
         when (item?.itemId) {
-            R.id.menu_del_selection -> viewModel.deleteDoc(adapter.selected) {
-                adapter.removeSelection()
+            R.id.menu_del_selection -> {
+                val count = adapter.selected.size
+                if (count == 0) return true
+                //真实删除本地文件，先二次确认
+                alert(
+                    getString(R.string.delete_local_file_title),
+                    getString(R.string.delete_local_file_message, count)
+                ) {
+                    positiveButton(R.string.delete) {
+                        viewModel.deleteDoc(adapter.selected) {
+                            adapter.removeSelection()
+                        }
+                    }
+                    negativeButton(R.string.cancel)
+                }
             }
         }
         return false
@@ -271,7 +284,7 @@ class ImportBookActivity : BaseImportBookActivity<ImportBookViewModel>(),
 
     private fun alertImportFileName() {
         alert(R.string.import_file_name) {
-            setMessage("""使用js处理文件名变量src，将书名作者分别赋值到变量name author""")
+            setMessage(getString(R.string.hc_import_filename_js_help))
             val alertBinding = DialogEditTextBinding.inflate(layoutInflater).apply {
                 editView.hint = "js"
                 editView.setText(AppConfig.bookImportFileName)

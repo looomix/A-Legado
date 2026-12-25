@@ -62,7 +62,7 @@ class ThemeListDialog : BaseDialogFragment(R.layout.dialog_recycler_view),
                     if (ThemeConfig.addConfig(it)) {
                         initData()
                     } else {
-                        toastOnUi("格式不对,添加失败")
+                        toastOnUi(R.string.hc_invalid_format_add_failed)
                     }
                 }
             }

@@ -92,22 +92,31 @@ class WebService : BaseService() {
         networkChangedListener.register()
         networkChangedListener.onNetworkChanged = {
             val addressList = NetworkUtils.getLocalIPAddress()
-            notificationList.clear()
-            if (addressList.any()) {
-                notificationList.addAll(addressList.map { address ->
-                    getString(
-                        R.string.http_ip,
-                        address.hostAddress,
-                        getPort()
-                    )
-                })
-                hostAddress = notificationList.first()
-            } else {
-                hostAddress = getString(R.string.network_connection_unavailable)
-                notificationList.add(hostAddress)
-            }
+            updateAddressNotification(addressList)
             startForegroundNotification()
             postEvent(EventBus.WEB_SERVICE, hostAddress)
+        }
+    }
+
+    /**
+     * 默认仅监听本机回环地址；开启“允许局域网访问”后才监听全部网卡并展示局域网地址
+     */
+    private fun isAllowLan(): Boolean = appCtx.getPrefBoolean(PreferKey.webAllowLan, false)
+
+    private fun updateAddressNotification(addressList: List<java.net.InetAddress>) {
+        notificationList.clear()
+        val allowLan = isAllowLan()
+        if (allowLan && addressList.isNotEmpty()) {
+            notificationList.addAll(addressList.map { address ->
+                getString(R.string.http_ip, address.hostAddress, getPort())
+            })
+            hostAddress = notificationList.first()
+        } else if (allowLan) {
+            hostAddress = getString(R.string.network_connection_unavailable)
+            notificationList.add(hostAddress)
+        } else {
+            hostAddress = getString(R.string.http_ip, "127.0.0.1", getPort())
+            notificationList.add(hostAddress)
         }
     }
 
@@ -152,22 +161,17 @@ class WebService : BaseService() {
             webSocketServer?.stop()
         }
         val addressList = NetworkUtils.getLocalIPAddress()
-        if (addressList.any()) {
+        val allowLan = isAllowLan()
+        //仅本机模式绑定 127.0.0.1，不依赖局域网地址；开启局域网访问时才要求设备有可用 IP
+        if (!allowLan || addressList.isNotEmpty()) {
             val port = getPort()
-            httpServer = HttpServer(port)
-            webSocketServer = WebSocketServer(port + 1)
+            val host = if (allowLan) "0.0.0.0" else "127.0.0.1"
+            httpServer = HttpServer(host, port)
+            webSocketServer = WebSocketServer(host, port + 1)
             try {
                 httpServer?.start()
                 webSocketServer?.start(1000 * 30) // 通信超时设置
-                notificationList.clear()
-                notificationList.addAll(addressList.map { address ->
-                    getString(
-                        R.string.http_ip,
-                        address.hostAddress,
-                        getPort()
-                    )
-                })
-                hostAddress = notificationList.first()
+                updateAddressNotification(addressList)
                 isRun = true
                 postEvent(EventBus.WEB_SERVICE, hostAddress)
                 startForegroundNotification()

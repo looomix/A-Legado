@@ -1,5 +1,7 @@
 package com.alegado.reader.ui.book.import.remote
 
+import com.alegado.reader.R
+
 import android.app.Application
 import com.alegado.reader.base.BaseViewModel
 import com.alegado.reader.data.appDb
@@ -34,7 +36,7 @@ class ServerConfigViewModel(application: Application): BaseViewModel(application
         }.onSuccess {
             onSuccess.invoke()
         }.onError {
-            context.toastOnUi("保存出错\n${it.localizedMessage}")
+            context.toastOnUi(context.getString(R.string.hc_save_failed, it.localizedMessage.orEmpty()))
         }
     }
 

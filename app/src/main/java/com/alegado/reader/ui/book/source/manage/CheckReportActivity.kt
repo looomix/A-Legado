@@ -208,6 +208,19 @@ class CheckReportActivity : BaseActivity<ActivityCheckReportBinding>() {
             return
         }
         val urls = selectedUrls.toList()
+        //删除书源不可恢复(仅本次会话内可撤销),先二次确认
+        alert(
+            title = getString(R.string.check_report_delete_confirm_title),
+            message = getString(R.string.check_report_delete_confirm_message, urls.size)
+        ) {
+            positiveButton(R.string.delete) {
+                doDeleteSelected(urls)
+            }
+            negativeButton(R.string.cancel)
+        }
+    }
+
+    private fun doDeleteSelected(urls: List<String>) {
         lifecycleScope.launch {
             val deleted = CheckSource.deleteFailedSources(urls)
             if (deleted.isEmpty()) {
@@ -236,7 +249,7 @@ class CheckReportActivity : BaseActivity<ActivityCheckReportBinding>() {
         undo: suspend () -> Int,
         restoreUrls: List<String>
     ) {
-        toastOnUi(message)
+        //只保留可撤销的 Snackbar，避免 toast 与 Snackbar 重复提示
         Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
             .setAction(R.string.check_failed_undo) {
                 lifecycleScope.launch {

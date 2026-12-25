@@ -388,7 +388,7 @@ fun Context.openFileUri(uri: Uri, type: String? = null) {
     try {
         startActivity(intent)
     } catch (e: Exception) {
-        toastOnUi(e.stackTraceStr)
+        toastOnUi(R.string.open_file_failed)
         e.printOnDebug()
     }
 }

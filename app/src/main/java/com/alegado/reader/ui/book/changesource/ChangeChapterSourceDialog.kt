@@ -91,8 +91,8 @@ class ChangeChapterSourceDialog() : BaseDialogFragment(R.layout.dialog_chapter_c
             val searchGroup = AppConfig.searchGroup
             if (searchGroup.isNotEmpty()) {
                 viewLifecycleOwner.lifecycleScope.launch {
-                    context?.alert("搜索结果为空") {
-                        setMessage("${searchGroup}分组搜索结果为空,是否切换到全部分组")
+                    context?.alert(getString(R.string.hc_search_empty_title)) {
+                        setMessage(getString(R.string.hc_group_search_empty_switch_comma, searchGroup))
                         noButton()
                         yesButton {
                             AppConfig.searchGroup = ""

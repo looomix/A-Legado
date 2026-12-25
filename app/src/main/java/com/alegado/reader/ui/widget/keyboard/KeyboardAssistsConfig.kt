@@ -112,7 +112,7 @@ class KeyboardAssistsConfig(private val callBack: CallBack) : BaseDialogFragment
 
     private fun editKey(keyboardAssist: KeyboardAssist?) {
         alert {
-            setTitle("辅助按键")
+            setTitle(R.string.hc_assist_keys_title)
             val alertBinding = DialogMultipleEditTextBinding.inflate(layoutInflater).apply {
                 layout1.hint = "key"
                 edit1.setText(keyboardAssist?.key)

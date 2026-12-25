@@ -899,7 +899,7 @@ class BookInfoActivity :
         lifecycleScope.launch {
             val source = viewModel.bookSource
             if (source == null) {
-                toastOnUi("书源不存在")
+                toastOnUi(R.string.hc_book_source_not_found)
                 return@launch
             }
             val comment =
@@ -920,7 +920,7 @@ class BookInfoActivity :
         lifecycleScope.launch {
             val source = viewModel.bookSource
             if (source == null) {
-                toastOnUi("书源不存在")
+                toastOnUi(R.string.hc_book_source_not_found)
                 return@launch
             }
             val book = viewModel.getBook() ?: return@launch

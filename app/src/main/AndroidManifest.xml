@@ -21,6 +21,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- 仅允许同签名应用访问 ReaderProvider，防止任意第三方应用读写书源和书籍数据 -->
+    <permission
+        android:name="${applicationId}.READ_WRITE"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="${applicationId}.READ_WRITE" />
 
     <application
         android:name=".App"
@@ -536,6 +541,7 @@
             android:authorities="${applicationId}.readerProvider"
             android:enabled="true"
             android:exported="true"
+            android:permission="${applicationId}.READ_WRITE"
             tools:ignore="ExportedContentProvider" />
         <provider
             android:name="androidx.core.content.FileProvider"

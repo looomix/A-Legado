@@ -35,6 +35,41 @@ by appCtx.getSharedPreferences("local", Context.MODE_PRIVATE) {
             putLong("lastBackup", value)
         }
 
+    /**
+     * 最近一次备份（手动或自动）是否成功
+     */
+    val lastBackupSuccess: Boolean
+        get() = getBoolean("lastBackupSuccess", true)
+
+    val lastBackupError: String?
+        get() = getString("lastBackupError", null)
+
+    /**
+     * 上次备份失败是否已在启动时提醒过
+     */
+    var lastBackupFailureNotified: Boolean
+        get() = getBoolean("lastBackupFailureNotified", false)
+        set(value) {
+            putBoolean("lastBackupFailureNotified", value)
+        }
+
+    fun markBackupSuccess() {
+        lastBackup = System.currentTimeMillis()
+        edit {
+            putBoolean("lastBackupSuccess", true)
+            remove("lastBackupError")
+            putBoolean("lastBackupFailureNotified", false)
+        }
+    }
+
+    fun markBackupFailed(reason: String?) {
+        edit {
+            putBoolean("lastBackupSuccess", false)
+            putString("lastBackupError", reason ?: "")
+            putBoolean("lastBackupFailureNotified", false)
+        }
+    }
+
     var privacyPolicyOk: Boolean
         get() = getBoolean("privacyPolicyOk")
         set(value) {

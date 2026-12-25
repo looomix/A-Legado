@@ -1,5 +1,7 @@
 package com.alegado.reader.ui.book.import.remote
 
+import com.alegado.reader.R
+
 import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import com.alegado.reader.base.BaseViewModel
@@ -107,7 +109,7 @@ class RemoteBookViewModel(application: Application) : BaseViewModel(application)
             remoteBookWebDav = AppWebDav.defaultBookWebDav
                 ?: throw NoStackTraceException("webDav没有配置")
         }.onError {
-            context.toastOnUi("初始化webDav出错:${it.localizedMessage}")
+            context.toastOnUi(context.getString(R.string.hc_webdav_init_failed, it.localizedMessage.orEmpty()))
         }.onSuccess {
             onSuccess.invoke()
         }
@@ -123,7 +125,7 @@ class RemoteBookViewModel(application: Application) : BaseViewModel(application)
             dataCallback?.setItems(bookList)
         }.onError {
             AppLog.put("获取webDav书籍出错\n${it.localizedMessage}", it)
-            context.toastOnUi("获取webDav书籍出错\n${it.localizedMessage}")
+            context.toastOnUi(context.getString(R.string.hc_webdav_books_failed, it.localizedMessage.orEmpty()))
         }.onStart {
             loadCallback.invoke(true)
         }.onFinally {
@@ -147,7 +149,7 @@ class RemoteBookViewModel(application: Application) : BaseViewModel(application)
             }
         }.onError {
             AppLog.put("导入出错\n${it.localizedMessage}", it)
-            context.toastOnUi("导入出错\n${it.localizedMessage}")
+            context.toastOnUi(context.getString(R.string.hc_import_failed, it.localizedMessage.orEmpty()))
             if (it is SecurityException) {
                 permissionDenialLiveData.postValue(1)
             }

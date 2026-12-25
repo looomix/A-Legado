@@ -75,6 +75,12 @@
             app:iconSpaceReserved="false" />
 
         <com.alegado.reader.lib.prefs.Preference
+            android:key="backupStatus"
+            android:selectable="false"
+            android:title="@string/backup_status_title"
+            app:iconSpaceReserved="false" />
+
+        <com.alegado.reader.lib.prefs.Preference
             android:key="web_dav_backup"
             android:summary="@string/backup_summary"
             android:title="@string/backup"

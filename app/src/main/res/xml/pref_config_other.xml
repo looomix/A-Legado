@@ -176,16 +176,6 @@
             android:summary="@string/show_add_to_shelf_alert_summary"
             android:title="@string/show_add_to_shelf_alert_title" />
 
-        <com.alegado.reader.lib.prefs.NameListPreference
-            android:defaultValue="default_version"
-            android:key="updateToVariant"
-            android:summary="@string/update_to_variant_summary"
-            android:title="@string/update_to_variant_title"
-            app:allowDividerAbove="false"
-            app:allowDividerBelow="false"
-            app:entries="@array/default_app_variant"
-            app:entryValues="@array/default_app_variant_value" />
-
         <com.alegado.reader.lib.prefs.SwitchPreference
             android:defaultValue="true"
             android:key="autoUpdateVariant"
@@ -206,6 +196,13 @@
         <com.alegado.reader.lib.prefs.Preference
             android:key="webPort"
             android:title="@string/web_port_title"
+            app:iconSpaceReserved="false" />
+
+        <com.alegado.reader.lib.prefs.SwitchPreference
+            android:defaultValue="false"
+            android:key="webAllowLan"
+            android:summary="@string/web_allow_lan_summary"
+            android:title="@string/web_allow_lan_title"
             app:iconSpaceReserved="false" />
 
         <com.alegado.reader.lib.prefs.Preference

@@ -762,7 +762,7 @@ class SourceLoginDialog : BaseDialogFragment(R.layout.dialog_login, true),
                     }
                 } catch (e: Exception) {
                     AppLog.put("登录出错\n${e.localizedMessage}", e)
-                    context?.toastOnUi("登录出错\n${e.localizedMessage}")
+                    context?.toastOnUi(getString(R.string.hc_login_failed, e.localizedMessage.orEmpty()))
                     e.printOnDebug()
                 }
             }

@@ -71,7 +71,7 @@ class DownloadService : BaseService() {
                 if (completeDownloads.contains(id)) {
                     openDownload(id, downloads[id]?.fileName)
                 } else {
-                    toastOnUi("未完成,下载的文件夹Download")
+                    toastOnUi(R.string.download_not_completed)
                 }
             }
 
@@ -95,7 +95,7 @@ class DownloadService : BaseService() {
             return
         }
         if (downloads.values.any { it.url == url }) {
-            toastOnUi("已在下载列表")
+            toastOnUi(R.string.download_already_exists)
             return
         }
         kotlin.runCatching {
@@ -116,11 +116,14 @@ class DownloadService : BaseService() {
         }.onFailure {
             it.printStackTrace()
             val msg = when (it) {
-                is SecurityException -> "下载出错,没有存储权限"
-                else -> "下载出错,${it.localizedMessage}"
+                is SecurityException -> getString(R.string.download_error_no_permission)
+                else -> getString(R.string.download_error_msg, it.localizedMessage.orEmpty())
             }
             toastOnUi(msg)
             AppLog.put(msg, it)
+            if (downloads.isEmpty()) {
+                stopSelf()
+            }
         }
     }
 
@@ -178,10 +181,13 @@ class DownloadService : BaseService() {
                     cursor.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
                 val fileSizeIndex = cursor.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
                 val statusIndex = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
+                //失败任务在遍历结束后统一清理，避免边遍历边改集合触发每秒重复轮询
+                val failedIds = ArrayList<Long>()
                 do {
                     val id = cursor.getLong(idIndex)
-                    val progress = cursor.getInt(progressIndex)
-                    val max = cursor.getInt(fileSizeIndex)
+                    //大文件进度可能超过 Int 上限，使用 getLong 防止溢出
+                    val progress = cursor.getLong(progressIndex)
+                    val max = cursor.getLong(fileSizeIndex)
                     val status = when (cursor.getInt(statusIndex)) {
                         DownloadManager.STATUS_PAUSED -> getString(R.string.pause)
                         DownloadManager.STATUS_PENDING -> getString(R.string.wait_download)
@@ -191,7 +197,11 @@ class DownloadService : BaseService() {
                             getString(R.string.download_success)
                         }
 
-                        DownloadManager.STATUS_FAILED -> getString(R.string.download_error)
+                        DownloadManager.STATUS_FAILED -> {
+                            failedIds.add(id)
+                            getString(R.string.download_error)
+                        }
+
                         else -> getString(R.string.unknown_state)
                     }
                     downloads[id]?.let { downloadInfo ->
@@ -205,7 +215,17 @@ class DownloadService : BaseService() {
                         )
                     }
                 } while (cursor.moveToNext())
+                failedIds.forEach { id ->
+                    val info = downloads.remove(id)
+                    if (info != null) {
+                        notificationManager.cancel(info.notificationId)
+                        toastOnUi(getString(R.string.download_failed_toast, info.fileName))
+                    }
+                }
             }
+        }
+        if (downloads.isEmpty()) {
+            stopSelf()
         }
     }
 
@@ -216,6 +236,20 @@ class DownloadService : BaseService() {
         kotlin.runCatching {
             downloadManager.getUriForDownloadedFile(downloadId)?.let { uri ->
                 val type = IntentType.from(fileName)
+                //安装 APK 前检查“安装未知应用”权限，未授权时直接跳到本应用的授权页并给出提示
+                if (type == "application/vnd.android.package-archive"
+                    && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O
+                    && !packageManager.canRequestPackageInstalls()
+                ) {
+                    toastOnUi(R.string.install_unknown_source_guide)
+                    startActivity(
+                        Intent(
+                            android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:$packageName")
+                        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                    return
+                }
                 openFileUri(uri, type)
             }
         }.onFailure {
@@ -241,8 +275,8 @@ class DownloadService : BaseService() {
         downloadId: Long,
         notificationId: Int,
         content: String,
-        max: Int,
-        progress: Int,
+        max: Long,
+        progress: Long,
         startTime: Long
     ) {
         val notificationBuilder = NotificationCompat.Builder(this, AppConst.channelIdDownload)
@@ -263,8 +297,11 @@ class DownloadService : BaseService() {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setGroup(groupKey)
             .setWhen(startTime)
-        if (progress < max) {
-            notificationBuilder.setProgress(max, progress, false)
+        if (progress in 0 until max) {
+            //超过 Int 上限时夹取，避免 toInt 溢出成负数
+            val maxInt = max.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            val progressInt = progress.coerceIn(0L, maxInt.toLong()).toInt()
+            notificationBuilder.setProgress(maxInt, progressInt, false)
         }
         notificationManager.notify(notificationId, notificationBuilder.build())
     }

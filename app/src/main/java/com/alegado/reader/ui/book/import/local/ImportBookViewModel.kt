@@ -1,6 +1,7 @@
 package com.alegado.reader.ui.book.import.local
 
 import android.app.Application
+import com.alegado.reader.R
 import com.alegado.reader.base.BaseViewModel
 import com.alegado.reader.constant.AppLog
 import com.alegado.reader.constant.AppPattern.archiveFileRegex
@@ -97,10 +98,10 @@ class ImportBookViewModel(application: Application) : BaseViewModel(application)
             }
             LocalBook.importFiles(fileUris)
         }.onError {
-            context.toastOnUi("添加书架失败，请尝试重新选择文件夹")
+            context.toastOnUi(R.string.add_to_bookshelf_failed)
             AppLog.put("添加书架失败\n${it.localizedMessage}", it)
         }.onSuccess {
-            context.toastOnUi("添加书架成功")
+            context.toastOnUi(R.string.add_to_bookshelf_success)
         }.onFinally {
             finally.invoke()
         }
@@ -108,9 +109,16 @@ class ImportBookViewModel(application: Application) : BaseViewModel(application)
 
     fun deleteDoc(bookList: HashSet<ImportBook>, finally: () -> Unit) {
         execute {
-            bookList.forEach {
-                it.file.delete()
+            val failed = bookList.count { book ->
+                //File.delete() 失败时返回 false 而不是抛异常，两者都要计为失败
+                val deleted = runCatching { book.file.delete() }.getOrDefault(false)
+                !deleted
             }
+            if (failed > 0) {
+                context.toastOnUi(context.getString(R.string.delete_local_file_failed, failed))
+            }
+        }.onError {
+            AppLog.put("删除本地文件失败\n${it.localizedMessage}", it)
         }.onFinally {
             finally.invoke()
         }
@@ -125,9 +133,10 @@ class ImportBookViewModel(application: Application) : BaseViewModel(application)
                     else -> item.name.matches(bookFileRegex) || item.name.matches(archiveFileRegex)
                 }
             }
-            dataCallback?.setItems(docList!!)
+            dataCallback?.setItems(docList.orEmpty())
         }.onError {
-            context.toastOnUi("获取文件列表出错\n${it.localizedMessage}")
+            context.toastOnUi(context.getString(R.string.get_file_list_failed, it.localizedMessage.orEmpty()))
+            AppLog.put("获取文件列表出错\n${it.localizedMessage}", it)
         }
     }
 
@@ -139,7 +148,8 @@ class ImportBookViewModel(application: Application) : BaseViewModel(application)
         val list = arrayListOf<FileDoc>()
         channel.consumeAsFlow()
             .mapParallel(16) { fileDoc ->
-                fileDoc.list()!!
+                //单个文件夹无权限或已被删除时返回空列表，避免整体扫描崩溃
+                fileDoc.list().orEmpty()
             }.onEach { fileDocs ->
                 n--
                 list.clear()
@@ -157,7 +167,8 @@ class ImportBookViewModel(application: Application) : BaseViewModel(application)
             }.takeWhile {
                 n > 0
             }.catch {
-                context.toastOnUi("扫描文件夹出错\n${it.localizedMessage}")
+                context.toastOnUi(context.getString(R.string.scan_folder_failed, it.localizedMessage.orEmpty()))
+                AppLog.put("扫描文件夹出错\n${it.localizedMessage}", it)
             }.collect()
     }
 

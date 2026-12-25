@@ -20,6 +20,7 @@ import com.alegado.reader.base.AppContextWrapper
 import com.alegado.reader.constant.AppConst.channelIdDownload
 import com.alegado.reader.constant.AppConst.channelIdReadAloud
 import com.alegado.reader.constant.AppConst.channelIdWeb
+import com.alegado.reader.constant.AppConst.channelIdCheckSource
 import com.alegado.reader.constant.PreferKey
 import com.alegado.reader.data.appDb
 import com.alegado.reader.data.entities.Book
@@ -264,12 +265,24 @@ class App : Application() {
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
 
+        val checkSourceChannel = NotificationChannel(
+            channelIdCheckSource,
+            getString(R.string.check_book_source),
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            enableLights(false)
+            enableVibration(false)
+            setSound(null, null)
+            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+        }
+
         //向notification manager 提交channel
         notificationManager.createNotificationChannels(
             listOf(
                 downloadChannel,
                 readAloudChannel,
-                webChannel
+                webChannel,
+                checkSourceChannel
             )
         )
     }

@@ -166,8 +166,6 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
         initLiveDataGroup()
         initSelectActionBar()
         resumeCheckSource()
-        //离开界面时错过的校验结果,回到界面再询问一次
-        promptDeleteFailedSources()
         if (!LocalConfig.bookSourcesHelpVersionIsLast) {
             showHelp("SourceMBookHelp")
         }
@@ -417,6 +415,8 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
     override fun onResume() {
         super.onResume()
         adapter.upResumed(true)
+        //回到本页时补处理离开期间完成的校验结果（onCreate 阶段尚未进入 STARTED，弹窗会被跳过）
+        promptDeleteFailedSources()
     }
 
     override fun onPause() {
@@ -767,10 +767,14 @@ class BookSourceActivity : VMBaseActivity<ActivityBookSourceBinding, BookSourceV
                 adapter.itemCount,
                 bundleOf(Pair("checkSourceMessage", null))
             )
+            //用户主动取消的校验不产生失败结果:不自动筛选、不弹失败列表
+            if (CheckSource.consumeCancelledRun()) {
+                return@observeEvent
+            }
             groups.forEach { group ->
                 if (group.contains("失效") && searchView.query.isEmpty()) {
                     searchView.setQuery("失效", true)
-                    toastOnUi("发现有失效书源，已为您自动筛选！")
+                    toastOnUi(R.string.check_found_invalid_sources)
                 }
             }
             promptDeleteFailedSources()

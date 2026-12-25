@@ -1,5 +1,7 @@
 package com.alegado.reader.ui.book.bookmark
 
+import com.alegado.reader.R
+
 import android.app.Application
 import android.net.Uri
 import com.alegado.reader.base.BaseViewModel
@@ -32,7 +34,7 @@ class AllBookmarkViewModel(application: Application) : BaseViewModel(application
         }.onError {
             AppLog.put("导出失败\n${it.localizedMessage}", it, true)
         }.onSuccess {
-            context.toastOnUi("导出成功")
+            context.toastOnUi(R.string.hc_export_success)
         }
     }
 
@@ -60,7 +62,7 @@ class AllBookmarkViewModel(application: Application) : BaseViewModel(application
         }.onError {
             AppLog.put("导出失败\n${it.localizedMessage}", it, true)
         }.onSuccess {
-            context.toastOnUi("导出成功")
+            context.toastOnUi(R.string.hc_export_success)
         }
     }
 

@@ -197,7 +197,7 @@ object AudioPlay : CoroutineScope by MainScope() {
                     .onSuccess { content ->
                         val content = content.trim()
                         if (content.isEmpty()) {
-                            appCtx.toastOnUi("未获取到资源链接")
+                            appCtx.toastOnUi(R.string.hc_no_resource_url)
                         } else {
                             contentLoadFinish(chapter, content)
                         }

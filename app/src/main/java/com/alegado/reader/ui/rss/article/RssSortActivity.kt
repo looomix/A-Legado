@@ -404,7 +404,7 @@ class RssSortActivity : VMBaseActivity<ActivityRssArtivlesBinding, RssSortViewMo
         lifecycleScope.launch {
             val source = viewModel.rssSource
             if (source == null) {
-                toastOnUi("源不存在")
+                toastOnUi(R.string.hc_source_not_exist)
                 return@launch
             }
             val comment =

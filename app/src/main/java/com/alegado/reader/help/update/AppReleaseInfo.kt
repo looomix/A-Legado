@@ -1,8 +1,8 @@
 package com.alegado.reader.help.update
 
 import androidx.annotation.Keep
-import com.google.gson.annotations.SerializedName
 import com.alegado.reader.exception.NoStackTraceException
+import com.google.gson.annotations.SerializedName
 import java.time.Instant
 
 data class AppReleaseInfo(
@@ -13,7 +13,27 @@ data class AppReleaseInfo(
     val downloadUrl: String,
     val assetUrl: String
 ) {
-    val versionName: String = name.split("_").getOrNull(2)?.dropLast(2) ?: ""
+    /**
+     * 产物命名规则见 app/build.gradle：{appName}_{flavor}_{versionName}_{abi|universal}.apk
+     * 例：A-Legado_app_3.6.2_arm64-v8a.apk -> 3.6.2
+     */
+    val versionName: String = VERSION_REGEX.find(name)?.groupValues?.get(1) ?: ""
+
+    /**
+     * 从产物名解析 ABI 标签：arm64-v8a / armeabi-v7a / x86_64 / x86 / universal
+     */
+    val abi: String? = when {
+        name.contains("arm64-v8a", true) -> "arm64-v8a"
+        name.contains("armeabi-v7a", true) -> "armeabi-v7a"
+        name.contains("x86_64", true) -> "x86_64"
+        name.contains("x86", true) -> "x86"
+        name.contains("universal", true) -> "universal"
+        else -> null
+    }
+
+    companion object {
+        private val VERSION_REGEX = Regex("""_v?(\d+(?:\.\d+)+)_""")
+    }
 }
 
 enum class AppVariant {
@@ -31,87 +51,40 @@ enum class AppVariant {
 
 @Keep
 data class GithubRelease(
-    val assets: List<Asset>?,
-    val body: String,
+    val assets: List<Asset>? = null,
+    val body: String? = null,
     @SerializedName("prerelease")
-    val isPreRelease: Boolean,
+    val isPreRelease: Boolean = false,
 ) {
     fun gitReleaseToAppReleaseInfo(): List<AppReleaseInfo> {
-        assets ?: throw NoStackTraceException("获取新版本出错")
-        return assets
+        val assetList = assets ?: throw NoStackTraceException("获取新版本出错")
+        return assetList
             .filter { it.isValid }
-            .map { it.assetToAppReleaseInfo(isPreRelease, body) }
-    }
-}
-@Keep
-data class GiteeRelease(
-    val assets: List<GiteeAsset>?,
-    val body: String,
-    @SerializedName("prerelease")
-    val prerelease: Boolean,
-) {
-    fun gitReleaseToAppReleaseInfo(): List<AppReleaseInfo> {
-        assets ?: throw NoStackTraceException("获取新版本出错")
-        return assets
-            .filter { it.isValid }
-            .map { it.assetToAppReleaseInfo(prerelease, body) }
+            .map { it.assetToAppReleaseInfo(isPreRelease, body.orEmpty()) }
     }
 }
 
 @Keep
 data class Asset(
     @SerializedName("browser_download_url")
-    val apkUrl: String,
+    val apkUrl: String = "",
     @SerializedName("content_type")
-    val contentType: String,
+    val contentType: String? = null,
     @SerializedName("created_at")
-    val createdAt: String,
+    val createdAt: String? = null,
     @SerializedName("download_count")
-    val downloadCount: Int,
-    val id: Int,
-    val name: String,
-    val state: String,
-    val url: String
+    val downloadCount: Int = 0,
+    val id: Int = 0,
+    val name: String = "",
+    val state: String? = null,
+    val url: String = ""
 ) {
     val isValid: Boolean
-        get() = (contentType == "application/vnd.android.package-archive") && (state == "uploaded")
+        get() = name.endsWith(".apk", ignoreCase = true) && apkUrl.isNotBlank()
 
     fun assetToAppReleaseInfo(preRelease: Boolean, note: String): AppReleaseInfo {
-        val instant = Instant.parse(createdAt)
-        val timestamp: Long = instant.toEpochMilli()
-
-        val appVariant = when {
-            preRelease && name.contains("releaseA") -> AppVariant.BETA_RELEASEA
-            preRelease && name.contains("releaseS") -> AppVariant.BETA_RELEASES
-            preRelease && name.contains("release") -> AppVariant.BETA_RELEASE
-            else -> AppVariant.OFFICIAL
-        }
-
+        val timestamp: Long = runCatching { Instant.parse(createdAt).toEpochMilli() }.getOrDefault(0L)
+        val appVariant = if (preRelease) AppVariant.BETA_RELEASE else AppVariant.OFFICIAL
         return AppReleaseInfo(appVariant, timestamp, note, name, apkUrl, url)
     }
 }
-
-@Keep
-data class GiteeAsset(
-    @SerializedName("browser_download_url")
-    val apkUrl: String,
-    @SerializedName("name")
-    val name: String
-) {
-    val isValid: Boolean
-        get() = apkUrl.contains(".apk")
-
-    fun assetToAppReleaseInfo(preRelease: Boolean, note: String): AppReleaseInfo {
-
-        val appVariant = when {
-            name.contains("releaseA") -> AppVariant.BETA_RELEASEA
-            name.contains("releaseS") -> AppVariant.BETA_RELEASES
-            name.contains("release") -> AppVariant.BETA_RELEASE //preRelease &&
-            else -> AppVariant.OFFICIAL
-        }
-
-        return AppReleaseInfo(appVariant, 0, note, name, apkUrl, "")
-    }
-}
-
-

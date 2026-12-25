@@ -135,12 +135,17 @@ object AppWebDav {
 
     @Throws(WebDavException::class)
     suspend fun restoreWebDav(name: String) {
-        authorization?.let {
-            val webDav = WebDav(rootWebDavUrl + name, it)
+        val auth = authorization ?: throw NoStackTraceException("webDav没有配置")
+        try {
+            val webDav = WebDav(rootWebDavUrl + name, auth)
             webDav.downloadTo(Backup.zipFilePath, true)
             FileUtils.delete(Backup.backupPath)
             ZipUtils.unZipToPath(File(Backup.zipFilePath), Backup.backupPath)
             Restore.restoreLocked(Backup.backupPath)
+        } finally {
+            //恢复结束后清理临时解压目录与下载的备份包，避免占用存储
+            FileUtils.delete(Backup.backupPath)
+            FileUtils.delete(Backup.zipFilePath)
         }
     }
 

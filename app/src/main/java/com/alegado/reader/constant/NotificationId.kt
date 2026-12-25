@@ -6,6 +6,7 @@ package com.alegado.reader.constant
 @Suppress("ConstPropertyName")
 object NotificationId {
 
+    const val BaseServiceGuard = 100
     const val ReadAloudService = 101
     const val AudioPlayService = 102
     const val CacheBookService = 103

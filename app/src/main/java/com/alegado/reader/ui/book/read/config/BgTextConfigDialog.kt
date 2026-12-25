@@ -292,7 +292,7 @@ class BgTextConfigDialog : BaseDialogFragment(R.layout.dialog_read_bg_text) {
                 postEvent(EventBus.UP_CONFIG, arrayListOf(1, 2, 5))
                 dismissAllowingStateLoss()
             } else {
-                toastOnUi("数量已是最少,不能删除.")
+                toastOnUi(R.string.hc_min_count_delete)
             }
         }
         binding.sbBgAlpha.setOnSeekBarChangeListener(object : SeekBarChangeListener {
@@ -353,11 +353,11 @@ class BgTextConfigDialog : BaseDialogFragment(R.layout.dialog_read_bg_text) {
                 }
             }
         }.onSuccess {
-            toastOnUi("导出成功, 文件名为 $exportFileName")
+            toastOnUi(getString(R.string.hc_export_filename, exportFileName))
         }.onError {
             it.printOnDebug()
             AppLog.put("导出失败:${it.localizedMessage}", it)
-            longToast("导出失败:${it.localizedMessage}")
+            longToast(getString(R.string.hc_export_failed, it.localizedMessage.orEmpty()))
         }
     }
 
@@ -376,7 +376,7 @@ class BgTextConfigDialog : BaseDialogFragment(R.layout.dialog_read_bg_text) {
 
     @SuppressLint("InflateParams")
     private fun importNetConfigAlert() {
-        alert("输入地址") {
+        alert(getString(R.string.hc_input_url_title)) {
             val alertBinding = DialogEditTextBinding.inflate(layoutInflater)
             customView { alertBinding.root }
             okButton {
@@ -405,7 +405,7 @@ class BgTextConfigDialog : BaseDialogFragment(R.layout.dialog_read_bg_text) {
             importConfig(uri.readBytes(requireContext()))
         }.onError {
             it.printOnDebug()
-            longToast("导入失败:${it.localizedMessage}")
+            longToast(getString(R.string.hc_import_failed_generic, it.localizedMessage.orEmpty()))
         }
     }
 
@@ -415,10 +415,10 @@ class BgTextConfigDialog : BaseDialogFragment(R.layout.dialog_read_bg_text) {
         }.onSuccess {
             ReadBookConfig.durConfig = it
             postEvent(EventBus.UP_CONFIG, arrayListOf(1, 2, 5))
-            toastOnUi("导入成功")
+            toastOnUi(R.string.hc_import_success)
         }.onError {
             it.printOnDebug()
-            longToast("导入失败:${it.localizedMessage}")
+            longToast(getString(R.string.hc_import_failed_generic, it.localizedMessage.orEmpty()))
         }
     }
 
@@ -426,7 +426,7 @@ class BgTextConfigDialog : BaseDialogFragment(R.layout.dialog_read_bg_text) {
         if (uri.scheme?.lowercase() in listOf("http", "https")) {
             viewLifecycleOwner.lifecycleScope.launch {
                 kotlin.runCatching {
-                    appCtx.toastOnUi("下载图片中...")
+                    appCtx.toastOnUi(R.string.hc_downloading_image)
                     val analyzeUrl = AnalyzeUrl(uri.toString())
                     val url = analyzeUrl.urlNoQuery
                     var file = requireContext().externalFiles
@@ -456,7 +456,7 @@ class BgTextConfigDialog : BaseDialogFragment(R.layout.dialog_read_bg_text) {
                     ReadBookConfig.durConfig.setCurBg(2, fileName)
                     postEvent(EventBus.UP_CONFIG, arrayListOf(1))
                 }.onSuccess {
-                    appCtx.toastOnUi("设定成功")
+                    appCtx.toastOnUi(R.string.hc_set_success)
                 }.onFailure {
                     appCtx.toastOnUi(it.localizedMessage)
                 }

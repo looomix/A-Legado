@@ -1,5 +1,7 @@
 package com.alegado.reader.help.book
 
+import com.alegado.reader.R
+
 import android.os.Build
 import com.alegado.reader.constant.AppLog
 import com.alegado.reader.constant.AppPattern
@@ -143,7 +145,7 @@ class ContentProcessor private constructor(
                         2 -> mContent = ChineseUtils.s2t(mContent)
                     }
                 } catch (_: Exception) {
-                    appCtx.toastOnUi("简繁转换出错")
+                    appCtx.toastOnUi(R.string.hc_convert_error)
                 }
             }
             val useHtmlMap = mutableMapOf<String, String>()
@@ -186,7 +188,7 @@ class ContentProcessor private constructor(
                     } catch (_: CancellationException) {
                     } catch (e: Exception) {
                         AppLog.put("替换净化: 规则 ${item.name}替换出错.\n${mContent}", e)
-                        appCtx.toastOnUi("替换净化: 规则 ${item.name}替换出错")
+                        appCtx.toastOnUi(appCtx.getString(R.string.hc_replace_rule_failed, item.name))
                     }
                 }
             }

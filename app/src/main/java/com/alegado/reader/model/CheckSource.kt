@@ -2,6 +2,7 @@ package com.alegado.reader.model
 
 import android.content.Context
 import com.alegado.reader.R
+import com.alegado.reader.constant.AppLog
 import com.alegado.reader.constant.IntentAction
 import com.alegado.reader.data.appDb
 import com.alegado.reader.data.entities.BookSource
@@ -10,6 +11,7 @@ import com.alegado.reader.help.CacheManager
 import com.alegado.reader.help.IntentData
 import com.alegado.reader.service.CheckSourceService
 import com.alegado.reader.utils.GSON
+import com.alegado.reader.utils.fromJsonObject
 import com.alegado.reader.utils.startService
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -22,7 +24,7 @@ object CheckSource {
     var keyword = "我的"
 
     //校验设置
-    var timeout = CacheManager.getLong("checkSourceTimeout") ?: 180000L
+    var timeout = CacheManager.getLong("checkSourceTimeout") ?: 60000L
     var wSourceComment = CacheManager.get("wSourceComment")?.toBoolean() ?: true
     var checkDomain = CacheManager.get("checkDomain")?.toBoolean() ?: false
     var checkSearch = CacheManager.get("checkSearch")?.toBoolean() ?: true
@@ -40,15 +42,74 @@ object CheckSource {
     @Volatile
     var isChecking = false
 
-    //最近一次校验失败的书源(供查看/导出报告)
+    //本次校验是否被用户主动取消(取消后不弹失败结果、不自动筛选)
     @Volatile
-    private var lastFailedSources: List<CheckFailedSource> = emptyList()
+    private var cancelledRun: Boolean = false
 
-    fun rememberFailedSources(sources: List<CheckFailedSource>) {
-        lastFailedSources = sources
+    fun markCancelled() {
+        cancelledRun = true
     }
 
-    fun lastReportSources(): List<CheckFailedSource> = lastFailedSources
+    fun clearCancelled() {
+        cancelledRun = false
+    }
+
+    /**
+     * 取出并清除取消标记
+     */
+    fun consumeCancelledRun(): Boolean {
+        val value = cancelledRun
+        cancelledRun = false
+        return value
+    }
+
+    private const val STATE_FILE_NAME = "check_source_state.json"
+
+    /**
+     * 持久化的体检报告与撤销栈,重启应用后仍可查看报告并撤销上次操作
+     */
+    private data class PersistedState(
+        val failed: List<CheckFailedSource> = emptyList(),
+        val deleted: List<BookSource> = emptyList(),
+        val disabled: List<BookSource> = emptyList()
+    )
+
+    private val stateLock = Any()
+
+    @Volatile
+    private var cachedState: PersistedState? = null
+
+    private fun state(): PersistedState {
+        cachedState?.let { return it }
+        synchronized(stateLock) {
+            cachedState?.let { return it }
+            val loaded = runCatching {
+                val file = java.io.File(appCtx.cacheDir, STATE_FILE_NAME)
+                if (!file.exists()) return@runCatching null
+                GSON.fromJsonObject<PersistedState>(file.readText()).getOrNull()
+            }.getOrNull() ?: PersistedState()
+            cachedState = loaded
+            return loaded
+        }
+    }
+
+    private fun updateState(transform: (PersistedState) -> PersistedState) {
+        synchronized(stateLock) {
+            val newState = transform(state())
+            cachedState = newState
+            runCatching {
+                java.io.File(appCtx.cacheDir, STATE_FILE_NAME).writeText(GSON.toJson(newState))
+            }.onFailure {
+                AppLog.put("保存书源体检状态失败\n${it.localizedMessage}", it)
+            }
+        }
+    }
+
+    fun rememberFailedSources(sources: List<CheckFailedSource>) {
+        updateState { it.copy(failed = sources) }
+    }
+
+    fun lastReportSources(): List<CheckFailedSource> = state().failed
 
     /**
      * 从最近一次报告中移除已处理的书源
@@ -56,22 +117,12 @@ object CheckSource {
     fun removeFromLastReport(urls: Collection<String>) {
         if (urls.isEmpty()) return
         val urlSet = urls.toSet()
-        lastFailedSources = lastFailedSources.filterNot { it.bookSourceUrl in urlSet }
+        updateState { s ->
+            s.copy(failed = s.failed.filterNot { it.bookSourceUrl in urlSet })
+        }
     }
 
     fun shouldSkipWebVerification(): Boolean = isChecking && skipWebVerification
-
-    //本轮校验失败的书源,校验结束后由界面取出并询问如何处置
-    @Volatile
-    private var failedSources: List<CheckFailedSource> = emptyList()
-
-    //最近一次删除的失效书源,用于撤销
-    @Volatile
-    private var lastDeletedSources: List<BookSource> = emptyList()
-
-    //最近一次停用的失效书源,用于撤销
-    @Volatile
-    private var lastDisabledSources: List<BookSource> = emptyList()
 
     data class CheckFailedSource(
         val bookSourceUrl: String,
@@ -115,15 +166,19 @@ object CheckSource {
     }
 
     fun putFailedSources(sources: List<CheckFailedSource>) {
-        failedSources = sources
+        //缓存于内存即可,进程被杀后不再提示旧结果
+        pendingFailedSources = sources
     }
+
+    @Volatile
+    private var pendingFailedSources: List<CheckFailedSource> = emptyList()
 
     /**
      * 取出校验失败的书源并清空,避免重复提示
      */
     fun takeFailedSources(): List<CheckFailedSource> {
-        val sources = failedSources
-        failedSources = emptyList()
+        val sources = pendingFailedSources
+        pendingFailedSources = emptyList()
         return sources
     }
 
@@ -138,7 +193,7 @@ object CheckSource {
                 appDb.bookSourceDao.delete(source)
             }
         }
-        lastDeletedSources = deleted
+        updateState { it.copy(deleted = deleted, failed = it.failed.filterNot { f -> f.bookSourceUrl in urls }) }
         deleted
     }
 
@@ -146,7 +201,7 @@ object CheckSource {
      * 撤销上一次删除,恢复书源并清除失效标记
      */
     suspend fun undoDelete(): Int = withContext(IO) {
-        val sources = lastDeletedSources
+        val sources = state().deleted
         if (sources.isEmpty()) {
             return@withContext 0
         }
@@ -155,7 +210,7 @@ object CheckSource {
             source.removeErrorComment()
             appDb.bookSourceDao.insert(source)
         }
-        lastDeletedSources = emptyList()
+        updateState { it.copy(deleted = emptyList()) }
         sources.size
     }
 
@@ -173,7 +228,7 @@ object CheckSource {
                 }
             }
         }
-        lastDisabledSources = disabled
+        updateState { it.copy(disabled = disabled) }
         disabled.size
     }
 
@@ -181,7 +236,7 @@ object CheckSource {
      * 撤销上一次停用
      */
     suspend fun undoDisable(): Int = withContext(IO) {
-        val sources = lastDisabledSources
+        val sources = state().disabled
         if (sources.isEmpty()) {
             return@withContext 0
         }
@@ -189,7 +244,7 @@ object CheckSource {
             source.enabled = true
             appDb.bookSourceDao.update(source)
         }
-        lastDisabledSources = emptyList()
+        updateState { it.copy(disabled = emptyList()) }
         sources.size
     }
 

@@ -1,5 +1,7 @@
 package com.alegado.reader.ui.rss.read
 
+import com.alegado.reader.R
+
 import android.app.Application
 import android.content.Intent
 import android.net.Uri
@@ -137,7 +139,7 @@ class ReadRssViewModel(application: Application) : BaseViewModel(application) {
             return finish.invoke()
         }
         val rssSource = rssSource ?: let {
-            appCtx.toastOnUi("订阅源不存在")
+            appCtx.toastOnUi(R.string.hc_rss_source_not_exist)
             return finish.invoke()
         }
         val ruleContent = rssSource.ruleContent
@@ -203,9 +205,9 @@ class ReadRssViewModel(application: Application) : BaseViewModel(application) {
             uri.writeBytes(context, fileName, byteArray)
         }.onError {
             ACache.get().remove(imagePathKey)
-            context.toastOnUi("保存图片失败:${it.localizedMessage}")
+            context.toastOnUi(context.getString(R.string.hc_save_image_failed, it.localizedMessage.orEmpty()))
         }.onSuccess {
-            context.toastOnUi("保存成功")
+            context.toastOnUi(R.string.hc_save_success)
         }
     }
 

@@ -299,6 +299,8 @@ class ReadBookActivity : BaseReadBookActivity(),
                 return@addCallback
             }
             if (getPrefBoolean("disableReturnKey") && !menuLayoutIsVisible) {
+                //返回键已禁用时给出提示，避免用户误以为卡死
+                toastOnUi(R.string.read_disable_back_key_tip)
                 return@addCallback
             }
             finish()
@@ -628,7 +630,7 @@ class ReadBookActivity : BaseReadBookActivity(),
                             textChapter.chapter.getFileName("nr")
                         )
                     ) {
-                        toastOnUi("未找到可移除的重复标题")
+                        toastOnUi(R.string.hc_no_duplicate_title)
                     }
                 }
                 viewModel.reverseRemoveSameTitle()

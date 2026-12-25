@@ -197,7 +197,7 @@ class ReadMangaViewModel(application: Application) : BaseViewModel(application) 
                 // 换源完成
             }.catch {
                 AppLog.put("自动换源失败\n${it.localizedMessage}", it)
-                context.toastOnUi("自动换源失败\n${it.localizedMessage}")
+                context.toastOnUi(context.getString(R.string.hc_auto_change_source_failed, it.localizedMessage.orEmpty()))
             }.collect()
         }
     }
@@ -227,7 +227,7 @@ class ReadMangaViewModel(application: Application) : BaseViewModel(application) 
             } else if (progress.durChapterIndex < book.simulatedTotalChapterNum()) {
                 ReadManga.setProgress(progress)
                 AppLog.put("自动同步阅读进度成功《${book.name}》 ${progress.durChapterTitle}")
-                context.toastOnUi("已同步最新漫画阅读进度")
+                context.toastOnUi(R.string.hc_manga_progress_synced)
             }
         }
     }

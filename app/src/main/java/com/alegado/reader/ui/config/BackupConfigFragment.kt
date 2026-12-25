@@ -53,6 +53,9 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import splitties.init.appCtx
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class BackupConfigFragment : PreferenceFragment(),
     SharedPreferences.OnSharedPreferenceChangeListener,
@@ -88,7 +91,7 @@ class BackupConfigFragment : PreferenceFragment(),
     private val restoreDoc = registerForActivityResult(HandleFileContract()) {
         it.uri?.let { uri ->
             viewLifecycleOwner.lifecycleScope.launch {
-                waitDialog.setText("校验备份文件…")
+                waitDialog.setText(R.string.validating_backup)
                 waitDialog.show()
                 val preview = withContext(IO) {
                     runCatching { Restore.preview(appCtx, uri) }.getOrNull()
@@ -120,7 +123,7 @@ class BackupConfigFragment : PreferenceFragment(),
     }
 
     private fun startRestore(uri: android.net.Uri) {
-        waitDialog.setText("恢复中…")
+        waitDialog.setText(R.string.restoring)
         waitDialog.show()
         val task = Coroutine.async {
             Restore.restore(appCtx, uri)
@@ -177,8 +180,37 @@ class BackupConfigFragment : PreferenceFragment(),
         preferenceManager.sharedPreferences?.registerOnSharedPreferenceChangeListener(this)
         listView.setEdgeEffectColor(primaryColor)
         activity?.addMenuProvider(this, viewLifecycleOwner)
+        refreshBackupStatus()
         if (!LocalConfig.backupHelpVersionIsLast) {
             showHelp("webDavHelp")
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshBackupStatus()
+    }
+
+    /**
+     * 显示最近一次备份时间与结果
+     */
+    private fun refreshBackupStatus() {
+        val preference = findPreference<Preference>("backupStatus") ?: return
+        val lastTime = LocalConfig.lastBackup
+        val timeFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
+        preference.summary = when {
+            //失败状态优先展示：即使从未成功过(上次备份时间为 0)也要显示失败原因
+            !LocalConfig.lastBackupSuccess -> {
+                val error = LocalConfig.lastBackupError.orEmpty()
+                if (lastTime > 0L) {
+                    getString(R.string.backup_status_failed, timeFormat.format(Date(lastTime)), error)
+                } else {
+                    getString(R.string.backup_status_failed_never, error)
+                }
+            }
+
+            lastTime <= 0L -> getString(R.string.backup_status_none)
+            else -> getString(R.string.backup_status_success, timeFormat.format(Date(lastTime)))
         }
     }
 
@@ -312,7 +344,7 @@ class BackupConfigFragment : PreferenceFragment(),
     }
 
     private fun backup(backupPath: String) {
-        waitDialog.setText("备份中…")
+        waitDialog.setText(R.string.backing_up)
         waitDialog.setOnCancelListener {
             backupJob?.cancel()
         }
@@ -323,7 +355,7 @@ class BackupConfigFragment : PreferenceFragment(),
                 Backup.backupLocked(requireContext(), backupPath)
                 appCtx.toastOnUi(R.string.backup_success)
             } catch (e: Throwable) {
-                ensureActive()
+                if (e is kotlinx.coroutines.CancellationException) throw e
                 AppLog.put("备份出错\n${e.localizedMessage}", e)
                 appCtx.toastOnUi(
                     appCtx.getString(
@@ -332,8 +364,9 @@ class BackupConfigFragment : PreferenceFragment(),
                     )
                 )
             } finally {
-                ensureActive()
+                //无论成功、失败还是用户取消，都必须关闭等待框并刷新状态
                 waitDialog.dismiss()
+                refreshBackupStatus()
             }
         }
     }
@@ -364,7 +397,7 @@ class BackupConfigFragment : PreferenceFragment(),
             }
             alert {
                 setTitle(R.string.restore)
-                setMessage("WebDavError\n${it.localizedMessage}\n将从本地备份恢复。")
+                setMessage(getString(R.string.webdav_error_restore_local, it.localizedMessage))
                 okButton {
                     restoreFromLocal()
                 }
@@ -378,7 +411,7 @@ class BackupConfigFragment : PreferenceFragment(),
     private suspend fun showRestoreDialog(context: Context) {
         val names = withContext(IO) { AppWebDav.getBackupNames() }
         if (AppWebDav.isJianGuoYun && names.size > 700) {
-            context.toastOnUi("由于坚果云限制列出文件数量，部分备份可能未显示，请及时清理旧备份")
+            context.toastOnUi(R.string.jianguoyun_backup_limit_warn)
         }
         if (names.isNotEmpty()) {
             currentCoroutineContext().ensureActive()
@@ -400,15 +433,16 @@ class BackupConfigFragment : PreferenceFragment(),
     }
 
     private fun restoreWebDav(name: String) {
-        waitDialog.setText("恢复中…")
+        waitDialog.setText(R.string.restoring)
         waitDialog.show()
         val task = Coroutine.async {
             AppWebDav.restoreWebDav(name)
         }.onError {
             AppLog.put("WebDav恢复出错\n${it.localizedMessage}", it)
-            appCtx.toastOnUi("WebDav恢复出错\n${it.localizedMessage}")
+            appCtx.toastOnUi(appCtx.getString(R.string.webdav_restore_failed, it.localizedMessage.orEmpty()))
         }.onFinally {
             waitDialog.dismiss()
+            refreshBackupStatus()
         }
         waitDialog.setOnCancelListener {
             task.cancel()
