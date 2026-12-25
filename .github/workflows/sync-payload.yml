@@ -21,7 +21,7 @@ jobs:
 
       - name: Download payload
         run: |
-          curl -L --fail --retry 3 -o /tmp/payload.zip "https://aka.doubaocdn.com/s/repOuUHwYg"
+          curl -L --fail --retry 3 -o /tmp/payload.zip "https://aka.doubaocdn.com/s/zJhKOYKX1P"
           unzip -o /tmp/payload.zip -d .
 
       - name: Apply payload
@@ -30,7 +30,6 @@ jobs:
             while IFS= read -r f; do [ -n "$f" ] && rm -f "$f"; done < _delete.txt
             rm -f _delete.txt
           fi
-          rm -f .github/workflows/sync-payload.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
