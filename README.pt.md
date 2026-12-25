@@ -10,7 +10,7 @@ Fontes de livros · Assinaturas · Leitura em voz alta · Leitura local · Backu
 
 [![License](https://img.shields.io/badge/license-GPL--3.0-4a6fa5?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android%205.0%2B-3c8d5a?style=flat-square)](app/build.gradle)
-[![Version](https://img.shields.io/badge/version-3.6.2-c08a3e?style=flat-square)](version.properties)
+[![Version](https://img.shields.io/badge/version-3.6.3-c08a3e?style=flat-square)](version.properties)
 [![Build](https://img.shields.io/badge/build-GitHub%20Actions-6e6e6e?style=flat-square)](../../actions)
 
 <sub>[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | **Português** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Русский](README.ru.md) | [हिन्दी](README.hi.md)</sub>
@@ -37,7 +37,7 @@ Siga o sistema ou escolha manualmente entre 11 idiomas, com efeito imediato: 简
 
 ## Download
 
-Versão atual: **v3.6.2**; requer Android 5.0 ou superior. Os Assets do release no GitHub incluem cinco APKs (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`), `SHA256SUMS.txt` e `mapping-appRelease.zip`.
+Versão atual: **v3.6.3**; requer Android 5.0 ou superior. Os Assets do release no GitHub incluem cinco APKs (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`), `SHA256SUMS.txt` e `mapping-appRelease.zip`.
 
 Nenhuma fonte é incluída. Importe apenas fontes que você tenha direito legal de usar.
 

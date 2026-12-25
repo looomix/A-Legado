@@ -10,7 +10,7 @@
 
 [![License](https://img.shields.io/badge/license-GPL--3.0-4a6fa5?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android%205.0%2B-3c8d5a?style=flat-square)](app/build.gradle)
-[![Version](https://img.shields.io/badge/version-3.6.2-c08a3e?style=flat-square)](version.properties)
+[![Version](https://img.shields.io/badge/version-3.6.3-c08a3e?style=flat-square)](version.properties)
 [![Build](https://img.shields.io/badge/build-GitHub%20Actions-6e6e6e?style=flat-square)](../../actions)
 
 <sub>**简体中文** | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Русский](README.ru.md) | [हिन्दी](README.hi.md)</sub>
@@ -37,7 +37,7 @@ A-Legado 是基于 [gedoor/legado](https://github.com/gedoor/legado)（GPL-3.0�
 
 ## 下载
 
-当前版本 **v3.6.2**，需 Android 5.0 及以上。GitHub 发布页 Assets 提供 5 个 APK（`universal`、`arm64-v8a`、`armeabi-v7a`、`x86_64`、`x86`）以及 `SHA256SUMS.txt`、`mapping-appRelease.zip`。
+当前版本 **v3.6.3**，需 Android 5.0 及以上。GitHub 发布页 Assets 提供 5 个 APK（`universal`、`arm64-v8a`、`armeabi-v7a`、`x86_64`、`x86`）以及 `SHA256SUMS.txt`、`mapping-appRelease.zip`。
 
 首次启动没有内置书源，请自行导入拥有合法使用权的书源。
 

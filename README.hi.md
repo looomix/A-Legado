@@ -10,7 +10,7 @@
 
 [![License](https://img.shields.io/badge/license-GPL--3.0-4a6fa5?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android%205.0%2B-3c8d5a?style=flat-square)](app/build.gradle)
-[![Version](https://img.shields.io/badge/version-3.6.2-c08a3e?style=flat-square)](version.properties)
+[![Version](https://img.shields.io/badge/version-3.6.3-c08a3e?style=flat-square)](version.properties)
 [![Build](https://img.shields.io/badge/build-GitHub%20Actions-6e6e6e?style=flat-square)](../../actions)
 
 <sub>[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Русский](README.ru.md) | **हिन्दी**</sub>
@@ -37,7 +37,7 @@ A-Legado, [gedoor/legado](https://github.com/gedoor/legado) (GPL-3.0) पर आ
 
 ## डाउनलोड
 
-वर्तमान संस्करण: **v3.6.2**, Android 5.0 या उससे ऊपर आवश्यक है। GitHub रिलीज़ Assets में 5 APK (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`) तथा `SHA256SUMS.txt` और `mapping-appRelease.zip` शामिल हैं।
+वर्तमान संस्करण: **v3.6.3**, Android 5.0 या उससे ऊपर आवश्यक है। GitHub रिलीज़ Assets में 5 APK (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`) तथा `SHA256SUMS.txt` और `mapping-appRelease.zip` शामिल हैं।
 
 कोई बुक सोर्स शामिल नहीं है; केवल वे स्रोत आयात करें जिन्हें उपयोग करने का आपको वैध अधिकार हो।
 

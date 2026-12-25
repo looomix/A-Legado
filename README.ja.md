@@ -10,7 +10,7 @@
 
 [![License](https://img.shields.io/badge/license-GPL--3.0-4a6fa5?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android%205.0%2B-3c8d5a?style=flat-square)](app/build.gradle)
-[![Version](https://img.shields.io/badge/version-3.6.2-c08a3e?style=flat-square)](version.properties)
+[![Version](https://img.shields.io/badge/version-3.6.3-c08a3e?style=flat-square)](version.properties)
 [![Build](https://img.shields.io/badge/build-GitHub%20Actions-6e6e6e?style=flat-square)](../../actions)
 
 <sub>[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | **日本語** | [한국어](README.ko.md) | [Русский](README.ru.md) | [हिन्दी](README.hi.md)</sub>
@@ -37,7 +37,7 @@ A-Legado は [gedoor/legado](https://github.com/gedoor/legado)（GPL-3.0）を�
 
 ## ダウンロード
 
-現在のバージョン：**v3.6.2**、Android 5.0 以上。GitHub リリースの Assets には 5 種の APK（`universal`、`arm64-v8a`、`armeabi-v7a`、`x86_64`、`x86`）と `SHA256SUMS.txt`、`mapping-appRelease.zip` が含まれます。
+現在のバージョン：**v3.6.3**、Android 5.0 以上。GitHub リリースの Assets には 5 種の APK（`universal`、`arm64-v8a`、`armeabi-v7a`、`x86_64`、`x86`）と `SHA256SUMS.txt`、`mapping-appRelease.zip` が含まれます。
 
 書源は同梱されていません。合法な利用権のある書源のみをインポートしてください。
 

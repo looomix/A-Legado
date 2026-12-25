@@ -10,7 +10,7 @@
 
 [![License](https://img.shields.io/badge/license-GPL--3.0-4a6fa5?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android%205.0%2B-3c8d5a?style=flat-square)](app/build.gradle)
-[![Version](https://img.shields.io/badge/version-3.6.2-c08a3e?style=flat-square)](version.properties)
+[![Version](https://img.shields.io/badge/version-3.6.3-c08a3e?style=flat-square)](version.properties)
 [![Build](https://img.shields.io/badge/build-GitHub%20Actions-6e6e6e?style=flat-square)](../../actions)
 
 <sub>[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [日本語](README.ja.md) | **한국어** | [Русский](README.ru.md) | [हिन्दी](README.hi.md)</sub>
@@ -37,7 +37,7 @@ A-Legado는 [gedoor/legado](https://github.com/gedoor/legado)(GPL-3.0)를 기반
 
 ## 다운로드
 
-현재 버전: **v3.6.2**, Android 5.0 이상. GitHub 릴리스 Assets에는 5개 APK(`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`)와 `SHA256SUMS.txt`, `mapping-appRelease.zip`이 포함됩니다.
+현재 버전: **v3.6.3**, Android 5.0 이상. GitHub 릴리스 Assets에는 5개 APK(`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`)와 `SHA256SUMS.txt`, `mapping-appRelease.zip`이 포함됩니다.
 
 북 소스는 포함되어 있지 않습니다. 합법적으로 사용할 권리가 있는 소스만 가져오세요.
 
