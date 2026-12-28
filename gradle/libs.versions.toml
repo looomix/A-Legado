@@ -1,6 +1,6 @@
 [versions]
 
-kotlin = "2.3.10"
+kotlin = "2.5.0"
 ksp = "2.3.4"
 agp = "8.13.2"
 appcompat = "1.7.1"
@@ -19,7 +19,7 @@ glide = "5.0.5"
 gson = "2.13.2"
 jsonPath = "2.10.0"
 jsoupxpath = "2.5.3"
-coroutines = "1.10.2"
+coroutines = "1.11.0"
 liveeventbus = "1.8.14"
 markwon = "4.6.2"
 material = "1.13.0"
