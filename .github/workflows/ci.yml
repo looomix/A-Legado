@@ -37,7 +37,7 @@ jobs:
           sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools" > /dev/null
 
       - name: 配置 Gradle 缓存
-        uses: gradle/actions/setup-gradle@v5
+        uses: gradle/actions/setup-gradle@v6
 
       - name: 闸门一 · 编译 Release 变体
         run: ./gradlew :app:compileAppReleaseKotlin --stacktrace --console=plain
